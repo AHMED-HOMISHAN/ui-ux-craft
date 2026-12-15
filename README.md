@@ -1,9 +1,15 @@
 # UI/UX Craft
 
-A skill for AI coding agents that designs, builds, reviews and verifies interfaces for mobile apps and websites, in
-Arabic (right to left) and English. It is plain Markdown, code and small scripts in the open
-[Agent Skills](https://agentskills.io) format, so it isn't tied to one assistant: Claude Code, Codex, Cursor, Gemini CLI
-and GitHub Copilot all read that format, and any other agent that can open files can follow it.
+Designs, builds, reviews and verifies interfaces for mobile apps and websites, in Arabic and English. Use when making or
+improving any screen, page, form or component, when a design looks generic or AI-made, or when asking "is it ready?".
+
+```bash
+npx skills add AHMED-HOMISHAN/ui-ux-craft
+```
+
+It isn't tied to one assistant. It is plain Markdown, code and small scripts in the open
+[Agent Skills](https://agentskills.io) format, which Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot all read,
+and any other agent that can open files can follow it.
 
 Ask an agent for a screen and you often get something that works and looks like every other generated screen: a title,
 a column of outlined boxes, a purple button, and nothing for the moment the network drops. This skill gives it the
@@ -81,7 +87,15 @@ Submit the form empty, book a night, then cancel it.
 
 ## Install
 
-**Codex, Cursor, Gemini CLI and GitHub Copilot** share one folder:
+```bash
+npx skills add AHMED-HOMISHAN/ui-ux-craft
+```
+
+It asks which agents you use and puts the skill in the right folders of the current project. Add `-g` to have it in all
+your projects. It needs Node, and uses the open [skills](https://github.com/vercel-labs/skills) installer, which sends
+anonymous usage data unless you set `DISABLE_TELEMETRY=1`.
+
+**Without Node,** clone it. Codex, Cursor, Gemini CLI and GitHub Copilot share one folder:
 
 ```bash
 git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
@@ -110,7 +124,8 @@ For any interface work, read ui-ux-craft/SKILL.md first and follow it.
 
 **claude.ai:** upload a zip from the skills page. It has to contain the folder `ui-ux-craft`, with `SKILL.md` inside it.
 
-To update, run `git pull` inside the folder. To remove it, delete the folder.
+To update, run `npx skills update ui-ux-craft`, or `git pull` inside a cloned folder. To remove it, run
+`npx skills remove ui-ux-craft`, or delete the folder.
 
 The scripts need Python 3. Only `font_scale.py` needs a package, `fonttools`. They run on your machine and send nothing.
 
@@ -195,7 +210,19 @@ with the agent you used, what you asked for and what you got.
 
 ### التثبيت
 
-لـ Codex وCursor وGemini CLI وGitHub Copilot مجلد واحد مشترك:
+بسطر واحد:
+
+</div>
+
+```bash
+npx skills add AHMED-HOMISHAN/ui-ux-craft
+```
+
+<div dir="rtl">
+
+يسألك عن الوكلاء الذين تستخدمهم، ويضع المهارة في المجلد الصحيح داخل مشروعك. أضف `-g` لتكون متاحة في كل مشاريعك. يحتاج إلى Node.
+
+أو بلا Node، انسخها بـ git. لـ Codex وCursor وGemini CLI وGitHub Copilot مجلد واحد مشترك:
 
 </div>
 
