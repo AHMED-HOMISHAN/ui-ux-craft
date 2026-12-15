@@ -15,7 +15,9 @@ license: MIT
 # UI/UX Craft
 
 Make interfaces that people enjoy looking at, that could only belong to their product, and that are clear and
-kind to use. Then prove it on the screen. **Correct but bare is a failure,** the same as pretty but broken. Works with any framework. Arabic and right-to-left are first-class, not a translation.
+kind to use. Then prove it on the screen. **Correct but bare is a failure,** the same as pretty but broken. Works with any framework and any coding agent. Arabic and right-to-left are first-class, not a translation.
+
+Every path here starts from the folder this file is in, not from the project: open references from it, and run a script by its full path. If you can't open pictures, the recipes carry the same measurements in words. If you can't run or capture the app, say so in the report and list what is left to look at.
 
 ## Who decides when rules disagree
 
