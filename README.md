@@ -98,13 +98,13 @@ anonymous usage data unless you set `DISABLE_TELEMETRY=1`.
 **Without Node,** clone it. Codex, Cursor, Gemini CLI and GitHub Copilot share one folder:
 
 ```bash
-git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
 ```
 
 **Claude Code** has its own:
 
 ```bash
-git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
 | Agent | For one project only | Call it |
@@ -124,7 +124,7 @@ For any interface work, read ui-ux-craft/SKILL.md first and follow it.
 
 **claude.ai:** upload a zip from the skills page. It has to contain the folder `ui-ux-craft`, with `SKILL.md` inside it.
 
-To update, run `npx skills update ui-ux-craft`, or `git pull` inside a cloned folder. To remove it, run
+To update, run `npx skills update ui-ux-craft`, or, inside a cloned folder, `git fetch --depth 1 origin tag <new-tag>` then `git checkout <new-tag>` with the tag from the [releases](https://github.com/AHMED-HOMISHAN/ui-ux-craft/tags). To remove it, run
 `npx skills remove ui-ux-craft`, or delete the folder.
 
 The scripts need Python 3. Only `font_scale.py` needs a package, `fonttools`. They run on your machine and send nothing.
@@ -227,7 +227,7 @@ npx skills add AHMED-HOMISHAN/ui-ux-craft
 </div>
 
 ```bash
-git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
 ```
 
 <div dir="rtl">
@@ -237,7 +237,7 @@ git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-c
 </div>
 
 ```bash
-git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
 <div dir="rtl">
