@@ -1,0 +1,72 @@
+/* Validation that people can see and reach. Map the variables to the project's tokens.
+   Markup for one field:
+   <div class="field" data-signal="shake|pulse">
+     <label for="phone">Mobile <span class="req" aria-hidden="true">*</span></label>
+     <input id="phone" required aria-describedby="phone-error">
+     <p class="field-error" id="phone-error" hidden></p>
+   </div>
+   A group (checkbox, radios, upload) wraps its control in .field-box so the ring has an edge. */
+:root {
+  --danger: #b3261e;
+  --border: #7c828d;
+  --field: #ffffff;
+  --field-in-card: #f2f2f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --danger: #ff8a80;
+    --border: #7a8296;
+    --field: #1c1c1e;
+    --field-in-card: #2c2c2e;
+  }
+}
+:root[data-theme='dark'] {
+  --danger: #ff8a80;
+  --border: #7a8296;
+  --field: #1c1c1e;
+  --field-in-card: #2c2c2e;
+}
+
+/* At rest a field is a fill, not an outline: the surface colour on the page, the inset colour inside a card. */
+.card .field {
+  --field: var(--field-in-card);
+}
+
+.req {
+  color: var(--danger);
+}
+.field.is-answered .req {
+  display: none; /* it asked, and it has its answer: set the class from the same rules that find the errors */
+}
+.field :is(input:not([type='checkbox'], [type='radio']), select, textarea),
+.field-box {
+  border: 1px solid transparent;
+  border-radius: 14px;
+}
+.field :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  background: var(--field);
+}
+.field :is(input:not([type='checkbox'], [type='radio']), select, textarea):focus {
+  border-color: var(--primary, currentColor);
+  box-shadow: 0 0 0 1px var(--primary, currentColor);
+  outline: 0;
+}
+@media (prefers-contrast: more) {
+  .field :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
+    border-color: var(--border); /* 3:1 for those who asked, or for everyone where an audit requires it */
+  }
+}
+.field.is-invalid :is(input:not([type='checkbox'], [type='radio']), select, textarea),
+.field.is-invalid .field-box {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 1px var(--danger); /* thicker without moving the layout */
+}
+.field-error {
+  margin: 6px 0 0;
+  color: var(--danger);
+  font-size: 0.8125rem;
+}
+.field-error::before {
+  content: '⚠︎' / '';
+  margin-inline-end: 6px;
+}
