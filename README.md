@@ -1,10 +1,12 @@
 # UI/UX Craft
 
-A skill for Claude that designs, builds, reviews and verifies interfaces for mobile apps and websites, in Arabic
-(right to left) and English.
+A skill for AI coding agents that designs, builds, reviews and verifies interfaces for mobile apps and websites, in
+Arabic (right to left) and English. It is plain Markdown, code and small scripts in the open
+[Agent Skills](https://agentskills.io) format, so it isn't tied to one assistant: Claude Code, Codex, Cursor, Gemini CLI
+and GitHub Copilot all read that format, and any other agent that can open files can follow it.
 
-Ask Claude for a screen and you often get something that works and looks like every other generated screen: a title,
-a column of outlined boxes, a purple button, and nothing for the moment the network drops. This skill gives Claude the
+Ask an agent for a screen and you often get something that works and looks like every other generated screen: a title,
+a column of outlined boxes, a purple button, and nothing for the moment the network drops. This skill gives it the
 two things that are missing: a way to make a screen that belongs to **your** product, and a list of what has to work
 before it may be called done.
 
@@ -12,7 +14,8 @@ before it may be called done.
 
 ## What you can ask for
 
-It loads by itself when the work is about an interface. You can also call it with `/ui-ux-craft`.
+Most agents load it by themselves when the work is about an interface. You can always ask for it by name:
+"use ui-ux-craft".
 
 | You say | It does |
 | --- | --- |
@@ -78,18 +81,36 @@ Submit the form empty, book a night, then cancel it.
 
 ## Install
 
-For all your projects in Claude Code:
+**Codex, Cursor, Gemini CLI and GitHub Copilot** share one folder:
+
+```bash
+git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+```
+
+**Claude Code** has its own:
 
 ```bash
 git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
-For one project, clone it into `.claude/skills/ui-ux-craft` inside that project.
+| Agent | For one project only | Call it |
+| --- | --- | --- |
+| Codex | `.agents/skills/ui-ux-craft` | `$ui-ux-craft`. Name it yourself: recent versions of the CLI list skills without their descriptions |
+| Cursor | `.agents/skills/ui-ux-craft` | by itself, or from the `/` menu |
+| Gemini CLI | `.agents/skills/ui-ux-craft` | by itself, or by name |
+| GitHub Copilot | `.agents/skills/ui-ux-craft` | by itself, or by name |
+| Claude Code | `.claude/skills/ui-ux-craft` | by itself, or `/ui-ux-craft` |
 
-To update: `git -C ~/.claude/skills/ui-ux-craft pull`. To remove it, delete the folder.
+**Any other agent:** put the folder in your project and add this line to the instructions file it reads, such as
+`AGENTS.md`:
 
-On claude.ai, upload the folder as a zip from the skills page. The zip has to contain the folder `ui-ux-craft`, with
-`SKILL.md` inside it.
+```
+For any interface work, read ui-ux-craft/SKILL.md first and follow it.
+```
+
+**claude.ai:** upload a zip from the skills page. It has to contain the folder `ui-ux-craft`, with `SKILL.md` inside it.
+
+To update, run `git pull` inside the folder. To remove it, delete the folder.
 
 The scripts need Python 3. Only `font_scale.py` needs a package, `fonttools`. They run on your machine and send nothing.
 
@@ -119,23 +140,25 @@ scripts/
 ## Status
 
 `1.0.0-beta`. Six of the Flutter parts have widget tests, and the showcase was walked through in light and dark, on a
-320 px screen and at 200% text. Not tested yet: real phones, haptics included, and real screen readers. The newest
+320 px screen and at 200% text. Not tested yet: real phones, haptics included, and real screen readers. It was
+built and tried with Claude Code; the folders for the other agents come from their own documentation, and reports from
+them are very welcome. The newest
 booking, cancelling and account rules have not yet been used to build a new app from nothing.
 
 Found something wrong, or a screen it made badly? Open an [issue](https://github.com/AHMED-HOMISHAN/ui-ux-craft/issues)
-with what you asked for and what you got.
+with the agent you used, what you asked for and what you got.
 
 ## بالعربية
 
 <div dir="rtl">
 
-مهارة (Skill) لـ Claude تصمم واجهات تطبيقات الجوال والمواقع، وتبنيها وتراجعها وتتأكد من عملها، بالعربية والإنجليزية.
+مهارة (Skill) لوكلاء البرمجة بالذكاء الاصطناعي، تصمم واجهات تطبيقات الجوال والمواقع، وتبنيها وتراجعها وتتأكد من عملها، بالعربية والإنجليزية. ليست مرتبطة بمساعد واحد: هي ملفات نصية وأكواد وسكربتات صغيرة بالصيغة المفتوحة [Agent Skills](https://agentskills.io)، يقرؤها Claude Code وCodex وCursor وGemini CLI وGitHub Copilot، ويستطيع اتباعها أي وكيل يفتح الملفات.
 
-حين تطلب من Claude شاشة، كثيراً ما تحصل على شيء يعمل لكنه يشبه كل شاشة مولّدة: عنوان، وصناديق محاطة بإطارات، وزر بنفسجي، ولا شيء للحظة انقطاع الشبكة. هذه المهارة تعطيه أمرين ناقصين: طريقة لصنع شاشة تخص منتجك أنت، وقائمة بما يجب أن يعمل قبل أن يقول «انتهيت».
+حين تطلب شاشة من وكيل ذكاء اصطناعي، كثيراً ما تحصل على شيء يعمل لكنه يشبه كل شاشة مولّدة: عنوان، وصناديق محاطة بإطارات، وزر بنفسجي، ولا شيء للحظة انقطاع الشبكة. هذه المهارة تعطيه أمرين ناقصين: طريقة لصنع شاشة تخص منتجك أنت، وقائمة بما يجب أن يعمل قبل أن يقول «انتهيت».
 
 ### ماذا تطلب منها
 
-تعمل تلقائياً مع أي عمل على الواجهة، أو بالأمر `/ui-ux-craft`.
+أغلب الوكلاء يشغّلونها تلقائياً مع أي عمل على الواجهة، وتستطيع دائماً أن تطلبها بالاسم: «استخدم ui-ux-craft».
 
 | تقول | فتفعل |
 | --- | --- |
@@ -172,7 +195,17 @@ with what you asked for and what you got.
 
 ### التثبيت
 
-لكل مشاريعك في Claude Code:
+لـ Codex وCursor وGemini CLI وGitHub Copilot مجلد واحد مشترك:
+
+</div>
+
+```bash
+git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+```
+
+<div dir="rtl">
+
+ولـ Claude Code مجلده:
 
 </div>
 
@@ -182,9 +215,11 @@ git clone https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-c
 
 <div dir="rtl">
 
+في Codex اطلبها بالاسم `$ui-ux-craft`، لأن إصداراته الحديثة تعرض أسماء المهارات بلا وصفها. ولأي وكيل آخر، ضع المجلد في مشروعك، واكتب في ملف التعليمات الذي يقرؤه، مثل `AGENTS.md`، أن يقرأ `ui-ux-craft/SKILL.md` قبل أي عمل على الواجهة.
+
 القواعد تصلح لأي تقنية، والأجزاء الجاهزة لـ Flutter والويب.
 
-**الحالة:** إصدار تجريبي أول. لم تُجرَّب بعد على جوال حقيقي ولا مع قارئ شاشة. إن وجدت خطأ أو شاشة خرجت سيئة، فافتح [بلاغاً](https://github.com/AHMED-HOMISHAN/ui-ux-craft/issues) واذكر ما طلبته وما حصلت عليه.
+**الحالة:** إصدار تجريبي أول. بُنيت وجُرّبت مع Claude Code، ومجلدات بقية الوكلاء مأخوذة من وثائقها الرسمية. لم تُجرَّب بعد على جوال حقيقي ولا مع قارئ شاشة. إن وجدت خطأ أو شاشة خرجت سيئة، فافتح [بلاغاً](https://github.com/AHMED-HOMISHAN/ui-ux-craft/issues) واذكر الوكيل الذي استخدمته، وما طلبته، وما حصلت عليه.
 
 </div>
 
