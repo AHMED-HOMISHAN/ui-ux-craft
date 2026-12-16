@@ -81,7 +81,7 @@ motion). Each entry says what it must do and the case that usually breaks.
 - Shows time, level and a way to cancel. Asks before discarding. An interrupted recording is kept.
 
 ### Product options
-- Each group says whether it is required and how many to pick: "Choose a size", "Up to 3 extras". A default only when nearly everyone wants it, and never the dearest. The extra cost sits beside the option and the total changes at once.
+- Each group says whether it is required and how many to pick: "Choose a size", "Up to 3 extras". A default follows the one rule of choice tiles ([components.md](components.md)). The extra cost sits beside the option and the total changes at once.
 - An unavailable option stays visible, struck through, with its reason. At the limit, the rest say why they can't be added.
 - **Breaks:** a chosen size that rules out the colour already picked; the price on the button lagging behind.
 

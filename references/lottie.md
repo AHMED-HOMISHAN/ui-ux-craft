@@ -84,7 +84,7 @@ drawing is in the page; the player is fetched for the first moment only.
 
 ```js
 prepareMoment('lottie/success_light.json');                       // on the step before
-playMoment(element, 'lottie/success_light.json', { peak: 0.33, onPeak: () => navigator.vibrate?.(15) });
+playMoment(element, 'lottie/success_light.json', { peak: 0.33, onPeak: () => { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(15); } }); // Chrome warns before the first tap
 ```
 
 Another framework has its own player. The rules stay: prepared early, space reserved, a still drawing first, stops

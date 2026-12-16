@@ -76,8 +76,8 @@ function focusTarget(control) {
 
 function reveal(field) {
   const still = reduceMotion();
-  // scroll-margin / scroll-padding on the page keep it clear of a sticky header.
-  field.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+  // To the upper third: the scroll-margin of .field, plus the page's scroll-padding for a sticky header.
+  field.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' });
   const control = controlOf(field);
   focusTarget(control).focus({ preventScroll: true }); // focus reads label, error and state aloud
   // An enhancement: iOS Safari has no vibration, and Chrome refuses it, with a warning, before the first tap on the page.

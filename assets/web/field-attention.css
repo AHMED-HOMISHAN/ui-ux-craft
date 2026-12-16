@@ -21,6 +21,11 @@
   --field: var(--field-in-card);
 }
 
+/* The first error stops near the upper third, clear of the keyboard (references/validation.md §4) */
+.field {
+  scroll-margin-block-start: 24vh;
+}
+
 .req {
   color: var(--danger);
 }
@@ -30,7 +35,7 @@
 .field :is(input:not([type='checkbox'], [type='radio']), select, textarea),
 .field-box {
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: var(--radius-control, 14px);
 }
 .field :is(input:not([type='checkbox'], [type='radio']), select, textarea) {
   background: var(--field);

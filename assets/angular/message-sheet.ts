@@ -24,7 +24,7 @@ let count = 0;
     >
       <ng-content select="[icon]" />
       <h2 class="title" [id]="id + '-title'">{{ heading() }}</h2>
-      <p class="said" [id]="id + '-said'"><ng-content /></p>
+      <div class="said" [id]="id + '-said'"><ng-content /></div>
       @if (subject()) { <p class="which">{{ subject() }}</p> }
       <div class="answers">
         @if (keep()) { <button type="button" class="btn plain press" [disabled]="busy()" (click)="open.set(false)">{{ keep() }}</button> }

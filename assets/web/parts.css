@@ -10,7 +10,7 @@
    Choice    <label class="choice in-row press"><input type="radio">  <span class="name">  <span class="detail">
              or a headless library's element that carries aria-checked or data-state="checked"
    Tiles     <div class="tiles">  as many equal columns as fit, 72 px or more each (--tile)   + times: short tiles, 48 high
-   Bar       <div class="action-bar">  the last thing in the page's column: what is chosen so far, then the button
+   Bar       <div class="action-bar">  the last thing in the page's column: what is chosen so far, then the button. Alone, it fills the bar
    Sheet     <dialog class="ask">  .title  .said  .which  <div class="answers">    + calm when nothing is lost
 
    A field gets .is-invalid when it is rejected, and .is-answered when its rule passes (field-attention.css). */
@@ -32,7 +32,7 @@
 .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 2px; }
 
 /* Buttons ------------------------------------------------------------------ */
-.btn { min-height: 48px; padding: 8px 18px; border-radius: 14px; background: var(--primary); color: var(--on-primary); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.btn { min-height: 48px; padding: 8px 18px; border-radius: var(--radius-control, 14px); background: var(--primary); color: var(--on-primary); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
 .btn:active { background: var(--primary-press); }
 .btn.wide { width: 100%; }
 .btn.second { background: var(--tint); color: var(--tint-ink); }
@@ -53,7 +53,7 @@
 .field-help { margin: 6px 0 0; font-size: var(--text-small); color: var(--ink-2); }
 .input { width: 100%; min-height: 48px; padding: 10px 14px; font-size: max(1rem, 16px); } /* under 16, iOS Safari zooms the page */
 .input::placeholder { color: var(--ink-2); opacity: 1; }
-.field .field-box { border: 0; border-radius: 16px; }
+.field .field-box { border: 0; border-radius: var(--radius-card, 16px); }
 .field.is-invalid .field-box { box-shadow: 0 0 0 5px var(--danger-tint), 0 0 0 6.5px var(--danger); background: var(--danger-tint); }
 .field .field-error { display: flex; gap: 6px; align-items: center; font-weight: 500; margin-block-start: 12px; }
 .field :is(.input, .phone, .amount) ~ .field-error { margin-block-start: 8px; }
@@ -61,7 +61,7 @@
 .field .field-error[hidden] { display: none; }
 
 /* A phone number or an amount is one left-to-right piece: code or currency, hairline, number. The box has the states, the input inside has none. */
-:is(.phone, .amount) { display: flex; align-items: center; gap: 10px; direction: ltr; min-height: 48px; padding-inline: 14px; border-radius: 14px; background: var(--field); }
+:is(.phone, .amount) { display: flex; align-items: center; gap: 10px; direction: ltr; min-height: 48px; padding-inline: 14px; border-radius: var(--radius-control, 14px); background: var(--field); }
 :is(.phone, .amount) .code { flex: none; color: var(--ink-2); padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
 .field :is(.phone, .amount) .input:is(*, :focus) { flex: 1; min-width: 0; padding-inline: 0; border: 0; background: none; box-shadow: none; }
 @media (prefers-contrast: more) { :is(.phone, .amount) { box-shadow: inset 0 0 0 1px var(--border); } }
@@ -73,7 +73,7 @@
 .amount .code { border: 0; padding: 0; }
 
 /* Choices: every option looks the same when it is chosen: tint, a 2 px line, the check in one place, a heavier name. */
-.choice { position: relative; display: grid; justify-items: center; align-content: center; min-height: 72px; padding: 9px 4px 8px; border-radius: 14px; background: var(--surface); text-align: center; cursor: pointer; transition: background-color 130ms; }
+.choice { position: relative; display: grid; justify-items: center; align-content: center; min-height: 72px; padding: 9px 4px 8px; border-radius: var(--radius-control, 14px); background: var(--surface); text-align: center; cursor: pointer; transition: background-color 130ms; }
 .choice.in-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; text-align: start; }
 .card .choice { background: var(--inset); }
 .choice .name { font-weight: 400; }
@@ -93,14 +93,14 @@
 .choice:is(:has(:focus-visible), :focus-visible) { outline: 3px solid color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 3px; }
 
 /* Message sheet: a question rises from the bottom, at the thumb. It is a <dialog>: focus, Esc and the screen reader come with it. */
-.ask { position: fixed; inset-block: auto calc(16px + env(safe-area-inset-bottom)); width: min(398px, 100% - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; margin-inline: auto; border: 0; border-radius: 22px; padding: 22px 16px 16px; background: var(--raised); color: var(--ink); text-align: center; }
+.ask { position: fixed; inset-block: auto calc(16px + env(safe-area-inset-bottom)); width: min(398px, 100% - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; margin-inline: auto; border: 0; border-radius: var(--radius-sheet, 22px); padding: 22px 16px 16px; background: var(--raised); color: var(--ink); text-align: center; }
 .ask::backdrop { background: rgb(0 0 0 / 0.55); }
 .ask .title { color: var(--danger); margin-block: 10px 2px; font-size: var(--text-title); font-weight: 500; line-height: 1.47; }
 .ask { --inset: var(--raised-inset); } /* a sheet is one step up, so what is quiet inside it is one step down */
 .ask .choice:not(:has(:checked), [aria-checked='true'], [data-state='checked']) { background: var(--raised-inset); }
 .ask.calm .title { color: var(--ink); }
 .ask .said { color: var(--ink-2); }
-.ask .which { background: var(--raised-inset); border-radius: 12px; padding: 8px 12px; margin-block-start: 14px; }
+.ask .which { background: var(--raised-inset); border-radius: min(12px, var(--radius-control, 14px)); padding: 8px 12px; margin-block-start: 14px; }
 .ask :is(form, .answers) { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.4rem, 1fr)); gap: 10px; margin-block-start: 20px; }
 .ask .btn { padding-inline: 8px; }
 
@@ -115,14 +115,15 @@
 }
 
 /* Tiles: the columns are counted in rem, so large text gets fewer of them and nothing is cut. */
-.tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile, 4.5rem)), 1fr)); }
-.tiles.times { --tile: 5.5rem; }
+.tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tile, 4.5rem)), 1fr)); } /* three options fill the row */
+.tiles.times { --tile: 5.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile)), 1fr)); } /* a time keeps its size on a day with one left */
 .times .choice { min-height: 48px; padding-block: 4px; line-height: 1.35; }
 
 /* The bar at the thumb. --page-side is the page's own side padding. Where it would cover much of the screen (text at
    200%, a phone on its side) it goes back into the page. */
 .action-bar { position: sticky; inset-block-end: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; margin-inline: calc(-1 * var(--page-side, 16px)); padding: 10px var(--page-side, 16px) calc(10px + env(safe-area-inset-bottom)); background: var(--surface); }
 .action-bar .btn { flex: 0 1 50%; }
+.action-bar .btn:is(.wide, :only-child) { flex: 1; }
 :root:has(.action-bar) { scroll-padding-block: 16px 100px; }
 @media (max-width: 17rem), (max-height: 24rem) { .action-bar { position: static; flex-wrap: wrap; } .action-bar .btn { flex: 1 1 9rem; } }
 

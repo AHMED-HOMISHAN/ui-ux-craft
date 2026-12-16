@@ -46,7 +46,7 @@ export function MessageSheet({ open, onClose, onConfirm, title, subject, confirm
     >
       {icon}
       <h2 className="title" id={`${id}-title`}>{title}</h2>
-      {children && <p className="said" id={`${id}-said`}>{children}</p>}
+      {children && <div className="said" id={`${id}-said`}>{children}</div>}
       {subject && <p className="which">{subject}</p>}
       <div className="answers">
         {keep && <button type="button" className="btn plain press" onClick={onClose} disabled={busy}>{keep}</button>}

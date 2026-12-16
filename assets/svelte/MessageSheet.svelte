@@ -44,7 +44,7 @@
 >
   {@render icon?.()}
   <h2 class="title" id="{id}-title">{title}</h2>
-  {#if children}<p class="said" id="{id}-said">{@render children()}</p>{/if}
+  {#if children}<div class="said" id="{id}-said">{@render children()}</div>{/if}
   {#if subject}<p class="which">{subject}</p>{/if}
   <div class="answers">
     {#if keep}<button type="button" class="btn plain press" disabled={busy} onclick={() => { open = false; }}>{keep}</button>{/if}

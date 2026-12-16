@@ -35,7 +35,7 @@ and map its own names onto the roles instead of renaming its classes.
 - **Focus:** `focus-visible:outline-*`. Never `outline-none` alone.
 - **Motion:** every moving utility has its `motion-reduce:` or sits under `motion-safe:`. `transition-all` animates things you did not mean: name them, `transition-[transform,opacity]`.
 - **A repeated group of classes is a component,** in the framework, not an `@apply` class. Conditional classes are whole words in the source (`isOpen ? 'bg-tint' : 'bg-surface'`): a name built from pieces (`bg-${colour}`) is never generated.
-- **Text at 200%:** Tailwind's spacing is in `rem`, so padding and gaps double together with the letters while the parts' own stay in px, and a row that fitted runs off the side. Let rows wrap (`flex-wrap`, `min-w-0`), and open the page at 360 px with the root font at 200%.
+- **Text at 200%:** Tailwind's spacing is in `rem`, so padding and gaps double together with the letters while the parts' own stay in px, and a row that fitted runs off the side. Let rows wrap (`flex-wrap`, `min-w-0`), and open the page at 360 px with the **browser's** text size at 200%: a `font-size` set on the root enlarges `rem` but not the `rem` inside media queries, so the action bar looks as if it never gives way.
 - **A font on `button` in the base layer loses** to the parts' `.btn`, which takes the font of what surrounds it. Set the family on `:root` or `body`.
 - If two class lists meet in one component, the project's `cn()` or `tailwind-merge` decides. Teach it the new text sizes, or it takes `text-small` for a colour and drops one of the two.
 
