@@ -1,7 +1,8 @@
 # Web UI: pages, dashboards, web apps
 
 Read before designing or changing anything that runs in a browser. The foundations are the same as on a
-phone ([ui-craft.md](ui-craft.md)); this is what the browser, the pointer, the keyboard and the wide
+phone ([ui-craft.md](ui-craft.md)), and how to write it in React, Vue, Svelte, Angular or Tailwind is in
+[frameworks.md](frameworks.md); this is what the browser, the pointer, the keyboard and the wide
 screen change. RTL sites add [arabic-ui.md](arabic-ui.md).
 
 ## 1. What is this page for?

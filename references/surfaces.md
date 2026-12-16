@@ -68,7 +68,7 @@ four signs together:
 3. the check, 18 to 20, in the action colour, **in the same place**: the top end corner of a tile, the end of a row,
 4. the name goes from 400 to 500.
 
-- Build it once ([choice_tile.dart](../assets/flutter/choice_tile.dart); `.choice` in [showcase.css](../assets/web/showcase/showcase.css)) and use it for all of them. No yellow ring for days and a check for cars.
+- Build it once ([choice_tile.dart](../assets/flutter/choice_tile.dart); `.choice` in [parts.css](../assets/web/parts.css), which the framework components use) and use it for all of them. No yellow ring for days and a check for cars.
 - **At rest:** surface fill, no line, no empty circle. **Unavailable:** the same fill at 45%, so the tile sinks towards what is behind it, quiet text, one word that says why ("Full"). Not the inset colour: on the page that is the page's own grey in light, and the brightest tile in dark. **Rejected:** the group's red line ([validation.md](validation.md) §4).
 - A tile doesn't change size when it is selected.
 - A status pill is the same case: on the page it takes the surface colour or its status tint, never the inset grey, which can't be seen there.
@@ -80,7 +80,7 @@ four signs together:
 - **Information first.** If hiding the picture loses nothing the person needs to choose, it gets smaller or goes. A strip of services without real photos is better as compact tiles: a distinct icon 32, name, time, price.
 - **Never the same object twice on a screen,** and never one scene with a different tool in front of it. Draw what differs: the battery, the tyre, the oil drop, not the car each time.
 - **Lines behind text are felt, not read:** at most 35% strength, and the centre of the pattern stays clear of the words. If it has to be looked past, it is too strong.
-- **The motif appears on one screen,** the home's identity surface, and on the launch screen. Not again in lists, details and confirmations. The identity **colour** may return once more, behind the person on the account screen, without the motif.
+- **The motif appears on one screen,** the home's identity surface, and on the launch screen. A product of one page has it at the top of that page, until the thing is done. Not again in lists, details and confirmations. The identity **colour** may return once more, behind the person on the account screen, without the motif.
 - **A confirmation is a receipt, not a poster:** the check and one sentence, then the details on a plain card, then what can be done with it. No scene, no full-width colour field. Its signature is one small physical trait ([screen-recipes.md](screen-recipes.md) §1).
 
 ## Checklist

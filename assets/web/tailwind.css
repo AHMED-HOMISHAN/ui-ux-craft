@@ -1,0 +1,55 @@
+/* Tailwind 4: the same tokens as utilities, and the same parts as components.
+   The project's main stylesheet holds one line: @import './craft/tailwind.css';
+   Utilities win over the parts, so <button class="btn press mt-4"> works. */
+@import 'tailwindcss';
+@import './ui-craft.css' layer(components);
+
+/* `dark:` follows <html data-theme>, and the system when it is not set. Tokens already switch by themselves,
+   so it is only for what is not a colour (a different picture, an opacity). */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(html:not([data-theme]), html:not([data-theme]) *) { @slot; }
+  }
+}
+
+/* `reference`: the variables live in tokens.css, so Tailwind must not print them a second time. */
+@theme inline reference {
+  --color-*: initial; /* New project: no bg-purple-500 to reach for. Remove this line in a project that uses the palette. */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-inset: var(--inset);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-identity: var(--identity);
+  --color-on-identity: var(--on-identity);
+  --color-on-identity-2: var(--on-identity-2);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-on-danger: var(--on-danger);
+
+  --text-*: initial;
+  --text-caption: var(--text-caption);
+  --text-small: var(--text-small);
+  --text-body: var(--text-body);
+  --text-title: var(--text-title);
+  --text-headline: var(--text-headline);
+  --text-display: var(--text-display);
+
+  --radius-control: 14px;
+  --radius-card: 16px;
+  --radius-sheet: 22px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

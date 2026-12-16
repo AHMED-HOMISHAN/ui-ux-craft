@@ -5,11 +5,14 @@
 //   Pressable(onTap: pick, isSelected: true, isChoice: true, child: tile)   one of several
 //
 // - An app that imports `package:material_ui/material_ui.dart` (Flutter 3.48+) changes the import below to it.
+// - The touch area is never under 48 by 48: a 24 icon keeps its size and takes 48 of the layout, so don't pad it again.
 // - A row or card that holds its own buttons is not wrapped in one Pressable: each target is its own.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:flutter/rendering.dart';
 
 class Pressable extends StatefulWidget {
   const Pressable({
@@ -111,20 +114,70 @@ class _PressableState extends State<Pressable> with SingleTickerProviderStateMix
             onTapCancel: isEnabled ? _up : null,
             onTapUp: isEnabled ? (_) => _up() : null,
             onTap: isEnabled ? _activate : null,
-            child: ScaleTransition(
-              scale: _controller,
-              child: DecoratedBox(
-                position: DecorationPosition.foreground,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(widget.radius),
-                  border: _isFocused ? Border.all(color: Theme.of(context).colorScheme.primary, width: 3) : null,
+            child: _TouchArea(
+              child: ScaleTransition(
+                scale: _controller,
+                child: DecoratedBox(
+                  position: DecorationPosition.foreground,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(widget.radius),
+                    border: _isFocused ? Border.all(color: Theme.of(context).colorScheme.primary, width: 3) : null,
+                  ),
+                  child: label == null ? widget.child : ExcludeSemantics(child: widget.child),
                 ),
-                child: label == null ? widget.child : ExcludeSemantics(child: widget.child),
               ),
             ),
           ),
         ),
       ),
     );
+  }
+}
+
+/// At least 48 by 48 where the parent allows it, with the child centred at its own size. A `ConstrainedBox` would
+/// stretch the child, and a `Center` would stop a full-width one from filling.
+class _TouchArea extends SingleChildRenderObjectWidget {
+  const _TouchArea({required Widget super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderTouchArea();
+}
+
+class _RenderTouchArea extends RenderShiftedBox {
+  _RenderTouchArea() : super(null);
+
+  static const _minimum = 48.0;
+
+  Size _sizeFor(BoxConstraints constraints, Size child) =>
+      constraints.constrain(Size(math.max(child.width, _minimum), math.max(child.height, _minimum)));
+
+  @override
+  double computeMinIntrinsicWidth(double height) => math.max(super.computeMinIntrinsicWidth(height), _minimum);
+
+  @override
+  double computeMaxIntrinsicWidth(double height) => math.max(super.computeMaxIntrinsicWidth(height), _minimum);
+
+  @override
+  double computeMinIntrinsicHeight(double width) => math.max(super.computeMinIntrinsicHeight(width), _minimum);
+
+  @override
+  double computeMaxIntrinsicHeight(double width) => math.max(super.computeMaxIntrinsicHeight(width), _minimum);
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) => _sizeFor(constraints, child!.getDryLayout(constraints));
+
+  @override
+  double? computeDryBaseline(BoxConstraints constraints, TextBaseline baseline) {
+    final inChild = child!.getDryBaseline(constraints, baseline);
+    if (inChild == null) return null;
+    final childSize = child!.getDryLayout(constraints);
+    return inChild + (_sizeFor(constraints, childSize).height - childSize.height) / 2;
+  }
+
+  @override
+  void performLayout() {
+    final child = this.child!..layout(constraints, parentUsesSize: true);
+    size = _sizeFor(constraints, child.size);
+    (child.parentData! as BoxParentData).offset = Alignment.center.alongOffset(size - child.size as Offset);
   }
 }

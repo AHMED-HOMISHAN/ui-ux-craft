@@ -2,7 +2,8 @@
 name: ui-ux-craft
 description: >
   Design, build, polish and verify UI and UX for any mobile app, website or web app, Arabic (RTL) or
-  English. UI: layout, colour, contrast, dark mode, fonts, icons, Apple-style motion, and a design review
+  English, in any framework: React, Next.js, Tailwind, Vue, Svelte, Angular, HTML/CSS, React Native,
+  Flutter, SwiftUI, Compose. UI: layout, colour, contrast, dark mode, fonts, icons, Apple-style motion, and a design review
   that says what to remove and add so nothing looks AI-made. UX: every state, required marks (red * or
   the word), validation on every widget (red border, shake or red pulse, scroll to it, light haptic),
   accessibility, feedback, copy, i18n, tests. Use for any screen, page, component, form, icon, font,
@@ -31,7 +32,7 @@ A refactor or bug fix **keeps the existing look**. Fonts, brand colours and layo
 
 ## Start
 
-1. **Which platform?** Detect it from the project (`pubspec.yaml`, `package.json`, `*.xcodeproj`, Gradle). Responsive web apps read both columns.
+1. **Which platform and framework?** Detect them from the project (`pubspec.yaml`, `package.json`, `*.xcodeproj`, Gradle), then open [frameworks.md](references/frameworks.md): it names the one or two short files for React, Tailwind, Vue, Svelte, Angular, React Native, SwiftUI, Compose, component libraries, or anything else. Responsive web apps read both columns below.
 2. **What exists?** Open the theme, tokens, shared components and the screen itself. Search before building: the component, the icon or the feature may already be there. Don't touch files someone else is editing.
 3. **Who, and how often?** A daily tool is calm and fast. Money needs certainty. A once-in-a-year task needs guidance, not habits.
 4. **Build, fix or review?** A review changes nothing unless asked.
@@ -45,9 +46,9 @@ A refactor or bug fix **keeps the existing look**. Fonts, brand colours and layo
 | Surfaces | [surfaces.md](references/surfaces.md), **always**: grey and black pages, no borders at rest, weights that lead and weights that rest, one way to show a choice, few pictures | the same |
 | Arabic or RTL | [arabic-ui.md](references/arabic-ui.md) | [arabic-ui.md](references/arabic-ui.md) |
 | Text sizes | [type-scale.md](references/type-scale.md), **always**: a size for every role and widget, **and the row of the font in use** | the same |
-| Icons | [icons.md](references/icons.md), **always, without being asked**: a family drawn for the product, from the kit in `assets/flutter/drawn_icon.dart` | the same, `assets/web/drawn-icons.js` |
+| Icons | [icons.md](references/icons.md), **always, without being asked**: a family drawn for the product, from the kit in the ready parts | the same |
 | Fonts | [typography.md](references/typography.md), when choosing or changing | the same |
-| Motion | [motion.md](references/motion.md) §2 first, and [motion-flutter.md](references/motion-flutter.md) in Flutter | [motion.md](references/motion.md) §2 first |
+| Motion | [motion.md](references/motion.md) §2 first, and [motion-flutter.md](references/motion-flutter.md) in Flutter | [motion.md](references/motion.md) §2 first, and the framework's own file |
 | Lottie | [lottie.md](references/lottie.md), **without being asked**, when the screen is a welcome, a big success, empty, a long wait, offline or server down: made from the product's own drawings by `scripts/make_lottie.py` | the same |
 | Last | [design-review.md](references/design-review.md): remove, add, fix | the same |
 
@@ -67,6 +68,7 @@ A refactor or bug fix **keeps the existing look**. Fonts, brand colours and layo
 Read what the task needs, not everything.
 
 - **A fix:** the one or two files it touches.
+- **A framework's file** is for writing code in it. A review of a picture doesn't need one.
 - **One new form or screen in an existing app:** surfaces, identity §7, the parts in screen-recipes, type-scale §4, icons §3, validation §3 and §4, and arabic-ui or web-ui.
 - **A new app,** in this order, each when you get there:
   1. *Before any code:* identity, surfaces, screen-recipes, arabic-ui, the font's row in type-scale §3.
@@ -76,19 +78,29 @@ Read what the task needs, not everything.
 
 ### Ready parts
 
-Copy these instead of writing them again. The notes at the top of a file say what to change.
+Copy these instead of writing them again, into one folder where their imports work:
 
-| Flutter, `assets/flutter/` | Web, `assets/web/` | Gives |
-| --- | --- | --- |
-| `pressable.dart` | `.press` in `showcase.css` | Press, keyboard focus, button or choice for a screen reader |
-| `choice_tile.dart` | `.choice` in `showcase.css` | Every option, selected in one way |
-| `message_sheet.dart` | `.ask` in `showcase.css` | Every question, warning and outcome, as a card at the bottom |
-| `field_attention.dart` | `field-attention.js`, `.css` | Required marks, red border, message, scroll, shake or pulse |
-| `drawn_icon.dart` | `drawn-icons.js` | The drawn icon family |
-| `identity_card.dart` ([picture](assets/flutter/identity_card.png)) | `.next` in `showcase.css`, `art.js` | The identity surface, a motif and a drawn scene, as an example of how to build yours |
-| `lottie_moment.dart` | `moment.js` | One light Lottie moment |
-| `app_feedback.dart` | | The one place for haptics |
-| `screen_shots.dart` | | Pictures of real screens from a widget test |
+```bash
+python3 scripts/add_parts.py react <folder>   # html vue svelte angular react-native flutter swiftui · --tailwind --moment
+```
+
+It never replaces a file. The notes at the top of each file say what to change. A project that already has its own button,
+field or sheet keeps it, and gets the behaviour.
+
+| Gives | Web, every framework: `assets/web/` | React, Vue, Svelte, Angular | React Native | Flutter | SwiftUI |
+| --- | --- | --- | --- | --- | --- |
+| Colours, sizes, motion by name | `tokens.css`, `tailwind.css` | the same | `theme.ts` | type-scale §6 | `Craft` |
+| Press, with focus and a role | `.press` `.btn` | the same | `press.tsx` | `pressable.dart` | `PressStyle` |
+| Every option, selected in one way | `.choice` | `ChoiceTile` | `choice-tile.tsx` | `choice_tile.dart` | `ChoiceTile` |
+| Every question and outcome, as a card at the bottom | `.ask`, `sheet.js` | `MessageSheet` | `message-sheet.tsx` | `message_sheet.dart` | `.messageSheet` |
+| Required marks, red border, message, scroll, shake or pulse | `field-attention.js`, `.css` | `Field`, form attention | `form.tsx` | `field_attention.dart` | `CraftField` |
+| Phone with its code, grid of tiles, short time tiles, action bar | `.phone` `.tiles` `.times` `.action-bar` | the same | | | |
+| The drawn icon family | `drawn-icons.js` | `DrawnIcon` | `drawn-icon.tsx` | `drawn_icon.dart` | |
+| One light Lottie moment | `moment.js` | the same | | `lottie_moment.dart` | |
+
+**To learn from, not to copy:** the identity surface, a motif and a drawn scene in `assets/flutter/identity_card.dart`
+([picture](assets/flutter/identity_card.png)), and `.next` with `art.js` in `assets/web/showcase/`. **Flutter only:**
+`app_feedback.dart`, the one place for haptics, and `screen_shots.dart`, pictures of real screens from a widget test.
 
 ## Work in this order
 
@@ -109,7 +121,7 @@ These hold on every screen, even when the request is small:
 - **The floor** ([identity.md](references/identity.md) §7): no new screen ships as plain fields and text on a flat background, and no default-looking control is left in it. This includes demos, tests and "simple" pages that people will see.
 - **Contrast is computed:** `python3 scripts/contrast.py '#text' '#background'`, or the whole palette with `--list pairs.txt`. Text 4.5:1, large text, icons and control borders 3:1, in light and dark.
 - **Required is visible before submit:** a red `*` or the word "Required" / «مطلوب», read aloud as a word; one style in the form, and it leaves once answered.
-- **Rejected is impossible to miss, for every kind of widget:** red border and a message on each; then scroll to the first, focus it, one shake or red pulse, one light haptic. The red leaves the moment it is fixed. Start from the tested code in `assets/flutter/` or `assets/web/`.
+- **Rejected is impossible to miss, for every kind of widget:** red border and a message on each; then scroll to the first, focus it, one shake or red pulse, one light haptic. The red leaves the moment it is fixed. Start from the tested code in `assets/`.
 - **Page:** neutral grey in light, black or almost black in dark, cards a visible step away from it ([surfaces.md](references/surfaces.md) §1). An existing product keeps its own.
 - **No borders at rest.** Space, then fill, then a hairline between rows. An outline means focused, selected or rejected.
 - **One look for "selected"** on every kind of option.
@@ -127,7 +139,7 @@ These hold on every screen, even when the request is small:
 - **Motion never makes the app feel slow:** content and buttons work from the first frame, an entrance ends within 350 ms and runs once, a loader waits 300 ms before it shows, and no splash plays to its end.
 - **At most one Lottie on a screen,** prepared early, with a still drawing in its place until it is ready, and checked with `python3 scripts/lottie_check.py`. Nothing is loaded at startup for it.
 - **Reduced motion** removes movement and keeps all the information.
-- **Nothing invented:** no made-up numbers, reviews, customers or features. When the screen needs a fact the request lacks (a price, a country code, opening hours, terms text), keep all such drafts in one clearly marked file, and list them in the report as decisions for the owner. **A missing price is never dropped in silence:** show a marked draft range, or say before the first question who sets the price and when.
+- **Nothing invented:** no made-up numbers, reviews, customers or features. When the screen needs a fact the request lacks (a price, a country code, opening hours, terms text), keep all such drafts in one clearly marked file, and list them in the report as decisions for the owner. **A missing price is never dropped in silence:** show a draft range worded as an estimate ("from 120, confirmed at the visit"), marked as a draft in that file and the report, not on the screen, or say before the first question who sets the price and when.
 
 ## Verify
 
@@ -144,6 +156,7 @@ These hold on every screen, even when the request is small:
 - [ ] Text sizes match the font's row in [type-scale.md](references/type-scale.md) §3, or the project's own scale
 - [ ] [surfaces.md](references/surfaces.md) checklist passes in light and dark: steps computed, no outlined boxes at rest, one selection style, one leading picture
 - [ ] Every state exists and was opened
+- [ ] The framework file's checklist passes, on the production build
 - [ ] The form was submitted empty: every widget reacts as [validation.md](references/validation.md) §4 says
 - [ ] Icons reviewed at real size ([icons.md](references/icons.md) §8)
 - [ ] Accessibility: name, role, state, focus, 200% text, reduced motion

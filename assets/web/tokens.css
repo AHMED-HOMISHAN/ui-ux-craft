@@ -1,0 +1,66 @@
+/* Every value the parts use, by role. Put the brand's own colours in the second block and leave the names alone.
+   light-dark() picks by color-scheme: the system decides, and <html data-theme="light|dark"> overrides it.
+   Check each new pair: python3 scripts/contrast.py '#text' '#background' */
+:root {
+  color-scheme: light dark;
+
+  /* Ground: grey page in light, black in dark (references/surfaces.md §1) */
+  --bg: light-dark(#f2f2f2, #000000);
+  --surface: light-dark(#ffffff, #1c1c1e);
+  --inset: light-dark(#f2f2f2, #2c2c2e);
+  --raised: light-dark(#ffffff, #2c2c2e); /* a sheet or bar over a card: shadows don't show on black */
+  --raised-inset: light-dark(#f2f2f2, #1c1c1e);
+  --line: light-dark(#e4e4e6, #38383a);
+  --track: light-dark(#d2d2d6, #48484a);
+  --ink: light-dark(#14202e, #f5f5f7);
+  --ink-2: light-dark(#5a626e, #b4b8c0);
+  --field: var(--surface);
+  --field-in-card: var(--inset);
+
+  /* Brand: a placeholder blue. Replace all six together. */
+  --primary: light-dark(#20558a, #9cc9f2);
+  --on-primary: light-dark(#ffffff, #0b1f33);
+  --primary-press: light-dark(#18426c, #82b8e8);
+  --tint: light-dark(#e1ecf7, #1d3a56);
+  --tint-ink: light-dark(#20558a, #9cc9f2);
+  --success: light-dark(#17694c, #7fdcb5);
+
+  /* The one identity surface and the accent that lives on it, the same in both modes (references/identity.md) */
+  --identity: #0f2340;
+  --on-identity: #ffffff;
+  --on-identity-2: #b9cae2;
+  --accent: #ffb98a;
+  --on-accent: #2b1607;
+
+  --danger: light-dark(#b3261e, #ff8a80);
+  --danger-tint: light-dark(#fdeeec, #3a2324);
+  --on-danger: light-dark(#ffffff, #2b0a07);
+
+  /* Text: the average row of references/type-scale.md §3. Use the row of the family in use. */
+  --text-caption: 0.71875rem;
+  --text-small: 0.8125rem;
+  --text-body: 0.875rem;
+  --text-title: 1rem;
+  --text-headline: 1.25rem;
+  --text-display: 1.5rem;
+  --leading: 1.5;
+
+  /* Motion (references/motion.md §3) */
+  --quick: 130ms;
+  --normal: 200ms;
+  --slow: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* The drawn icons: the same fills in both modes, only the lines change */
+  --icon-ink: light-dark(#17325a, #0b1c33);
+  --icon-free: light-dark(#17325a, #8ec2f7);
+  --icon-brand: #8ec2f7;
+  --icon-accent: #ffb98a;
+  --icon-wash: #d7e9fd;
+  --icon-counter: #c9c2f8;
+  --icon-paper: #fff3e6;
+  --icon-danger: #ff9f96;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+:root:lang(ar), :root:lang(fa), :root:lang(ur) { --leading: 1.7; }

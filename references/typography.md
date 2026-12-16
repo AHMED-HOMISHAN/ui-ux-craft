@@ -45,6 +45,8 @@ Sizes: [type-scale.md](type-scale.md). Arabic families: [arabic-ui.md](arabic-ui
 
 ## 4. Loading
 
+**Where the file comes from:** the project's own files first. On the web, the family's `@fontsource-variable/…` or `@fontsource/…` package, or `next/font` in Next.js, so it is served from the product's own address; an app bundles the files from the family's own release. With no network and no file, use the system font and say so; don't name a font that never loads.
+
 Only the used weights and scripts. Web: `font-display: swap`, WOFF2, subset, a fallback with matched metrics. Apps: bundled files with their licence, and a test that the files really load: a missing weight is silently faked.
 
 ## Checklist

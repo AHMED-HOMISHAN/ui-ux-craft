@@ -5,8 +5,9 @@ needed, at the widget, at a moment when it can be fixed. It covers **every widge
 not only text fields: a missed checkbox or an empty upload box is as invisible as a missed field, and
 usually further down the page.
 
-Tested code to start from: `assets/flutter/field_attention.dart` (with its test) and
-`assets/web/field-attention.js` and `.css` (working in `assets/web/showcase/`, through a local server).
+Tested code to start from: `Field` and its form attention for React, Vue, Svelte, Angular, React Native and SwiftUI, with a
+form written out in each framework's file ([frameworks.md](frameworks.md)); `assets/flutter/field_attention.dart` with its
+test; `assets/web/field-attention.js` and `.css` for plain HTML (working in `assets/web/showcase/`).
 
 ## 1. Where rules live
 
@@ -50,7 +51,7 @@ One behaviour for every widget, built once in the shared components. On submit w
 2. **Hidden errors are opened:** a collapsed section expands, the right tab or step is selected, and other tabs or steps holding errors show a count.
 3. **The screen scrolls to the first** in reading order, about 300 ms, stopping near the upper third: clear of the sticky header, the bottom bar and the keyboard.
 4. **After the scroll,** that widget alone takes focus and gives **one** signal, shake or pulse, with **one light haptic** on the same frame. No sound.
-5. **The moment it is fixed,** the red goes. Nothing waits for the next submit.
+5. **The moment it is fixed,** the red goes, and a pulse still beating stops with it. Nothing waits for the next submit.
 6. **Pressing again** with errors left repeats steps 3 and 4 on the first remaining one. The button never seems dead.
 
 ### Shake or pulse
@@ -167,6 +168,8 @@ Rules for both:
 
 ## 12. Tests
 
+In Flutter; the same checks for the web are in [frameworks.md](frameworks.md) §6.
+
 ```dart
 // The rule alone
 expect(PhoneRule.check('77712345'), 'Mobile number has 9 digits');
@@ -195,7 +198,8 @@ Checklist:
 - [ ] Required widgets marked with a red * or the word, one style in the form, gone once answered, and read as "required"
 - [ ] **Every** kind of widget in the form tried empty: red border, message, the right signal
 - [ ] A failed submit scrolls to the first invalid widget, clear of bars and keyboard; a second press repeats it
-- [ ] One signal and one haptic per submit, on that widget only; the pulse stops by itself
+- [ ] One signal and one haptic per submit, on that widget only; the pulse stops by itself, and at once when the answer comes
+- [ ] The first option unavailable: the focus lands on the first one that can be chosen
 - [ ] Errors in folded sections, other tabs and earlier steps are opened or counted
 - [ ] Reduced motion: no shake or pulse, everything else works
 - [ ] Server errors land in their fields; nothing typed is lost

@@ -47,6 +47,32 @@ void main() {
     expect(taps, 1);
   });
 
+  testWidgets('a bare icon gets a full touch area and is not drawn any larger', (tester) async {
+    var taps = 0;
+    const icon = SizedBox.square(key: Key('icon'), dimension: 24);
+    await tester.pumpWidget(_host(Pressable(onTap: () => taps++, label: 'Back', child: icon)));
+    expect(tester.getSize(find.byType(Pressable)), const Size(48, 48));
+    expect(tester.getSize(find.byKey(const Key('icon'))), const Size(24, 24));
+    expect(tester.getCenter(find.byKey(const Key('icon'))), tester.getCenter(find.byType(Pressable)));
+    await tester.tapAt(tester.getTopLeft(find.byType(Pressable)) + const Offset(2, 2));
+    await tester.pumpAndSettle();
+    expect(taps, 1);
+  });
+
+  testWidgets('a larger child keeps its own size, and a stretched one still fills', (tester) async {
+    await tester.pumpWidget(_host(Pressable(onTap: () {}, child: _box)));
+    expect(tester.getSize(find.byType(Pressable)), const Size(100, 50));
+
+    await tester.pumpWidget(_host(SizedBox(
+      width: 300,
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Pressable(onTap: () {}, child: const SizedBox(key: Key('row'), height: 20)),
+      ]),
+    )));
+    expect(tester.getSize(find.byKey(const Key('row'))), const Size(300, 20));
+    expect(tester.getSize(find.byType(Pressable)), const Size(300, 48));
+  });
+
   testWidgets('a button, a choice and a disabled one are announced as what they are', (tester) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(_host(Pressable(onTap: () {}, label: 'Back', child: _box)));

@@ -1,6 +1,6 @@
 # Motion: principles, tokens and the web
 
-Read before adding or changing any animation. Flutter code: [motion-flutter.md](motion-flutter.md). Lottie: [lottie.md](lottie.md).
+Read before adding or changing any animation. Flutter code: [motion-flutter.md](motion-flutter.md). React, Vue, Svelte, Angular, React Native: the motion part of their file in [frameworks.md](frameworks.md). Lottie: [lottie.md](lottie.md).
 Baseline on every screen: [ui-craft.md](ui-craft.md) §2–4.
 
 ## 1. Does it earn its place?

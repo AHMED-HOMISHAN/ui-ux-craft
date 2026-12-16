@@ -1,6 +1,10 @@
 // Marks every invalid field, then takes the user to the first one: scroll, focus, signal.
 // `errors` maps a control's id (or a .field-box id) to the sentence that says how to fix it.
 // The rules live in the logic layer; this file only shows their result.
+//
+// Plain HTML: showErrors(form, errors) writes the messages and goes to the first.
+// React, Vue, Svelte, Angular: the framework draws .is-invalid and the message, because it owns that text;
+// then goToFirstError(form), called after the DOM is updated, does the rest.
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -8,11 +12,16 @@ export function showErrors(form, errors) {
   for (const field of form.querySelectorAll('.field')) {
     const control = controlOf(field);
     setError(field, control, errors[control.id]);
-    if (errors[control.id]) openSections(field);
   }
-  const first = form.querySelector('.field.is-invalid'); // document order is reading order
-  if (first) reveal(first);
-  return !first;
+  return goToFirstError(form);
+}
+
+/** Takes the user to the first `.field.is-invalid` in `form`. True when there is none. */
+export function goToFirstError(form) {
+  const invalid = form.querySelectorAll('.field.is-invalid'); // document order is reading order
+  for (const field of invalid) openSections(field);
+  if (invalid.length) reveal(invalid[0]);
+  return !invalid.length;
 }
 
 /** An error never hides inside a closed section. */
@@ -26,7 +35,10 @@ export function clearError(field) {
 }
 
 function controlOf(field) {
-  return field.querySelector('.field-box[id]') ?? field.querySelector('input, select, textarea');
+  // Component libraries draw a select as a <button> beside a hidden native one, so a button counts when nothing else does.
+  return field.querySelector('.field-box[id]')
+    ?? field.querySelector(':is(input:not([type="hidden"]), select, textarea):not([aria-hidden="true"])')
+    ?? field.querySelector('button, [tabindex], input');
 }
 
 function setError(field, control, message) {
@@ -40,7 +52,7 @@ function setError(field, control, message) {
 }
 
 function focusTarget(control) {
-  return control.matches('.field-box') ? control.querySelector('input, button') ?? control : control;
+  return control.matches('.field-box') ? control.querySelector(':is(input, button):not(:disabled)') ?? control : control;
 }
 
 function reveal(field) {
@@ -53,8 +65,9 @@ function reveal(field) {
   if (still) return;
 
   whenVisible(field, () => {
-    if (field.dataset.signal === 'pulse') pulse(control);
-    else shake(control);
+    if (!field.classList.contains('is-invalid')) return; // answered during the scroll
+    const signal = field.dataset.signal === 'pulse' ? pulse(control) : shake(control.closest('.phone') ?? control);
+    stopWhenFixed(field, signal);
   });
 }
 
@@ -67,9 +80,16 @@ function whenVisible(element, run) {
   observer.observe(element);
 }
 
+/** Whoever removes .is-invalid, this file or the framework, the red leaves with it. */
+function stopWhenFixed(field, signal) {
+  const watch = new MutationObserver(() => { if (!field.classList.contains('is-invalid')) signal.cancel(); });
+  watch.observe(field, { attributeFilter: ['class'] });
+  signal.onfinish = signal.oncancel = () => watch.disconnect();
+}
+
 function shake(element) {
   const x = [0, 7, -6, 5, -3, 2, 0];
-  element.animate(x.map((v) => ({ transform: `translateX(${v}px)` })), { duration: 350, easing: 'ease-out' });
+  return element.animate(x.map((v) => ({ transform: `translateX(${v}px)` })), { duration: 350, easing: 'ease-out' });
 }
 
 function pulse(element) {
@@ -77,7 +97,7 @@ function pulse(element) {
   const ring = (size, opacity) =>
     `0 0 0 1px ${danger}, 0 0 0 ${size}px color-mix(in srgb, ${danger} ${opacity}%, transparent)`;
   // Three beats in 1.8 s: calm, finite, and well under three flashes per second.
-  element.animate([{ boxShadow: ring(1, 55) }, { boxShadow: ring(10, 0) }], {
+  return element.animate([{ boxShadow: ring(1, 55) }, { boxShadow: ring(10, 0) }], {
     duration: 600, iterations: 3, easing: 'ease-out',
   });
 }

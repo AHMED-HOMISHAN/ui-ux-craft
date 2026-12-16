@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parts</title></head>
+<body>
+<main>
+  <h1 data-t="title"></h1>
+  <form novalidate>
+    <div class="space"></div>
+    <div class="field" data-signal="shake">
+      <label class="field-label plain" for="name"><span data-t="name"></span> <span class="req" aria-hidden="true">*</span></label>
+      <input class="input" id="name" aria-required="true" aria-describedby="name-help name-error">
+      <p class="field-help" id="name-help" data-t="nameHelp"></p>
+      <p class="field-error" id="name-error" hidden></p>
+    </div>
+    <fieldset class="field" data-signal="pulse" aria-describedby="time-error">
+      <legend class="field-label"><span data-t="time"></span> <span class="req" role="img" data-label="required">*</span></legend>
+      <div class="field-box" id="time">
+        <label class="choice in-row press"><input type="radio" name="time" value="am"><span data-icon="sun"></span><span class="grow"><span class="name" data-t="am"></span><span class="detail" data-t="amDetail"></span></span></label>
+        <label class="choice in-row press"><input type="radio" name="time" value="pm"><span data-icon="moon"></span><span class="grow"><span class="name" data-t="pm"></span><span class="detail" data-t="pmDetail"></span></span></label>
+      </div>
+      <p class="field-error" id="time-error" hidden></p>
+    </fieldset>
+    <fieldset class="field" data-signal="pulse" aria-describedby="terms-error">
+      <legend class="field-label"><span data-t="terms"></span> <span class="req" role="img" data-label="required">*</span></legend>
+      <div class="field-box" id="terms">
+        <label class="choice in-row press"><input type="checkbox" name="terms"><span class="grow"><span class="name" data-t="accept"></span></span></label>
+      </div>
+      <p class="field-error" id="terms-error" hidden></p>
+    </fieldset>
+    <div class="row">
+      <button class="btn wide press" data-t="send"></button>
+      <button type="button" class="btn danger press" id="open" data-t="open"></button>
+      <p role="status"></p>
+    </div>
+  </form>
+</main>
+<dialog class="ask" aria-labelledby="ask-title" aria-describedby="ask-said">
+  <span data-icon="calendarNo" data-size="64"></span>
+  <h2 class="title" id="ask-title" data-t="ask"></h2>
+  <p class="said" id="ask-said" data-t="said"></p>
+  <p class="which" data-t="subject"></p>
+  <form method="dialog"><button class="btn plain press" value="" data-t="no"></button><button class="btn stop press" value="yes" data-t="yes"></button></form>
+</dialog>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

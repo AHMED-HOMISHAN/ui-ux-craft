@@ -1,6 +1,7 @@
 # UI/UX Craft
 
-Designs, builds, reviews and verifies interfaces for mobile apps and websites, in Arabic and English. Use when making or
+Designs, builds, reviews and verifies interfaces for mobile apps and websites, in Arabic and English, in React, Next.js,
+Vue, Svelte, Angular, Tailwind, plain HTML, React Native, Flutter and SwiftUI. Use when making or
 improving any screen, page, form or component, when a design looks generic or AI-made, or when asking "is it ready?".
 
 ```bash
@@ -16,7 +17,7 @@ a column of outlined boxes, a purple button, and nothing for the moment the netw
 two things that are missing: a way to make a screen that belongs to **your** product, and a list of what has to work
 before it may be called done.
 
-[العربية](#بالعربية) · [Install](#install) · [What it covers](#what-it-covers) · [Ready code](#ready-code) · [Status](#status)
+[العربية](#بالعربية) · [Install](#install) · [Frameworks](#frameworks) · [What it covers](#what-it-covers) · [Ready code](#ready-code) · [Status](#status)
 
 ## What you can ask for
 
@@ -34,6 +35,27 @@ Most agents load it by themselves when the work is about an interface. You can a
 It works in this order: the problem as the user sees it, the product's identity, structure, every state, behaviour,
 icons and wording, motion, then a design review on the rendered screen. In an existing product, your request and your
 design system always win over the skill's own taste, and a bug fix keeps the look you have.
+
+## Frameworks
+
+The agent finds out what the project uses, opens the short guide for it, and writes in that framework's own way.
+
+| Framework | Guide | Ready parts | Checked how |
+| --- | --- | --- | --- |
+| HTML and CSS, or any framework that ends as HTML | yes | yes | Chrome, production build |
+| React | yes | yes | Chrome, production build; and in Next.js |
+| Vue | yes | yes | Chrome, production build |
+| Svelte 5 | yes | yes | Chrome, production build |
+| Angular | yes | yes | Chrome, production build, reactive forms |
+| Tailwind 4 | yes | the same parts, with the tokens as utilities | With React, in Chrome |
+| React Native | yes | yes | Types, and drawn in Chrome. Not on a phone yet |
+| Flutter | yes | yes | Widget tests |
+| SwiftUI | yes | yes | Compiled, opened on an iPhone simulator |
+| Jetpack Compose | a table of where each rule lives | not yet | Not compiled |
+| shadcn/ui, MUI, Ant Design, Bootstrap, Vuetify, Angular Material and others | what to change in their defaults | | Guidance only, not run |
+
+Nuxt, SvelteKit and Tailwind 3 are covered in their framework's guide and were not built as whole projects. On the web,
+every framework shares one stylesheet and one script, so the same form looks and behaves the same in all of them.
 
 ## What it covers
 
@@ -66,20 +88,24 @@ Hijri dates where people use them, grammar in counts, and sentences a person wou
 
 ## Ready code
 
-Parts to copy, so they aren't written again for each project. The rules apply to any framework; the code is for
-Flutter and the web.
+Parts to copy, so they aren't written again for each project. One command puts the right files in one folder and never
+replaces a file that is there:
 
-| Part | Flutter | Web |
-| --- | --- | --- |
-| Press with keyboard focus and a screen-reader role | yes | yes |
-| A choice tile for every kind of option | yes | yes |
-| A bottom sheet for questions and warnings | yes | yes |
-| Required marks, errors, shake and pulse | yes | yes |
-| The drawn icon family | yes | yes |
-| An identity card, as an example to learn from | yes | yes |
-| A light Lottie moment | yes | yes |
-| One place for haptics | yes | |
-| Screen pictures from a test | yes | |
+```bash
+python3 scripts/add_parts.py react src/components/craft --tailwind
+```
+
+| Part | Web, React, Vue, Svelte, Angular | React Native | SwiftUI | Flutter |
+| --- | --- | --- | --- | --- |
+| Colours and sizes by name, light and dark | yes | yes | yes | in the guide |
+| Press with keyboard focus and a screen-reader role | yes | yes | yes | yes |
+| A choice tile for every kind of option | yes | yes | yes | yes |
+| A bottom sheet for questions and warnings | yes | yes | yes | yes |
+| Required marks, errors, shake and pulse | yes | yes | yes | yes |
+| The drawn icon family | yes | yes | | yes |
+| A light Lottie moment | yes | | | yes |
+| One place for haptics | | | | yes |
+| Screen pictures from a test | | | | yes |
 
 `assets/web/showcase/` is a complete example: an invented stargazing app with home, trip, booking, ticket, my trips,
 cancelling and account, in light and dark. To try it, run `python3 -m http.server -d assets/web` and open `/showcase/`.
@@ -133,7 +159,8 @@ The scripts need Python 3. Only `font_scale.py` needs a package, `fonttools`. Th
 
 ```
 SKILL.md                    what to read, the order of work, what is never skipped
-references/                 26 files, each read only when the task needs it
+references/                 35 files, each read only when the task needs it
+  frameworks  frameworks/                          where each rule lives in React, Vue, Angular and the rest
   identity  screen-recipes                         what makes it look designed
   surfaces  mobile-ui  web-ui  arabic-ui  ui-craft look and layout
   type-scale  typography  icons                    text sizes, fonts, icons
@@ -142,9 +169,12 @@ references/                 26 files, each read only when the task needs it
   validation  accessibility  feedback              behaviour
   components  components-more  patterns  delight   widget by widget
   i18n  copy-ar  copy-en  testing  measure         language and proof
+assets/web/                 the web parts every framework shares, and the showcase
+assets/react/  vue/  svelte/  angular/  react-native/  swiftui/
 assets/flutter/             the Flutter parts, six of them with tests
-assets/web/                 the web parts and the showcase
+tests/                      the same form built in every framework, and the checks it goes through
 scripts/
+  add_parts.py              copies the ready parts for one framework into a project
   contrast.py               WCAG contrast for one pair or a whole palette, and the nearest shade that passes
   empty_space.py            the largest blank band of each screenshot
   font_scale.py             text sizes and line heights for a font file
@@ -154,7 +184,8 @@ scripts/
 
 ## Status
 
-`1.0.0-beta`. Six of the Flutter parts have widget tests, and the showcase was walked through in light and dark, on a
+`1.0.0-beta`. The parts for the web frameworks pass the same checks in Chrome, six of the Flutter parts have widget tests,
+and the showcase was walked through in light and dark, on a
 320 px screen and at 200% text. Not tested yet: real phones, haptics included, and real screen readers. It was
 built and tried with Claude Code; the folders for the other agents come from their own documentation, and reports from
 them are very welcome. The newest
@@ -182,6 +213,24 @@ with the agent you used, what you asked for and what you got.
 | «راجع هذه الصفحة» | تكتب تقريراً فيه القيمة الدقيقة لكل إصلاح، ولا تغيّر شيئاً إلا إذا طلبت |
 | «النموذج لا يفعل شيئاً عند الإرسال» | تضيف علامات المطلوب، وأخطاء واضحة، وانتقالاً إلى أولها، واختبارات |
 | «هل هو جاهز؟» | تفحص الشاشة في الوضعين، وعلى جوال صغير، وبخط كبير، وبلا شبكة، وفارغة |
+
+### أطر العمل
+
+تتعرف على تقنية مشروعك، وتفتح الدليل القصير الخاص بها، وتكتب بأسلوبها.
+
+| التقنية | دليل | أجزاء جاهزة |
+| --- | --- | --- |
+| React وNext.js | نعم | نعم |
+| Vue وNuxt | نعم | نعم |
+| Svelte وSvelteKit | نعم | نعم |
+| Angular | نعم | نعم |
+| Tailwind | نعم | الأجزاء نفسها، والألوان والأحجام أصناف جاهزة |
+| HTML وCSS، وأي إطار ينتهي إلى HTML | نعم | نعم |
+| React Native | نعم | نعم، ولم تُجرَّب على جوال بعد |
+| Flutter | نعم | نعم |
+| SwiftUI | نعم | نعم |
+| Jetpack Compose | جدول بمكان كل قاعدة | ليس بعد |
+| مكتبات مثل shadcn/ui وMUI وAnt Design وBootstrap | ما يجب تغييره في شكلها الافتراضي | |
 
 ### المظهر
 
@@ -244,7 +293,7 @@ git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-
 
 في Codex اطلبها بالاسم `$ui-ux-craft`، لأن إصداراته الحديثة تعرض أسماء المهارات بلا وصفها. ولأي وكيل آخر، ضع المجلد في مشروعك، واكتب في ملف التعليمات الذي يقرؤه، مثل `AGENTS.md`، أن يقرأ `ui-ux-craft/SKILL.md` قبل أي عمل على الواجهة.
 
-القواعد تصلح لأي تقنية، والأجزاء الجاهزة لـ Flutter والويب.
+القواعد تصلح لأي تقنية. ولنسخ الأجزاء الجاهزة إلى مشروعك: `python3 scripts/add_parts.py react <folder>`.
 
 **الحالة:** إصدار تجريبي أول. بُنيت وجُرّبت مع Claude Code، ومجلدات بقية الوكلاء مأخوذة من وثائقها الرسمية. لم تُجرَّب بعد على جوال حقيقي ولا مع قارئ شاشة. إن وجدت خطأ أو شاشة خرجت سيئة، فافتح [بلاغاً](https://github.com/AHMED-HOMISHAN/ui-ux-craft/issues) واذكر الوكيل الذي استخدمته، وما طلبته، وما حصلت عليه.
 

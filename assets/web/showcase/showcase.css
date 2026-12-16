@@ -5,7 +5,7 @@
 :root {
   color-scheme: light;
   /* The ground is neutral (references/surfaces.md): the hue belongs to the action and to one surface. */
-  --bg: #f2f2f2;  --surface: #ffffff;  --inset: #f2f2f2;
+  --bg: #f2f2f2;  --surface: #ffffff;  --inset: #f2f2f2;  --raised: #ffffff;  --raised-inset: #f2f2f2;
   --ink: #12233b;  --ink-2: #5a626e;  --line: #e4e4e6;  --track: #d2d2d6;
   --primary: #1d4677;  --on-primary: #ffffff;  --primary-press: #16375f;
   --tint: #e1ecf9;  --tint-ink: #1d4677;
@@ -18,18 +18,15 @@
   /* The drawn family: the same fills in both modes. Only the ink and the free lines change. */
   --icon-ink: #17325a; --icon-free: #17325a; --icon-brand: #8ec2f7; --icon-accent: #ffb98a;
   --icon-wash: #d7e9fd; --icon-counter: #c9c2f8; --icon-paper: #fff3e6; --icon-danger: #ff9f96;
-  --warning: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22 fill=%22%23000%22%3E%3Cpath d=%22M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z%22/%3E%3C/svg%3E");
-  --check: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M3 8.5l3.2 3L13 4.8%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
   --text-caption: 0.71875rem; --text-small: 0.8125rem; --text-body: 0.875rem; --text-title: 1rem; --text-headline: 1.25rem; --text-display: 1.5rem; /* Readex Pro's row, from font_scale.py */
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
   /* Near black with a trace of the night in it, and cards a computed step up: this product is about the sky. */
-  --bg: #04070d;  --surface: #131f33;  --inset: #21304b;
+  --bg: #04070d;  --surface: #131f33;  --inset: #21304b;  --raised: #21304b;  --raised-inset: #131f33;
   --ink: #f3f6fb;  --ink-2: #b4c0d2;  --line: #2a3a56;  --track: #3b4d6e;
   --primary: #a9cdfb;  --on-primary: #0b1c33;  --primary-press: #8fbcf5;
   --tint: #1f4068;  --tint-ink: #a9cdfb;
-  --check: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M3 8.5l3.2 3L13 4.8%22 fill=%22none%22 stroke=%22%230b1c33%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
   --success: #7fdcb5;  --success-tint: #123b36;
   --danger: #ff9c94;  --danger-tint: #3a2230;  --on-danger: #2b0a07;
   --night: #1d4379;
@@ -71,18 +68,11 @@ h1.title { font-weight: 700; }
 .headline { font-size: var(--text-headline); font-weight: 700; line-height: 1.47; }
 
 /* Shared parts ---------------------------------------------------------- */
-.press { transition: transform 180ms cubic-bezier(0.2, 1.3, 0.4, 1), background-color 90ms; }
-.press:active { transform: scale(0.97); transition-duration: 60ms; }
 .round::after { content: ''; position: absolute; inset: -4px; } /* drawn 40, touched 48 */
 .round { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); position: relative; }
 .round .dot { position: absolute; inset-block-start: 5px; inset-inline-end: 6px; width: 7px; height: 7px; border-radius: 9px; background: var(--danger); border: 2px solid var(--surface); box-sizing: content-box; }
 .card { background: var(--surface); border-radius: 16px; } /* the fill separates it: no line, no shadow */
 .pill { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 99px; font-size: var(--text-caption); font-weight: 500; background: var(--success-tint); color: var(--success); white-space: nowrap; }
-.btn { min-height: 48px; padding: 8px 18px; border-radius: 14px; background: var(--primary); color: var(--on-primary); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.btn:active { background: var(--primary-press); }
-.btn.wide { width: 100%; }
-.btn.second { background: var(--tint); color: var(--tint-ink); }
-.btn.danger { background: none; color: var(--danger); }
 .link { color: var(--tint-ink); font-weight: 500; font-size: var(--text-small); min-height: 44px; display: inline-flex; align-items: center; gap: 4px; }
 .section { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 2px; min-height: 44px; }
 .price { display: inline-flex; align-items: baseline; gap: 4px; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
@@ -161,29 +151,9 @@ h1.title { font-weight: 700; }
 .chosen .pic { width: 50px; height: 50px; border-radius: 11px; overflow: hidden; flex: none; }
 .chosen .pic svg { width: 100%; height: 100%; }
 .field { margin-block-end: 16px; }
-.field-label { display: flex; align-items: baseline; gap: 6px; font-size: var(--text-title); font-weight: 500; line-height: 1.47; margin-block-end: 6px; } /* a question heads its part of the form: medium, not bold */
-.field-label.plain { font-size: var(--text-small); font-weight: 400; color: var(--ink-2); }
-.field-label .req { font-size: 0.75rem; font-weight: 400; }
-.field .field-box { border: 0; border-radius: 16px; }
-.field.is-invalid .field-box { box-shadow: 0 0 0 5px var(--danger-tint), 0 0 0 6.5px var(--danger); background: var(--danger-tint); }
-.field .field-error { display: flex; gap: 6px; align-items: center; font-weight: 500; margin-block-start: 12px; }
-.field .field-error::before { content: ''; margin: 0; width: 16px; height: 16px; flex: none; background: currentColor; mask: var(--warning) center / contain no-repeat; }
-.field .field-error[hidden] { display: none; }
 .nights { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.6rem, 1fr)); gap: 8px; }
-/* Every option looks the same when it is chosen: tint, a 2 px line, the check in one place, a heavier name. */
-.choice { position: relative; display: grid; justify-items: center; align-content: center; min-height: 72px; padding: 9px 4px 8px; border-radius: 14px; background: var(--surface); text-align: center; cursor: pointer; transition: background-color 130ms; }
-.choice.in-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; text-align: start; }
-.choice .name { font-weight: 400; }
-.choice::after { content: ""; position: absolute; inset-block-start: 6px; inset-inline-end: 6px; width: 18px; height: 18px; border-radius: 18px; background: var(--check) center / 12px no-repeat var(--primary); transform: scale(0); transition: transform 130ms ease-out; }
-.choice.in-row::after { position: static; flex: none; }
-.choice:has(:checked) { background: var(--tint); box-shadow: inset 0 0 0 2px var(--primary); }
-.choice:has(:checked) .name { font-weight: 500; }
-.choice:has(:checked)::after { transform: none; }
-.choice:has(:disabled) { background: color-mix(in srgb, var(--surface) 45%, transparent); color: var(--ink-2); }
-.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .nights .name { font-size: 1.125rem; line-height: 1.3; }
 .nights .moon { width: 22px; height: 22px; margin-block-end: 2px; }
-label:has(:focus-visible) { outline: 3px solid color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 3px; }
 .moon .disc { fill: #2d466e; } .moon .lit { fill: #ffd9a8; }
 :root[data-theme='dark'] .moon .disc { fill: #3d5684; }
 .hint { display: flex; gap: 8px; align-items: center; margin-block-start: 6px; color: var(--success); font-weight: 400; }
@@ -192,14 +162,8 @@ label:has(:focus-visible) { outline: 3px solid color-mix(in srgb, var(--primary)
 .counter .round { background: var(--tint); color: var(--tint-ink); border-radius: 12px; }
 .counter .icon { width: 18px; height: 18px; stroke: currentColor; stroke-width: 14; } /* as strong as the drawn icons beside it */
 .counter .round[disabled] { opacity: 0.45; cursor: default; }
+.field .phone .input { letter-spacing: 0.04em; }
 .counter output { min-width: 44px; text-align: center; font-weight: 500; font-size: var(--text-title); }
-.field .phone { display: flex; align-items: center; direction: ltr; background: var(--surface); border-radius: 14px; min-height: 48px; padding-inline: 14px; gap: 10px; }
-.phone .code { font-weight: 400; color: var(--ink-2); padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
-.field .phone input { border: 0; background: none; flex: 1; min-width: 0; min-height: 46px; outline: 0; font-size: max(1rem, 16px); /* under 16, iOS Safari zooms the page */ letter-spacing: 0.04em; box-shadow: none !important; }
-.phone input::placeholder { color: var(--ink-2); opacity: 1; }
-.phone:focus-within { box-shadow: inset 0 0 0 2px var(--primary); }
-.field.is-invalid .phone + .field-error { margin-block-start: 8px; }
-.field.is-invalid .phone { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-tint); }
 
 /* What makes up the total, before it is agreed to */
 .sum { padding: 10px 14px; display: grid; gap: 4px; }
@@ -247,17 +211,6 @@ label:has(:focus-visible) { outline: 3px solid color-mix(in srgb, var(--primary)
 .trip-card .manage { margin-block: 12px 0; }
 .manage { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 8px; margin-block: 12px 4px; }
 .rule { text-align: center; margin-block-end: 16px; }
-/* A question rises from the bottom, at the thumb. It is still a <dialog>: focus, Esc and the screen reader come with it. */
-.ask { position: fixed; inset-block: auto calc(16px + env(safe-area-inset-bottom)); width: min(398px, 100% - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; margin-inline: auto; border: 0; border-radius: 22px; padding: 22px 16px 16px; background: var(--surface); color: var(--ink); text-align: center; }
-.ask::backdrop { background: rgb(0 0 0 / 0.55); }
-.ask .title { color: var(--danger); margin-block: 10px 2px; }
-.ask .which { background: var(--inset); border-radius: 12px; padding: 8px 12px; margin-block-start: 14px; }
-:root[data-theme='dark'] .ask .which { background: var(--surface); }
-.ask form { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.4rem, 1fr)); gap: 10px; margin-block-start: 20px; }
-.ask .btn { padding-inline: 8px; }
-.btn.plain { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
-.btn.stop { background: var(--danger); color: var(--on-danger); }
-[data-theme='dark'] .ask { background: var(--inset); } /* over a card it rises one more step: a shadow does not show on black */
 
 /* Account: the light and dark switch lives here, not over the content. */
 .who { display: flex; align-items: center; gap: 14px; padding: 16px 14px; margin-block-start: 10px; }
@@ -270,7 +223,6 @@ label:has(:focus-visible) { outline: 3px solid color-mix(in srgb, var(--primary)
 :root[dir='rtl'] .leave, [dir='rtl'] .leave { transform: scaleX(-1); } /* out of the door, towards the end of the line */
 .why { display: inline-flex; align-items: center; gap: 2px; position: relative; color: var(--tint-ink); font-weight: 500; white-space: nowrap; }
 .why::after { content: ''; position: absolute; inset: -14px -10px; } /* a full target around a small amount */
-.ask.calm .title { color: var(--ink); }
 .ask.calm .sum { text-align: start; background: var(--inset); border-radius: 14px; margin-block: 12px 10px; }
 :root[data-theme='dark'] .ask.calm .sum { background: var(--surface); }
 .segments { display: grid; grid-template-columns: 1fr 1fr 1.35fr; padding: 4px; border-radius: 14px; }
@@ -291,8 +243,6 @@ label:has(:focus-visible) { outline: 3px solid color-mix(in srgb, var(--primary)
   @keyframes draw { from { stroke-dashoffset: 1; } }
   .view:not([hidden]) .constellation.draw circle { animation: star 200ms ease-out backwards; animation-delay: calc(var(--i) * 70ms + 80ms); }
   @keyframes star { from { opacity: 0; } }
-  .ask[open] { animation: rise 280ms cubic-bezier(0.2, 0.9, 0.2, 1); }
-  @keyframes rise { from { transform: translateY(calc(100% + 24px)); } }
 }
 @media (max-width: 350px) {
   .segments button { flex-direction: column; }
