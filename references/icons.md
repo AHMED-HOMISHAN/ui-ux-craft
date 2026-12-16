@@ -43,9 +43,9 @@ Small illustrations that share one hand: **a dark ink outline with soft pastel f
 
 **Make it this product's, not the kit's:**
 
-1. Put the brand's hues in the six fill roles and its darkest shade in the ink. The whole family changes at once.
+1. Put the three families of the colour plan ([identity.md](identity.md) §6) in the six fill roles, so some roles share a hue, and the brand's darkest shade in the ink. The whole family changes at once.
 2. **Draw five or six from the product's own world** ([identity.md](identity.md) §2): a tent and a mountain for night trips, a tooth and a brush for a dentist, a sack and a scoop for a roaster. Those are what people remember.
-3. Delete the drawings the product doesn't use. The tests that come with the kit don't depend on any of them.
+3. Delete the drawings the product doesn't use, the whole kit if it uses none. The tests that come with the kit don't depend on any of them.
 
 **A face** is two short eyes and a small smile. It belongs on people, the bell, support, the moon, a star, a shopping bag. **Never** on a lock, a shield, money, a warning, deletion, health or law. One or two faces in view at a time. A bank, a clinic or a field tool takes `face: false` and keeps the soft shapes.
 

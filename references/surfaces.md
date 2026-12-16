@@ -21,8 +21,8 @@ surface, not in the background, the cards and the text at the same time.
 **Dark mode is checked as its own design:**
 
 - **The steps must be visible.** In dark, surface against page at least 1.2:1 and inset against surface at least 1.2:1; in light 1.1:1 is enough, because white on grey is easier to see. Compute them: `contrast.py --list` takes a minimum at the end of each line (`card on page, dark  #1C1C1E  #000000  1.2`). Two dark blues a shade apart look like one on a phone in daylight.
-- **Two grounds, choose one.** *Neutral:* the table above, for most products. *Tinted:* when the product's world has a colour of its own (a night sky, the sea) and grey cards make it feel like another app, keep the page almost black with a trace of that hue and give the cards the hue at low strength, with the same steps: `#04070D`, `#131F33`, `#21304B`. Not for a product whose action, icons **and** pictures are that hue too: then everything is one colour.
-- **A coloured page** (identity §8) keeps every number here, measured on its own colour: cards a visible step from it, second text 4.5:1 on the page **and** on the card, the line that means selected 3:1 on both. A strong page wants white or near-white cards and a dark ink rather than tinted cards. The action colour comes from another hue, or is the ink itself. In dark it becomes the tinted ground above, not the same bright page.
+- **Two grounds, choose one.** *Neutral:* the table above, for most products. *Tinted:* when the product's world has a colour of its own (a night sky, the sea) and grey cards make it feel like another app, keep the page almost black with a trace of that hue and give the cards the hue at low strength, with the same steps: `#04070D`, `#131F33`, `#21304B`. If the action is that hue too, it needs a clearly lighter tint, or everything is one colour.
+- **A coloured page** (identity §8) keeps every number here, measured on its own colour: cards a visible step from it, second text 4.5:1 on the page **and** on the card, the line that means selected 3:1 on both. A strong page wants white or near-white cards and a dark ink rather than tinted cards. The page and the identity surface are both large, so their hues are neighbours or the page is so pale that it is nearly grey ([identity.md](identity.md) §6). The action keeps the main hue. **Danger, success and links stand on the page too:** compute them there, not only on a card; a red that passes on white can be 3.5:1 on a green page. Use one shade that passes on both. In dark it becomes the tinted ground above, not the same bright page.
 - **The identity surface still stands out:** at least 1.5:1 against a card and against the page. On a tinted ground it has to be brighter and richer than in light mode, and the accent does the rest.
 - A sheet or a floating tab bar over a card rises one more step (the inset colour), because a shadow does not show on black.
 
@@ -64,7 +64,7 @@ A screen where titles, questions, names and buttons are all bold is tiring, and 
 Every option in the product, whatever it holds (a car, a day, a time, a service, a payment method), uses the same
 four signs together:
 
-1. the fill turns to the brand's tint,
+1. the fill turns to the tint of the action's own hue,
 2. a 2 px line in the action colour,
 3. the check, 18 to 20, in the action colour, **in the same place**: the top end corner of a tile, the end of a row,
 4. the name goes from 400 to 500.
@@ -90,5 +90,5 @@ four signs together:
 - [ ] At rest, no outlined boxes; no box inside a box
 - [ ] Blurred, the screen has one first thing; 700 two or three times, everything explanatory at 400
 - [ ] Every kind of option is selected the same way
-- [ ] One leading picture; no object drawn twice; the motif only on home
+- [ ] One leading picture; no object drawn twice; the motif, as a pattern, only on home
 - [ ] In dark, second text reaches 7:1 and the brand's hue sits in one surface and the actions

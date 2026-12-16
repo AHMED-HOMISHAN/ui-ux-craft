@@ -64,7 +64,7 @@ Drawing it so that it looks made, not generated:
 - **Dark mode is a second drawing to judge,** not a recolour to trust. A shape filled with the page's colour (a torn edge, a row of teeth, hills) changes meaning when the page turns dark. Look at the silhouette alone and ask again what it is.
 - **Large text:** words come first. From about 150%, a drawing that shares a row with text moves under it, shrinks or goes; only pictures that carry information stay.
 - **Under the status bar:** the surface runs to the top edge, its content starts below the safe area, and the clock takes light icons. If the page scrolls under the clock, keep a strip of the surface's colour behind it until the page background arrives, then switch the icons.
-- It appears on the home's identity surface and the launch screen. Not on other screens, lists, fields or cards: the second time it is wallpaper.
+- It appears on the home's identity surface and the launch screen. As a pattern it isn't repeated on other screens: the second time it is wallpaper. **A material is another matter:** if things in this product are made of it (a stitched edge, a torn ticket, a scooped label), that edge may be the shape of its cards and buttons everywhere, with no pattern behind the words.
 
 **Worked examples:** `SwellMotif` in [identity_card.dart](../assets/flutter/identity_card.dart) for Flutter, with the surface around it, and `trails()` in `assets/web/showcase/art.js` as an inline SVG with `aria-hidden`. Take the construction; the geometry belongs to their products.
 
@@ -85,14 +85,32 @@ A placeholder for a missing photo is the brand's mark on its tint, at the same r
 
 ## 6. Colours, step by step
 
+**First the plan, in words.** Every colour can have a good reason and the app still look as if five people painted it:
+contrast is computed pair by pair, harmony is not. So decide how many colours there are before choosing any.
+
+| Family | Where it lives | How much of a screen |
+| --- | --- | --- |
+| **Ground** | Page, cards, fields, bars | 70% or more. Neutral, or one pale colour (§8) |
+| **Main,** one hue | The identity surface, the action, **the selected option,** links, the main bars of a chart | 10 to 30% |
+| **Accent,** one hue | The small label on the identity surface, a dot, one fill in the icons | Under 5% |
+
+- **Three families on a screen at most,** the same three on every screen and in both modes. A family is one hue with its light and dark shades: plum, its button and its pale tint are one. Greys don't count. Success and danger don't either, as long as they are only words, icons and errors.
+- **One job, one colour.** A plum button beside an amber "selected" is two brands. The tint of a chosen option comes from the action's hue.
+- **Two large areas don't face each other.** Colours from opposite sides of the circle (green and plum, yellow and violet) fight when both are big. One of them is large and the other is a detail, or one goes nearly grey.
+- **Pictures join the plan.** A set of drawings has one background for all, not a colour each, and its fills come from the three families; a product with its own colour (a juice, a fabric) keeps it on the thing itself. Real photos are free.
+- **Exception, play:** a child's game may have a box of four or five paints for the things to play with. What stands around them, page, buttons and forms, stays with one.
+- **Three plans before one.** Write three, each led by another thing from §2 and with main hues at least 90° apart, one line each: *"Main: ink blue, from the stamp. Accent: brick. Ground: grey."* Take the one a competitor couldn't use. When the user is there and the product is new, show them the three.
+
+Then count on the captures, because a screen can break a good plan: `python3 scripts/color_families.py shots/*.png`.
+
 1. **Surface colour:** the brand's hue, taken dark and rich (lightness 12–25%). If the brand is light or bright, deepen it until white text reaches 7:1.
-2. **Action colour:** light mode, the brand at a lightness where white text passes 4.5:1. Dark mode, usually the accent or a light tint of the brand with dark text on it.
-3. **Accent:** from the world (lamp light, brass, a fruit), across the colour wheel from the surface. It must pass 4.5:1 on the surface.
+2. **Action colour:** light mode, the surface's hue at a lightness where white text passes 4.5:1. Dark mode, a light tint **of the same hue** with dark text on it, so that it is the same app at night.
+3. **Accent:** from the world, and not warm by habit: a cool one on a warm surface is as good. Far enough from the main hue to be seen, and not mistaken for danger or success. It must pass 4.5:1 on the surface.
 4. **Neutrals:** grey without a hue, from [surfaces.md](surfaces.md) §1, unless the page is one of the things this product changes (§8). Text may be a very dark shade of the brand.
 5. **Dark mode:** the page is black or almost black, and the cards are neutral or carry a little of the world's hue, at the steps in [surfaces.md](surfaces.md) §1. On a neutral ground the identity surface is the only large coloured area.
 6. Compute every pair: `python3 scripts/contrast.py`.
 
-Colours that everyone reaches for without a reason: violet to blue, cream with terracotta, black with neon green. Use them only if the product's world really is that.
+Colours that everyone reaches for without a reason: violet to blue, cream with terracotta, black with neon green, plum or burgundy with amber on a soft green. Use them only if the product's world really is that.
 
 ## 7. The floor
 
@@ -124,14 +142,14 @@ The numbers and looks in this skill are of two kinds. Mixing them up gives every
 
 | Default | May become | When the world asks for it | What still holds |
 | --- | --- | --- | --- |
-| **Page** grey, black in dark | A page with a colour: warm paper, a sunny yellow, deep green | The product is chosen with the senses, or is play: perfume, food, a magazine, a children's game | Cards and text at the steps and contrast of [surfaces.md](surfaces.md) §1, measured on **this** page. Page, cards and action aren't all one hue. The dark version is designed, not derived |
+| **Page** grey, black in dark | A page with a colour: warm paper, a pale sky, a sunny yellow | The product is chosen with the senses, or is play: perfume, food, a magazine, a children's game | Cards and text at the steps and contrast of [surfaces.md](surfaces.md) §1, measured on **this** page. The page is one of the three families of §6, pale or from the main hue's side of the circle. The dark version is designed, not derived |
 | **Hero line** 24 | 32 to 48, or a display face | The words or the number are the picture: a scent's name, a balance, a score | One on a screen, whole at 200% text, and what has to fit still fits |
 | **Card** 16 to 18 round, plain fill, picture on top | Square corners, a torn or notched edge, a picture with no card at all, a thin frame all around | The thing itself has that shape (a label, a ticket, a tile), or the brand is sharp or precious | One family of shapes. A frame at rest is thin and neutral, so it can't be read as selected |
 | **Success** is a receipt | A scene, up to half the screen | Arriving is the reward: a level, a goal reached, a gift sent | The facts and the next button on the first screenful. Not for money sent, health, or a booking people reopen on the day |
 | **Icons** ink with pastel fills | Fine line, solid shapes, engraving, one colour | Pastel is too sweet for the brand, or too quiet for it | One hand, two states, 3:1 |
 
 - **Write the reason with the direction,** one line each: *"Page: cream, because the labels are printed on uncoated paper."* "More modern" and "to stand out" aren't reasons. With no reason, the default stays.
-- **Two or three at most.** When everything is changed nothing leads, and it is a theme, not an identity.
+- **Usually two or three.** When everything is changed nothing leads. A product of play or of the senses may change all five, if one thing from its world explains them all: a game made of cloth, with a cloth page, felt pictures and stitched edges.
 - **Where the freedom is:** welcome, home, the page of the thing itself, success. Lists, forms, checkout and settings keep the same colours and shapes and stay calm: people work there.
 - **In the tokens, not in a screen,** in light and dark, then computed again.
 - A working tool used all day usually changes none of them, and is right.
@@ -141,7 +159,8 @@ The numbers and looks in this skill are of two kinds. Mixing them up gives every
 - [ ] The world written down in concrete things; the motif comes from one of them
 - [ ] All seven parts exist as tokens or components, in light and dark
 - [ ] Every screen passes its row in §7
-- [ ] Each changed default has its reason written down, two or three at most (§8)
-- [ ] Motif on home and launch only; no object drawn twice on a screen
+- [ ] The colour plan written down; `color_families.py` run on the captures and every LOOK fixed or explained (§6)
+- [ ] Each changed default has its reason written down (§8)
+- [ ] The motif as a pattern on home and launch only; no object drawn twice on a screen
 - [ ] Nothing copied from the showcase or from another product
 - [ ] Text on the identity surface computed, with the motif behind it

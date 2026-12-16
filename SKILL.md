@@ -135,6 +135,7 @@ In the part you touch, whatever the size of the request. The linked file has the
 - **The floor** ([identity.md](references/identity.md) §7): no new screen ships as plain fields and text on a flat background, or with a default-looking control in it. Demos too.
 - **Contrast is computed:** `python3 scripts/contrast.py '#text' '#background'`, or the whole palette with `--list pairs.txt`, in light and dark. Text 4.5:1; large text, icons and lines that mean something 3:1.
 - **Targets** 44×44 pt on iOS and touch layouts, 48×48 dp on Android ([accessibility.md](references/accessibility.md) §3).
+- **Colours belong together:** a plan of three families at most, ground, main and accent, one job one colour, the same on every screen and in dark ([identity.md](references/identity.md) §6). Counted on the captures: `python3 scripts/color_families.py shots/*.png`.
 - **Never colour alone.** Add a word, an icon or a shape.
 - **Required is visible before submit,** by a red `*` or the word, one style in the form, gone once answered ([validation.md](references/validation.md) §3).
 - **Rejected is impossible to miss, for every kind of widget:** red border and a message on each; then scroll to the first, focus it, one shake or red pulse, one light haptic. The red leaves the moment it is fixed (validation §4).
@@ -154,13 +155,13 @@ In the part you touch, whatever the size of the request. The linked file has the
 - **Light text weights:** 400 by default, 500 for what heads a group and for buttons, 700 two or three times on a screen (surfaces §3). A form full of bold is the commonest failure.
 - **Text sizes from the scale of the font in use,** because 14 in one family looks like 12 in another: its row in [type-scale.md](references/type-scale.md) §3, or `python3 scripts/font_scale.py Font.ttf`. For an average family body 14, second lines 13, card titles 16; typed text 16 on the web.
 - **Compact:** buttons and fields 48, tab icons 24, row icons 28 to 32. If little fits on the screen, the parts are too big.
-- **One leading picture,** no object drawn twice, the motif on home only. A confirmation is a receipt.
+- **One leading picture,** no object drawn twice, the motif as a pattern on home only. A confirmation is a receipt.
 - **Icons:** the product's things in one drawn family, small marks in one plain set, no emoji. Serious things stay familiar ([icons.md](references/icons.md)).
 - **At most one Lottie on a screen,** checked with `python3 scripts/lottie_check.py`.
 
 ## Verify
 
-- **Open the screen and look at it:** light and dark, in each direction it ships in, smallest phone or 360 px, largest text. Reading the code is not looking. Then run `python3 scripts/empty_space.py` on the normal-size captures: a blank band over 15% of the height is a question to answer, not a hole to fill.
+- **Open the screen and look at it:** light and dark, in each direction it ships in, smallest phone or 360 px, largest text. Reading the code is not looking. Then run `python3 scripts/empty_space.py` on the normal-size captures: a blank band over 15% of the height is a question to answer, not a hole to fill. `color_families.py` on the same captures answers whether the colours hold together.
 - **Use it:** press everything that changed, submit the form empty, send it twice with Enter, go back half-way, cut the network.
 - **Tests** target the right element and assert before, after and the opposite ([testing.md](references/testing.md)). Exact sentences are asserted word for word.
 - Run the analyzer or linter and the related tests. Haptics, sound and smoothness need a real device.
@@ -171,7 +172,7 @@ For a screen or a product. A touch or a part needs only the lines it touches.
 
 - [ ] The problem is solved as the user would describe it
 - [ ] The rendered screen passes its row of the floor, and a stranger could guess the product with the logo covered
-- [ ] Tokens only; contrast computed in both modes; the checklist of [surfaces.md](references/surfaces.md) passes
+- [ ] Tokens only; contrast computed in both modes; colour families counted; the checklist of [surfaces.md](references/surfaces.md) passes
 - [ ] Every state exists and was opened, in light and dark, and in RTL if it ships
 - [ ] The form was submitted empty and sent twice: it reacts as [validation.md](references/validation.md) says
 - [ ] Accessibility: name, role, state, focus, 200% text, reduced motion
