@@ -26,7 +26,7 @@
   --success: light-dark(#17694c, #7fdcb5);
 
   /* The one identity surface and the accent that lives on it (references/identity.md). In dark it is
-     brighter, or it sinks into the cards: 1.5:1 against a card, 7:1 under its text */
+     brighter, or it sinks into the cards: 1.5:1 against a card, 7:1 under white text, 4.5:1 under the rest */
   --identity: light-dark(#0f2340, #1f4680);
   --on-identity: #ffffff;
   --on-identity-2: #b9cae2;

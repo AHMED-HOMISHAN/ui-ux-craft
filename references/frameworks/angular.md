@@ -20,6 +20,7 @@ protected readonly shown = computed<Errors>(() => ({             // a fixed fiel
 private readonly attend = formAttention();
 
 protected submit(form: HTMLFormElement) {
+  if (this.sending()) return;                                    // Enter in a field doesn't care that the button is busy
   this.rejected.set(this.now());
   if (isFine(this.now())) this.send(); else this.attend(form);
 }

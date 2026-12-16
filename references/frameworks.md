@@ -100,6 +100,8 @@ await expect(page.getByText('Enter your name')).toBeVisible();          // the s
 await expect(page.getByLabel('Your name')).toBeFocused();               // taken to the first error
 await page.getByLabel('Your name').fill('Sara');
 await expect(page.getByText('Enter your name')).toBeHidden();           // gone as soon as it is fixed
+await page.keyboard.press('Enter'); await page.keyboard.press('Enter');  // twice while it is busy: count the requests, one
+await page.getByRole('radio', { name: /Morning/ }).check();             // a tile is a radio: its words lie over the input
 ```
 
 Run it against the **production build**, with `colorScheme` light and dark, `locale`, `reducedMotion`, and 360 px. Add
@@ -112,5 +114,6 @@ covered the red line of a rejected field while every assertion passed.
 - [ ] No second button, field or sheet next to one the project already has
 - [ ] Tokens in one place; no raw colour or size in a component
 - [ ] Errors drawn by the framework; the first one reached after the update
+- [ ] The submit handler returns while a request is running
 - [ ] The first render is the same on the server and in the browser; the console is empty
 - [ ] Checked on the production build

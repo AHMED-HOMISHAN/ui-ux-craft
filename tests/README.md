@@ -2,6 +2,25 @@
 
 For whoever changes this skill. A project that uses it doesn't need this folder.
 
+**The text.** `python3 tests/check_docs.py`: every link opens, every "§ n" exists, and the description fits its limit.
+
+**A rule has one home.** Before writing one, look here, put it there, and link from everywhere else:
+
+| Rule | Home |
+| --- | --- |
+| Contrast, targets, names, focus, system settings | `accessibility.md` |
+| Page, steps, borders, weights, the look of "selected", pictures | `surfaces.md` |
+| What a product may change, and the floor | `identity.md` §7, §8 |
+| Text sizes and line heights | `type-scale.md` |
+| Required, rejected, shake or pulse, sent once | `validation.md` |
+| Questions from the bottom, every control | `components.md` |
+| Press, gestures, interruption, depth | `ui-craft.md` |
+| Times, entrances, reduced motion, smoothness | `motion.md` |
+| Haptics, sound, states and their icons | `feedback.md` |
+| Price before commitment, receipts, what each screen holds | `screen-recipes.md` |
+
+`SKILL.md` and `design-review.md` may name a rule in a line, because they are read alone.
+
 **The web frameworks and React Native.** One form, written once in each framework from the parts in `assets/`, built for
 production and put through the same checks in Chrome: the required marks, an empty submit, one signal on the first error,
 fixing it, choosing by mouse and by keyboard, the message sheet and every way to leave it, reduced motion, light and dark,

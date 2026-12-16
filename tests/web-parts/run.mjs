@@ -176,6 +176,25 @@ for (const name of names) {
     await page.keyboard.press('Enter');
     await page.keyboard.press('Space');
     check('a form that is being sent is not sent again', await sends() === 0, await sends());
+    // The guard is for the form being sent. A busy button of another kind still answers: "Stop" beside an upload
+    const answered = await page.evaluate(() => {
+      const heard = [];
+      const add = (parent, html) => { const box = document.createElement('div'); box.innerHTML = html; parent.append(box); return box; };
+      const outside = add(document.body, '<button type="button" aria-busy="true">Stop</button>');
+      const inside = add(document.querySelector('main form'), '<button type="button" aria-busy="true">Stop</button>');
+      const own = add(document.body, '<form><input name="q"><button aria-busy="true">Search</button></form>');
+      outside.firstChild.addEventListener('click', () => heard.push('outside'));
+      inside.firstChild.addEventListener('click', () => heard.push('inside'));
+      own.firstChild.addEventListener('submit', (event) => { event.preventDefault(); heard.push('own form'); });
+      outside.firstChild.click();
+      inside.firstChild.click();
+      own.querySelector('button').click();
+      own.firstChild.requestSubmit();
+      for (const box of [outside, inside, own]) box.remove();
+      return heard.join(', ');
+    });
+    check('a busy button that sends nothing still answers', answered.startsWith('outside, inside'), answered);
+    check("the project's own forms are left alone", answered.endsWith('own form, own form'), answered);
     await page.evaluate(() => window.button.removeAttribute('aria-busy'));
     await input().press('Enter');
     check('and Enter works again afterwards', await sends() === 1, await sends());

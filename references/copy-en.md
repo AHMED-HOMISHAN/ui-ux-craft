@@ -8,7 +8,9 @@ Every new string is asserted verbatim and reviewed against this table.
 | Address | Mixing "you" and "the user" | "You" throughout; "we" for the company, sparingly |
 | A button says where it goes | "Done" after a booking | "Go to my trips" |
 | An arrival window is a sentence | "4:00 → 6:00" beside a van | "Expected between 4 and 6 pm" |
-| Price not known yet | Nothing, or "Price on site" | "From $30. The technician confirms the price before starting" |
+| Price not given by the owner | Nothing, "Price on site", or a number of your own: "From $30" | "The technician sets the price after the check. Work starts only when you agree" |
+| A start price the owner approved | "$30" when it can rise | "From $30. The technician confirms the price before starting" |
+| A number put there for a demo | It looks final | "Sample price" beside it, until the owner approves it |
 | The way on after cancelling | "Book now", "No trips yet" | "Explore other nights" |
 | Buttons name the action | "OK", "Yes", "Submit" | "Delete booking", "Pay $20", "Send code" |
 | Capitalisation | Mixed Title Case And sentence case | One style for the app. Sentence case is the default on Android, the web and most modern iOS copy; Apple's title case for buttons and titles is acceptable if applied everywhere |

@@ -21,8 +21,9 @@ before it may be called done.
 
 ## What you can ask for
 
-Most agents load it by themselves when the work is about an interface. You can always ask for it by name:
-"use ui-ux-craft".
+Most agents load it by themselves when a screen, form or component is made, improved or reviewed. It stays out of logic, data
+and one-value edits, and spends little on small tasks: a changed word doesn't get a design review. You can always ask for it
+by name: "use ui-ux-craft".
 
 | You say | It does |
 | --- | --- |
@@ -62,9 +63,9 @@ every framework shares one stylesheet and one script, so the same form looks and
 **Look**
 
 - **An identity, not a template.** A method for drawing a product's motif, surface, pictures and signature from its own world, with a floor no screen may go below.
-- **Calm surfaces.** Grey page in light, black or almost black in dark, no outlines at rest, three text weights, and one way to show a choice everywhere.
+- **Calm surfaces by default.** Grey page in light, black or almost black in dark, no outlines at rest, three text weights, and one way to show a choice everywhere. A product with a reason may change the page colour, the hero line, the shape of cards, the success screen or the hand of its icons; contrast, targets and clear errors never change.
 - **Recipes with measurements** for home, detail, booking, confirmation, cancelling, sign-in, lists, account, dashboard and empty screens.
-- **Text sizes that follow the font.** The same number looks 40% larger in one Arabic family than in another. There is a measured row for 21 families, and a script for any other font file.
+- **Text sizes that follow the font.** The same number looks 40% larger in one Arabic family than in another. There is a measured row for 24 families, and a script for any other font file.
 - **Icons with character.** A drawn family in two states, recoloured for a brand by changing ten colours. 34 drawings, and how to add objects from your product's world.
 - **Motion that never feels slow.** Short, interruptible, and never in the way of the next tap. For the few big moments, small Lottie files made from the product's own icons.
 
@@ -72,7 +73,7 @@ every framework shares one stylesheet and one script, so the same form looks and
 
 - **Every state:** loading, empty, no results, offline, server error, disabled with its reason, long text, permission denied.
 - **Validation on every widget, not only text fields.** Marks before submit. After it, a red border and a message, a scroll to the first error, a shake or a red pulse, and one light haptic. Checkboxes, choices, uploads, maps and signatures included.
-- **Booking and ordering without surprises.** The price, or how it is set, before the first question. Its parts before the button and one tap away on the receipt. Saved items to pick from. Change and cancel in plain sight. One booking that shows the same date, total and number on every screen.
+- **Booking and ordering without surprises.** The price you gave, or who sets it and when, before the first question. It never shows an estimate of its own as if it were yours. A form can't go out twice by Enter or a double tap. Its parts before the button and one tap away on the receipt. Saved items to pick from. Change and cancel in plain sight. One booking that shows the same date, total and number on every screen.
 - **Questions rise from the bottom,** where the thumb is, instead of a dialog in the middle. A cancel sheet names what is being cancelled.
 - **Accessibility:** computed contrast, touch targets, screen readers, keyboard, large text, reduced motion.
 - **Wording** in Arabic and English, with the common mistakes of each: plurals, digits, dates, blame, buttons that say where they lead.

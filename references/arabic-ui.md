@@ -17,8 +17,7 @@ scripts with their own fonts. Mechanics (bidi, plurals, formats) are in [i18n.md
 
 - **A family drawn for Arabic,** with real weights, covering Latin and digits too. Not a Latin family falling back to a system Arabic.
 - **Letter spacing is always 0.** Any tracking breaks the joins between letters, in headings too.
-- **Line height is taller than Latin,** body 1.6 to 1.8, or dots and marks are cut: [type-scale.md](type-scale.md) §2.
-- **Size depends on the family:** body is 13 in Alexandria, 13 in Cairo, 14 in Tajawal and 14.5 in Noto Sans Arabic to look the same. Take the row from [type-scale.md](type-scale.md) §3, or measure with `scripts/font_scale.py`. Nothing under 11.5 but a badge count.
+- **Line height is taller than Latin,** or dots and marks are cut ([type-scale.md](type-scale.md) §2), and **the size depends on the family:** take its row from §3 there.
 - **No italics and no fake bold.** Emphasis is weight or colour. There are no capitals, so hierarchy comes from size, weight and colour.
 - **No stretching with tatweel (ـ)** and no justified interface text.
 
@@ -28,6 +27,7 @@ scripts with their own fonts. Mechanics (bidi, plurals, formats) are in [i18n.md
 | Neutral, many languages | Noto Sans Arabic | Noto Kufi Arabic |
 | Warm, modern | Readex Pro | Reem Kufi, large sizes only |
 | Friendly, rounded | Tajawal, Almarai | the same at 700 |
+| Playful, for children and games | Baloo Bhaijaan 2 | Marhey, or the same at 700 |
 | Broad, sturdy | Cairo | the same at 700 |
 | Literary, heritage | Noto Sans Arabic | Amiri, Noto Naskh Arabic |
 | Persian | Vazirmatn | |

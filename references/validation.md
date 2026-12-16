@@ -66,7 +66,7 @@ Rules for both:
 - One widget at a time. A page where everything shakes says nothing.
 - The pulse never loops until fixed: endless pulsing nags, and it distracts from reading the message.
 - The ring is painted over the layout (a painter, `box-shadow`), so nothing is pushed.
-- **Reduced motion:** no shake, no pulse, an instant jump instead of a smooth scroll. Border, message and focus remain.
+- **Reduced motion:** neither, and an instant jump instead of a smooth scroll. Border, message and focus remain.
 - Haptics switched off in the system: none. Web: `navigator.vibrate(10)` where it exists; iOS Safari has none.
 - **Lazy lists:** a widget far below may not be built yet, so it can't be scrolled to. Build forms as a normal column, or scroll by index first.
 
@@ -108,7 +108,11 @@ Rules for both:
 
 - **Usually best: always enabled.** Pressing it on an incomplete form shows the errors and goes to the first one, so nobody wonders why nothing happens.
 - **If it stays disabled until complete** (very short forms, a single choice), it must say what is missing: a line under it, or a tap shows the reason.
-- No double submit: while loading, taps are ignored.
+- **No double submit, by any road.** A form is also sent by Enter in a field, by the keyboard's "Done" or "Go", by a switch or by voice, and none of them cares that the button looks busy. Three guards:
+  1. the submit handler itself returns at once while a request is running (`if (sending) return;`), so every road meets it;
+  2. the button shows it is working and refuses the press (`aria-busy`; on the web `field-attention.js` also stops a form made of these parts from being submitted while it is set. A button outside a form has only guard 1);
+  3. for money, bookings and orders, the request carries a key made once per attempt (an idempotency key), so a retry after a lost answer isn't a second order. If the server can't take one, say so in the report.
+- **Not `disabled` while sending:** focus falls to the top of the page and the screen reader loses its place. Busy keeps it.
 - A failed submit clears nothing.
 
 ## 6. Error wording
@@ -164,7 +168,6 @@ Rules for both:
 - The error is attached to the field (`errorText` in Flutter, `aria-describedby` + `aria-invalid` on the web, `accessibilityValue`/`accessibilityHint` on iOS, `error()` semantics in Compose), so the screen reader reads it with the field.
 - On a failed submit, focus moves to the first invalid widget, and its name, state and error are read. Forms with many errors add a summary at the top ("3 to fix") with a link to each.
 - The shake, pulse and haptic are extras. With all three off, nothing is lost.
-- A visible label above the field, not the placeholder alone; placeholders vanish while typing.
 
 ## 12. Tests
 
@@ -197,6 +200,7 @@ Checklist:
 - [ ] No error while first typing; shown on leaving or submit; cleared as soon as fixed
 - [ ] Required widgets marked with a red * or the word, one style in the form, gone once answered, and read as "required"
 - [ ] **Every** kind of widget in the form tried empty: red border, message, the right signal
+- [ ] Sent twice on purpose while it was busy, by tap **and** by Enter or the keyboard's button: one request
 - [ ] A failed submit scrolls to the first invalid widget, clear of bars and keyboard; a second press repeats it
 - [ ] One signal and one haptic per submit, on that widget only; the pulse stops by itself, and at once when the answer comes
 - [ ] The first option unavailable: the focus lands on the first one that can be chosen

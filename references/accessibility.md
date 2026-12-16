@@ -9,7 +9,7 @@ It also serves the tired, the hurried, the one-handed and the person in sunlight
 - **Colour never speaks alone.** Add a word, icon or shape: errors, required marks, charts, selected, online/offline.
 - **Text grows to 200%** with nothing clipped or overlapping. Rows wrap into columns, buttons get taller, headings take more lines. Never block zoom; never clamp text below 200% without a reason written down.
 - Web: at 320 CSS px wide the page reflows without sideways scrolling.
-- Increased contrast, reduced transparency, bold text and forced colours are honoured.
+- Bold text and forced colours are honoured.
 
 ## 2. Screen readers
 
@@ -60,7 +60,8 @@ It also serves the tired, the hurried, the one-handed and the person in sunlight
 
 ## 6. Motion, light and sound
 
-- Reduced motion per [motion.md](motion.md) §7.
+- **Three settings, each handled on its own:** *reduce motion*, per [motion.md](motion.md) §7; *reduce transparency*: translucent surfaces turn solid and blur goes; *increase contrast*: solid grounds, defined borders, stronger text.
+- No moving full-screen backgrounds, no slow loops that sway, and the change between light and dark is eased, not a flash.
 - **Nothing flashes more than three times a second.** The validation pulse beats three times in 1.8 seconds and stops.
 - Anything that moves by itself for more than five seconds can be paused.
 - Captions for speech, text for every sound, no sound by itself. Haptics can be switched off, and never carry information alone.

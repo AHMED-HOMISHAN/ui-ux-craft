@@ -22,7 +22,7 @@ For a new page or a redesign, write these before any CSS, from what the page say
 
 - **Product:** what it does and for whom, one plain sentence.
 - **Character:** two or three concrete words. Not "modern", "clean", "sleek" or "premium"; they fit every template.
-- **World:** the place or material it belongs to. It sets the accent, the pictures and the one coloured surface. App pages stay neutral ([surfaces.md](surfaces.md)); a landing page may be bolder.
+- **World:** the place or material it belongs to. It sets the accent, the pictures and the one coloured surface. App pages start neutral ([surfaces.md](surfaces.md)), and [identity.md](identity.md) §8 says when one may have a colour; a landing page may be bolder.
 - **Moments:** the one or two places that get rich colour and detail. The rest stays quiet.
 - **Signature:** one small detail only this product would have.
 
@@ -55,11 +55,11 @@ If the `ui-ux-pro-max` skill is installed, its `--design-system` search gives a 
 ## 4. Pointer and keyboard
 
 - **Hover is a bonus.** Nothing lives only on hover. Wrap hover styles in `@media (hover: hover)`.
-- **Press** answers on pointer-down: `:active` with a scale near 0.97 or a surface step.
+- **Press** answers on pointer-down, with `:active`.
 - **`:focus-visible` is designed,** at least 2 px, 3:1 against what is around it, never removed, never hidden under a sticky bar.
 - Everything works with Tab, Shift+Tab, Enter, Space, Esc and arrows ([accessibility.md](accessibility.md) §4).
 - Links navigate (`<a href>`), buttons act (`<button>`). Ctrl/Cmd-click, middle-click and Back work as the browser promises.
-- Targets: at least 24×24 CSS px by WCAG 2.2, 44×44 on touch layouts.
+- Targets: 44×44 on touch layouts, 24×24 at the very least ([accessibility.md](accessibility.md) §3).
 
 ## 5. Use the platform
 
@@ -97,5 +97,4 @@ Style what browsers leave at default: text selection, the caret, focus rings, un
 - [ ] Whole task done with the keyboard alone; focus always visible
 - [ ] State is in the URL; Back, reload and a new tab behave
 - [ ] LCP, INP and CLS measured on a throttled connection, not guessed
-- [ ] Light, dark, reduced motion and forced colours opened
-- [ ] No invented numbers, customers or quotes
+- [ ] No invented numbers, prices, customers or quotes

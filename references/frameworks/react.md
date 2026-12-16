@@ -14,6 +14,7 @@ const now = check(values);                         // a pure function: one rule 
 
 <form ref={form} noValidate onSubmit={(event) => {
   event.preventDefault();
+  if (sending) return;                             // Enter in a field doesn't care that the button is busy
   setShown(now);
   if (isFine(now)) send(values); else setAttempt((count) => count + 1);
 }}>

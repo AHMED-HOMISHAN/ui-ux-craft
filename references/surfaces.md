@@ -1,12 +1,12 @@
 # Surfaces, hierarchy and selection
 
 Read before styling any screen. [identity.md](identity.md) gives a product its character; this file keeps that
-character from becoming noise. Where the two seem to disagree, this one wins. An existing product keeps its own
-background and card style.
+character from becoming noise. Its looks are **defaults**: [identity.md](identity.md) §8 says which of them a product may
+change, for what reason, and what holds anyway. An existing product keeps its own background and card style.
 
 ## 1. The page: grey in light, black in dark
 
-The light page is neutral, always, and the dark one is black or as good as black. The brand's hue lives in the action colour, the selected tint and **one** identity
+By default the light page is neutral and the dark one is black or as good as black. The brand's hue lives in the action colour, the selected tint and **one** identity
 surface, not in the background, the cards and the text at the same time.
 
 | Role | Light | Dark | For |
@@ -22,6 +22,7 @@ surface, not in the background, the cards and the text at the same time.
 
 - **The steps must be visible.** In dark, surface against page at least 1.2:1 and inset against surface at least 1.2:1; in light 1.1:1 is enough, because white on grey is easier to see. Compute them: `contrast.py --list` takes a minimum at the end of each line (`card on page, dark  #1C1C1E  #000000  1.2`). Two dark blues a shade apart look like one on a phone in daylight.
 - **Two grounds, choose one.** *Neutral:* the table above, for most products. *Tinted:* when the product's world has a colour of its own (a night sky, the sea) and grey cards make it feel like another app, keep the page almost black with a trace of that hue and give the cards the hue at low strength, with the same steps: `#04070D`, `#131F33`, `#21304B`. Not for a product whose action, icons **and** pictures are that hue too: then everything is one colour.
+- **A coloured page** (identity §8) keeps every number here, measured on its own colour: cards a visible step from it, second text 4.5:1 on the page **and** on the card, the line that means selected 3:1 on both. A strong page wants white or near-white cards and a dark ink rather than tinted cards. The action colour comes from another hue, or is the ink itself. In dark it becomes the tinted ground above, not the same bright page.
 - **The identity surface still stands out:** at least 1.5:1 against a card and against the page. On a tinted ground it has to be brighter and richer than in light mode, and the accent does the rest.
 - A sheet or a floating tab bar over a card rises one more step (the inset colour), because a shadow does not show on black.
 
@@ -72,7 +73,7 @@ four signs together:
 - **At rest:** surface fill, no line, no empty circle. **Unavailable:** the same fill at 45%, so the tile sinks towards what is behind it, quiet text, one word that says why ("Full"). Not the inset colour: on the page that is the page's own grey in light, and the brightest tile in dark. **Rejected:** the group's red line ([validation.md](validation.md) §4).
 - A tile doesn't change size when it is selected.
 - A status pill is the same case: on the page it takes the surface colour or its status tint, never the inset grey, which can't be seen there.
-- Tabs, chips and segmented controls show **where you are**, not an answer: tint and weight, no line, no check.
+- **Not answers, so no line:** tabs and segmented controls show where you are, always exactly one: tint and weight, no check. A filter chip is on or off beside others that may be on too, so it adds a small check or ×.
 
 ## 5. Pictures earn their space
 
@@ -81,11 +82,11 @@ four signs together:
 - **Never the same object twice on a screen,** and never one scene with a different tool in front of it. Draw what differs: the battery, the tyre, the oil drop, not the car each time.
 - **Lines behind text are felt, not read:** at most 35% strength, and the centre of the pattern stays clear of the words. If it has to be looked past, it is too strong.
 - **The motif appears on one screen,** the home's identity surface, and on the launch screen. A product of one page has it at the top of that page, until the thing is done. Not again in lists, details and confirmations. The identity **colour** may return once more, behind the person on the account screen, without the motif.
-- **A confirmation is a receipt, not a poster:** the check and one sentence, then the details on a plain card, then what can be done with it. No scene, no full-width colour field. Its signature is one small physical trait ([screen-recipes.md](screen-recipes.md) §1).
+- **A confirmation is a receipt when people come back for its facts** (a booking, an order, a payment): the check and one sentence, then the details on a plain card, then what can be done with it. No scene, no full-width colour field; its signature is one small physical trait ([screen-recipes.md](screen-recipes.md) §1). Where arriving is the reward (a level, a goal), it may be a scene: identity §8.
 
 ## Checklist
 
-- [ ] Page grey in light, black or almost black in dark; the steps between page, card and inset computed in both
+- [ ] The page is the default, or a coloured one with its reason; the steps between page, card and inset computed in light and dark
 - [ ] At rest, no outlined boxes; no box inside a box
 - [ ] Blurred, the screen has one first thing; 700 two or three times, everything explanatory at 400
 - [ ] Every kind of option is selected the same way

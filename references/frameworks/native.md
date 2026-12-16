@@ -12,6 +12,7 @@ message sheet.
 ```swift
 private enum Part: Hashable { case phone, time }
 @State private var rejected: Set<Part> = []
+@State private var sending = false
 @State private var asks: [Part: Int] = [:]       // one counter each: a shared one would shake the field that was left behind
 @FocusState private var focus: Part?
 
@@ -22,6 +23,7 @@ CraftField(label: "Mobile", isRequired: true, error: rejected.contains(.phone) ?
 .id(Part.phone)
 
 private func submit(_ page: ScrollViewProxy) {   // inside a ScrollViewReader
+    guard !sending else { return }               // also called by .onSubmit, which doesn't care that the button is busy
     let wrong = check()                          // in reading order
     rejected = Set(wrong)
     guard let first = wrong.first else { return send() }
@@ -53,6 +55,7 @@ There are no ready parts yet; this is where each rule lives. Build them once, in
 | Tokens | `MaterialTheme(colorScheme, typography, shapes)`, light and dark; roles Material lacks go in a `CompositionLocal`. Dynamic colour off when the brand has its own |
 | Press | `Modifier.clickable` with an `interactionSource`; scale through `graphicsLayer` from `collectIsPressedAsState()` |
 | Field | `TextField` with `isError`, `supportingText` and transparent indicator colours: filled, no outline at rest. `semantics { error("…") }` on a control of your own |
+| Sent once | One `submit()` behind the button and `KeyboardActions(onDone = …)`; it returns while sending |
 | Required mark | In the label, `contentDescription` with the word |
 | Go to the first error | `BringIntoViewRequester.bringIntoView()`, then `FocusRequester.requestFocus()`. A `Column` with `verticalScroll`, not a `LazyColumn` |
 | Shake | `Animatable` with `keyframes`, read in `Modifier.offset { }` or `graphicsLayer`, so only the drawing repeats |

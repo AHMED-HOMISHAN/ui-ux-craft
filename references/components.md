@@ -3,10 +3,10 @@
 Each component has five parts: **When** to use it, **Behaviour**, **States**, **Access** (accessibility),
 **Verify**. What all components share is not repeated:
 
-- Touch targets at least 44×44 pt (iOS) or 48×48 dp (Android), even when the visible element is smaller.
+- Touch targets, names and focus: [accessibility.md](accessibility.md) §2 to §4.
 - States for anything interactive: normal, pressed (shown on touch-down), focused (keyboard and web), disabled, loading, error. All in light and dark.
 - Direction: leading/trailing, not left/right. Directional icons mirror in RTL; numbers and phone numbers stay LTR ([i18n.md](i18n.md)).
-- Reduced motion honoured; haptics and sound from one place ([feedback.md](feedback.md)).
+- Haptics and sound from one place ([feedback.md](feedback.md)).
 - Craft baseline (response on press, interruptible motion, spatial consistency): [ui-craft.md](ui-craft.md).
 - **Required and rejected:** every widget that takes an answer is marked when required, and gets the red border, message and shake or pulse when rejected ([validation.md](validation.md) §3–4).
 - Patterns: [patterns.md](patterns.md). Tables, menus, uploads, chat and other larger widgets: [components-more.md](components-more.md).
@@ -44,7 +44,7 @@ Each component has five parts: **When** to use it, **Behaviour**, **States**, **
 - **Verify:** show/hide, rules tick, autofill on a device.
 
 ### One-time code (OTP)
-- **Behaviour:** looks like separate boxes but is one field underneath, so paste and autofill work (`oneTimeCode`, `autocomplete="one-time-code"`). Submits when complete. A wrong code shakes, clears and refocuses the first box. A "Resend in 0:45" countdown, then a button.
+- **Behaviour:** looks like separate boxes but is one field underneath, so paste and autofill work (`oneTimeCode`, `autocomplete="one-time-code"`; on Android, SMS Retriever if the server supports it). Submits when complete. A wrong code shakes, clears and refocuses the first box. A "Resend in 0:45" countdown, then a button.
 - **Verify:** paste, auto-submit, wrong code clears, the countdown.
 
 ### Search
@@ -119,7 +119,8 @@ On phones, a long list is a bottom sheet, not a small popup menu: easier for the
 - **Verify:** the state survives going back.
 
 ### Chips and filters
-- **Behaviour:** a selected chip is clear without colour alone (tint, weight and a check or ×). Active filters appear above results with an × each and "Clear all". **The apply button shows the result count before applying** ("Show 12"); zero suggests the criterion whose removal brings back the most.
+- **Look:** a filter that is on carries a small check, or an × where a tap removes it, beside the tint and weight 500, because several can be on at once ([surfaces.md](surfaces.md) §4).
+- **Behaviour:** Active filters appear above results with an × each and "Clear all". **The apply button shows the result count before applying** ("Show 12"); zero suggests the criterion whose removal brings back the most.
 - **Verify:** the count is right after every change, zero has a suggestion, × removes one criterion.
 
 ### Slider and range
@@ -146,7 +147,7 @@ On phones, a long list is a bottom sheet, not a small popup menu: easier for the
 The main button behaviours (press, loading, success, disabled, swipe, undo) are in [patterns.md](patterns.md).
 
 ### Icon button
-- **Behaviour:** a screen-reader label and a tooltip on long press (or hover on the web). A 44pt target even if the icon is 20pt.
+- **Behaviour:** a screen-reader label and a tooltip on long press (or hover on the web). The full target even if the icon is 20.
 - **Verify:** the label exists.
 
 ### Floating action button
@@ -201,7 +202,7 @@ The main button behaviours (press, loading, success, disabled, swipe, undo) are 
 ## 5. Navigation
 
 ### Bottom tab bar
-- **Behaviour:** 3–5 tabs with icon and label (specific labels, see [ui-craft.md](ui-craft.md) §7). Tapping the current tab scrolls to top, then to the root. Each tab keeps its position and state. Content ends with padding that reveals the last item above the bar. Tab order mirrors in RTL.
+- **Behaviour:** 3–5 tabs with icon and label (specific labels, see [ui-craft.md](ui-craft.md) §6). Tapping the current tab scrolls to top, then to the root. Each tab keeps its position and state. Content ends with padding that reveals the last item above the bar. Tab order mirrors in RTL.
 - **Verify:** the last item in each tab is tappable; state survives switching.
 
 ### Top bar and back
@@ -278,8 +279,8 @@ The main button behaviours (press, loading, success, disabled, swipe, undo) are 
 
 - [ ] The right component for the situation (number of options, instant or saved, reversible or final)
 - [ ] Every state captured in light and dark and in each direction: normal, pressed, disabled with a reason, loading, error, empty
-- [ ] Required mark, red border, message and signal work (if it takes an answer)
-- [ ] 44 pt / 48 dp target, screen-reader label, value announced
+- [ ] If it takes an answer: refused on purpose, and it behaves as its row in [validation.md](validation.md) §4
+- [ ] Target, screen-reader label, value announced
 - [ ] RTL: direction, arrows, numbers
 - [ ] Long text, longest translation and large type
 - [ ] Behaviour tested on the real screen, element targeted by type

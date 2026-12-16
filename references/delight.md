@@ -9,9 +9,6 @@ Every touch goes through the same rule: built, tested, captured and tried on a d
 stays calm; delight is saved for the few moments that matter. Reduced motion and silent mode are always
 honoured. Decide the one emotion each moment should leave (calm, confident, excited) and serve only that.
 
-Motion and transitions in detail (springs, interruption, velocity hand-off) are in [ui-craft.md](ui-craft.md)
-and, if installed, the `apple-design` skill. This file says **where** they are used.
-
 ## 1. State illustrations from the product's own world
 
 - **Idea:** states (offline, maintenance, 404, empty, success) are drawn with the thing the app is about, not generic icons.
@@ -22,10 +19,10 @@ and, if installed, the `apple-design` skill. This file says **where** they are u
 - **Rules:**
   - One set, one style, the brand's colours, one size across screens.
   - The drawing illustrates the state; the title, text and action stay as in [feedback.md](feedback.md).
-  - If animated: made from that same drawing, and a still image under reduced motion ([lottie.md](lottie.md)).
+  - If animated: made from that same drawing ([lottie.md](lottie.md)).
   - No jokes at a moment of loss (a declined payment, a cancelled booking): the drawing is calm there, not cute.
   - Avoid culture-specific symbols that don't travel (gestures, religious or national symbols) in an app shipped to several markets.
-- **Verify:** a screenshot per state in light and dark, legible in both, and the still version under reduced motion.
+- **Verify:** a screenshot per state in light and dark, legible in both.
 
 ## 2. Optimistic UI
 

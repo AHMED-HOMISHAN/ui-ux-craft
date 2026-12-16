@@ -16,6 +16,7 @@ watch(now, (found) => {                                          // a fixed fiel
   shown.value = { phone: shown.value.phone && found.phone, time: shown.value.time && found.time };
 });
 function submit() {
+  if (sending.value) return;                                     // Enter in a field doesn't care that the button is busy
   shown.value = now.value;
   if (isFine(now.value)) send(values); else attend();
 }

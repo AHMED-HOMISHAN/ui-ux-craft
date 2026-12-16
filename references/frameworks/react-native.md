@@ -11,6 +11,12 @@ const form = useRef<FormHandle>(null);
 const now = check(values);                                       // a pure function: one rule per field
 const shown = { phone: rejected.phone && now.phone, time: rejected.time && now.time };
 
+function submit() {
+  if (sending) return;                                           // the keyboard's button doesn't care that this one is busy
+  setRejected(now);
+  if (isFine(now)) send(); else form.current?.goToFirstError();
+}
+
 <Form ref={form} onSignal={tap} contentContainerStyle={{ padding: 16 }}>
   <Field label="Mobile" required error={shown.phone} answered={!now.phone}>
     {(control) => <FieldInput {...control} value={values.phone} onChangeText={…} inputMode="tel" autoComplete="tel" textContentType="telephoneNumber" />}
@@ -18,11 +24,12 @@ const shown = { phone: rejected.phone && now.phone, time: rejected.time && now.t
   <Field group label="When?" required error={shown.time} answered={!now.time}>
     <ChoiceTile label="Morning" detail="8 to 12" selected={values.time === 'am'} onPress={…} />
   </Field>
-  <Button label="Book" busy={sending} onPress={() => { setRejected(now); if (isFine(now)) send(); else form.current?.goToFirstError(); }} />
+  <Button label="Book" busy={sending} onPress={submit} />
 </Form>
 ```
 
 - **`Form` is a `ScrollView`,** not a `FlatList`: a field that isn't built yet can't be scrolled to.
+- The last field's `onSubmitEditing` calls the same `submit`, never `send` directly.
 - `onSignal` is where the one light haptic goes (`expo-haptics`, or the project's library). It comes from one file ([feedback.md](../feedback.md)).
 - `Form` takes `ref` as a prop, which needs React 19. On older versions wrap it in `forwardRef`.
 

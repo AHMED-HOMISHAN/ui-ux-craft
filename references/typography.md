@@ -37,7 +37,7 @@ Sizes: [type-scale.md](type-scale.md). Arabic families: [arabic-ui.md](arabic-ui
 
 - **The sizes belong to the family.** A new family brings its own row ([type-scale.md](type-scale.md) §3).
 - **Roles and their sizes,** and the size in each widget: [type-scale.md](type-scale.md). Screens name the role, never the number.
-- **Three weights, one job each:** 400 for reading, 500 for what heads a group, 700 for what leads the screen ([surfaces.md](surfaces.md) §3).
+- **Three weights,** one job each: [surfaces.md](surfaces.md) §3.
 - **Tracking depends on size:** 0 for body, slightly tighter from about 40 px (to −0.02em), slightly open for tiny text. Arabic 0 always.
 - **Tabular figures** for prices, timers, tables and anything that counts.
 - **Light text on dark** needs a little more line height, and sometimes one step more weight.
@@ -47,12 +47,11 @@ Sizes: [type-scale.md](type-scale.md). Arabic families: [arabic-ui.md](arabic-ui
 
 **Where the file comes from:** the project's own files first. On the web, the family's `@fontsource-variable/…` or `@fontsource/…` package, or `next/font` in Next.js, so it is served from the product's own address; an app bundles the files from the family's own release. With no network and no file, use the system font and say so; don't name a font that never loads.
 
-Only the used weights and scripts. Web: `font-display: swap`, WOFF2, subset, a fallback with matched metrics. Apps: bundled files with their licence, and a test that the files really load: a missing weight is silently faked.
+Only the used weights and scripts. Web: `font-display: swap`, WOFF2, subset, a fallback with matched metrics. Apps: bundled files with their licence, and a test that the files really load: a missing weight is silently faked. The licence file travels with the font.
 
 ## Checklist
 
 - [ ] The existing font was kept, or the change was approved
 - [ ] Every shipped script and digit has real glyphs at every used weight
 - [ ] Roles distinguishable with the text blurred
-- [ ] 200% text size: nothing clipped, nothing overlapping
 - [ ] Numbers line up and do not wobble when they change

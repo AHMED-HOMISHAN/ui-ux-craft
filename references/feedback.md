@@ -73,7 +73,7 @@ Family, style and drawing: [icons.md](icons.md).
 - **One family** of icons with one stroke and style; large illustrations in one style.
 - **Nicer:** illustrate states with the product's own world instead of generic icons ([delight.md](delight.md) §1).
 - **Colour by meaning:** errors needing attention in the danger colour, offline and empty in neutral, success in the success colour, waiting in a calm warning tone. **Shape carries the meaning, not colour alone.**
-- **Animations** (Lottie) for few moments only: welcome, empty, a long wait, offline, server error, big success. They play once or a few rounds and rest, never delay the text or the button, and become a still image under reduced motion: [lottie.md](lottie.md).
+- **Which of these may move, and for how long:** [lottie.md](lottie.md) §1.
 - **Text never blames** and shows no technical codes. Log the code; show a short reference number only if support needs it.
 - **Place by size:** a whole page failing gets a page; part of a page failing shows its error in that part (the list stays, the failed section shows its state); a small action failing gets a toast or a line under the button.
 - **Directional icons mirror in RTL** (arrows, "back", progress); others (clock, check mark, play) don't. See [i18n.md](i18n.md).
@@ -109,10 +109,6 @@ On the web, the Vibration API is limited (unsupported on iOS Safari); treat hapt
 - **System settings are honoured:** if the user turned off touch feedback, nothing. An app with a sounds switch may add a haptics switch.
 - **One place in the code** decides haptics and sound together ([app_feedback.dart](../assets/flutter/app_feedback.dart): `AppFeedback.succeeded()`, `failed()`, `rejected()`, `selected()`). Screens never call the platform haptic API directly, and the ready parts take it as a parameter: `FieldAttentionController(haptic: AppFeedback.rejected)`.
 
-### A rejected widget
-
-Shake or red pulse, with one light haptic, on the first invalid widget only. The whole behaviour, and which widget gets which, is in [validation.md](validation.md) §4.
-
 ## 4. Sound
 
 ### When
@@ -139,7 +135,7 @@ Shake or red pulse, with one light haptic, on the first invalid widget only. The
 
 | Event | Visual | Haptic | Sound |
 | --- | --- | --- | --- |
-| Validation error on submit | Red border and text on every invalid widget; the first one is scrolled to, focused, and shakes or pulses | One light tap | No |
+| Validation error on submit | [validation.md](validation.md) §4 | One light tap | No |
 | Server or network error on an action | Sheet or toast with the state's icon | Two taps | Error tone |
 | A page fails to load | The state's page with its icon | No (the user didn't do anything) | No |
 | Network lost | The banner | No | No |
@@ -156,6 +152,5 @@ Shake or red pulse, with one light haptic, on the first invalid widget only. The
 - [ ] One place in the code for haptics and sound; no direct calls in screens (`grep` for the platform APIs outside it)
 - [ ] Unit test: each event triggers the right signal; error is two taps, success one
 - [ ] The sounds switch silences immediately; silent mode honoured (tested on a device)
-- [ ] Validation error: no sound, one tap, only the first widget shakes or pulses, no movement under reduced motion
 - [ ] Several failing requests produce one signal
 - [ ] Tried on a real device: tests can't feel haptics or hear sound, so strength and length are judged by hand

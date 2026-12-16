@@ -26,6 +26,7 @@ A new product or a redesign gets the drawn family. An existing product keeps its
 - **A playful touch where the moment suits it,** such as a smiling bell on an empty notifications screen. How far it may go is in §3.
 - **Serious symbols stay plain and familiar:** warnings, security, payment, deletion, errors. No smiles, no pastel that weakens them.
 - A field tool, a bank or a medical app gets the soft shapes without the playfulness.
+- **Ink with pastel fills is the default, not the only hand.** A precious or sharp brand may take a fine line, solid shapes or one colour ([identity.md](identity.md) §8): the same objects and the same two states, with the fill roles set to none or to the ink.
 
 ## 3. The drawn family
 
@@ -76,7 +77,7 @@ A pastel is a fill, never a line on white: a pastel stroke on a light background
 - Uncertain? Show the icon alone to someone, or ask what it means without its label. If the answer varies, add a label or change it.
 - **The selected tab differs by shape too:** filled against outlined, not colour alone.
 - **Opposite actions differ by shape:** lock and open lock, eye and crossed eye, bell and crossed bell, plus and minus. Not green against red.
-- Avoid symbols that do not travel: hand gestures, animals, letters, piggy banks.
+- Avoid symbols that do not travel: hand gestures, animals, piggy banks, and letters, unless letters are the subject.
 
 ## 6. Drawing one that is missing
 
@@ -88,7 +89,7 @@ A pastel is a fill, never a line on white: a pastel stroke on a light background
 
 ## 7. Access and direction
 
-- Every icon button has a comfortable target (44 pt, 48 dp) and a clear name for the screen reader: the action, "Delete address", not "bin".
+- Every icon button has the full target ([accessibility.md](accessibility.md) §3) and a clear name for the screen reader: the action, "Delete address", not "bin".
 - An icon beside text that says the same thing is hidden from the screen reader, so nothing is read twice.
 - Contrast 3:1 for icons that carry meaning, in both modes.
 - **Mirror only what changes meaning with reading direction:** back, forward, chevrons, send, reply, undo, a list's indent. Not clocks, check marks, play, search, logos or real objects.
@@ -98,9 +99,7 @@ A pastel is a fill, never a line on white: a pastel stroke on a light background
 - [ ] Opened **at real size** in the interface or a preview, light and dark. Not judged from an enlarged drawing
 - [ ] Contrast, meaning, selected and disabled states checked; siblings told apart as black shapes; selected and unselected tabs look like one family, neither thinner
 - [ ] Each icon fills 55 to 65% of the box it sits in: 24 in a 40 button, 28 in a 44 thumbnail, 36 to 40 in a tile 72 high
-- [ ] Buttons pressed, and navigation followed, where the task touched them
 - [ ] One drawn family and one utility set, each with one stroke and optical size; aligned with the text
 - [ ] Drawn family: recoloured for this brand, five or six drawings from its world, no face on anything serious, no line lost in dark
 - [ ] Names read by the screen reader once, decoration silent
 - [ ] RTL: only directional icons mirrored
-- [ ] Defects inside the task's scope fixed, then checked again; whatever could not be checked is stated

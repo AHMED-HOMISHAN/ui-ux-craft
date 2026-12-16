@@ -23,7 +23,8 @@ These are for a family of average build; §3 gives the row for the family in use
 
 **This is deliberately compact.** Interfaces drawn at 16 and up look like a template blown up to fill the screen: less fits, everything shouts, and the one thing that matters no longer stands out. Good phone apps read at 13.5 to 14.
 
-- **Roomy, +2 on every role,** only with a reason: long reading, older readers, use at arm's length or while moving. Decide once for the product, in the theme, and say why.
+- **The one hero line may be larger,** 32 to 48, when the words or the number are the picture ([identity.md](identity.md) §8). The reading sizes stay.
+- **Roomy, +2 on every role,** only with a reason: long reading, older readers, children, use at arm's length or while moving. Decide once for the product, in the theme, and say why.
 - **Dense work tools** keep these sizes and tighten the spacing instead.
 - **People who need larger text set it on their phone,** and the layout must follow up to 200% (§5). That is what makes a compact default fair.
 - **Tablet and desktop** don't scale everything up. Body stays; display and headline grow a step; line length is capped.
@@ -62,9 +63,12 @@ It measures the letters in the file. Measured already (regular weight; Latin fam
 | Readex Pro | 23.5 | 19.5 | 16 | 14 | 13 | 11.5 | 1.47 / 1.75 |
 | IBM Plex Sans Arabic | 24 | 20 | 16 | 14 | 13 | 11.5 | 1.34 / 1.62 |
 | Rubik | 24 | 20 | 16 | 14 | 13 | 11.5 | 1.25 / 1.5 |
+| Marhey | 24 | 20 | 16 | 14 | 13 | 11.5 | 1.4 / 1.68 |
+| Reem Kufi | 23.5 | 19.5 | 16 | 14 | 13 | 11.5 | 1.38 / 1.66 |
 | Tajawal | 24.5 | 20.5 | 16 | 14 | 13 | 11.5 | 1.25 / 1.5 |
 | Noto Sans Arabic | 25 | 21 | 17 | 14.5 | 13.5 | 12 | 1.36 / 1.64 |
 | Vazirmatn | 25.5 | 21 | 17 | 15 | 13.5 | 12 | 1.33 / 1.61 |
+| Baloo Bhaijaan 2 | 25.5 | 21.5 | 17 | 15 | 14 | 12.5 | 1.31 / 1.59 |
 | Amiri | 25.5 | 21.5 | 17 | 15 | 14 | 12.5 | 1.5 / 1.8 |
 | Noto Naskh Arabic | 26 | 21.5 | 17.5 | 15 | 14 | 12.5 | 1.33 / 1.61 |
 | Mada | 26.5 | 22 | 17.5 | 15.5 | 14.5 | 12.5 | 1.25 / 1.5 |
