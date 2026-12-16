@@ -1,0 +1,125 @@
+/* Press, buttons, fields, choices and the message sheet, as classes any framework can put on real elements.
+   Colours and sizes come from tokens.css (the showcase brings its own). The markup each part expects:
+
+   Button    <button class="btn press">   + second | plain | stop | danger | wide     aria-busy="true" while it works
+   Field     <div class="field" data-signal="shake">  <label class="field-label plain">  <input class="input">  <p class="field-error">
+   Group     <fieldset class="field" data-signal="pulse">  <legend class="field-label">  <div class="field-box" id="…">  …
+   Phone     in a Field, around the input:  <div class="phone"><span class="code">+00</span><input class="input" inputmode="tel"></div>
+   Choice    <label class="choice in-row press"><input type="radio">  <span class="name">  <span class="detail">
+             or a headless library's element that carries aria-checked or data-state="checked"
+   Tiles     <div class="tiles">  as many equal columns as fit, 72 px or more each (--tile)   + times: short tiles, 48 high
+   Bar       <div class="action-bar">  the last thing in the page's column: what is chosen so far, then the button
+   Sheet     <dialog class="ask">  .title  .said  .which  <div class="answers">    + calm when nothing is lost
+
+   A field gets .is-invalid when it is rejected, and .is-answered when its rule passes (field-attention.css). */
+:root {
+  --warning: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 256 256%22%3E%3Cpath d=%22M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z%22/%3E%3C/svg%3E");
+  --check: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath d=%22M3 8.5l3.2 3L13 4.8%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+/* Ground. :where() weighs nothing, so a project that already styles these keeps its own. */
+:where(*, ::before, ::after) { box-sizing: border-box; }
+:where(body) { margin: 0; background: var(--bg); color: var(--ink); font-size: var(--text-body); line-height: var(--leading); }
+:where(.field, .ask) { margin: 0; padding: 0; border: 0; min-width: 0; }
+:where(.field-label, .ask p, .ask h2) { margin: 0; padding: 0; }
+:where(.btn, .input) { border: 0; font: inherit; color: inherit; }
+
+/* Press ------------------------------------------------------------------- */
+.press { transition: transform 180ms cubic-bezier(0.2, 1.3, 0.4, 1), background-color 90ms; }
+.press:active { transform: scale(0.97); transition-duration: 60ms; }
+.btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 2px; }
+
+/* Buttons ------------------------------------------------------------------ */
+.btn { min-height: 48px; padding: 8px 18px; border-radius: 14px; background: var(--primary); color: var(--on-primary); font-weight: 500; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.btn:active { background: var(--primary-press); }
+.btn.wide { width: 100%; }
+.btn.second { background: var(--tint); color: var(--tint-ink); }
+.btn.danger { background: none; color: var(--danger); }
+.btn.plain { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+.btn.stop { background: var(--danger); color: var(--on-danger); }
+/* Working: the words stay, a ring joins them after 300 ms, so a quick answer never flashes a loader. */
+.btn[aria-busy='true'] { pointer-events: none; }
+.btn[aria-busy='true']::before { content: ''; width: 16px; height: 16px; border-radius: 16px; border: 2px solid currentColor; border-inline-end-color: transparent; animation: craft-turn 800ms linear infinite, craft-show 130ms 300ms backwards; }
+@keyframes craft-turn { to { rotate: 1turn; } }
+@keyframes craft-show { from { opacity: 0; } }
+
+/* Fields ------------------------------------------------------------------- */
+.field-label { display: block; font-size: var(--text-title); font-weight: 500; line-height: 1.47; margin-block-end: 6px; } /* a question heads its part of the form: medium, not bold */
+.field-label.plain { font-size: var(--text-small); font-weight: 400; color: var(--ink-2); }
+.field:has(> .field-box) > .field-label { margin-block-end: 10px; } /* the red line around a group takes 6.5 of it */
+.field-label .req { font-size: 0.75rem; font-weight: 400; }
+.field-help { margin: 6px 0 0; font-size: var(--text-small); color: var(--ink-2); }
+.input { width: 100%; min-height: 48px; padding: 10px 14px; font-size: max(1rem, 16px); } /* under 16, iOS Safari zooms the page */
+.input::placeholder { color: var(--ink-2); opacity: 1; }
+.field .field-box { border: 0; border-radius: 16px; }
+.field.is-invalid .field-box { box-shadow: 0 0 0 5px var(--danger-tint), 0 0 0 6.5px var(--danger); background: var(--danger-tint); }
+.field .field-error { display: flex; gap: 6px; align-items: center; font-weight: 500; margin-block-start: 12px; }
+.field :is(.input, .phone) ~ .field-error { margin-block-start: 8px; }
+.field .field-error::before { content: ''; margin: 0; width: 16px; height: 16px; flex: none; background: currentColor; mask: var(--warning) center / contain no-repeat; }
+.field .field-error[hidden] { display: none; }
+
+/* A phone number is one left-to-right piece: code, hairline, number. The box has the states, the input inside has none. */
+.phone { display: flex; align-items: center; gap: 10px; direction: ltr; min-height: 48px; padding-inline: 14px; border-radius: 14px; background: var(--field); }
+.phone .code { flex: none; color: var(--ink-2); padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
+.field .phone .input:is(*, :focus) { flex: 1; min-width: 0; padding-inline: 0; border: 0; background: none; box-shadow: none; }
+@media (prefers-contrast: more) { .phone { box-shadow: inset 0 0 0 1px var(--border); } }
+.phone:focus-within { box-shadow: inset 0 0 0 2px var(--primary); }
+.field.is-invalid .phone { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-tint); }
+
+/* Choices: every option looks the same when it is chosen: tint, a 2 px line, the check in one place, a heavier name. */
+.choice { position: relative; display: grid; justify-items: center; align-content: center; min-height: 72px; padding: 9px 4px 8px; border-radius: 14px; background: var(--surface); text-align: center; cursor: pointer; transition: background-color 130ms; }
+.choice.in-row { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 14px; text-align: start; }
+.card .choice { background: var(--inset); }
+.choice .name { font-weight: 400; }
+.choice .detail { display: block; font-size: var(--text-small); color: var(--ink-2); }
+.choice .grow { flex: 1; min-width: 0; }
+.choice::after, .choice::before { content: ''; position: absolute; inset-block-start: 6px; inset-inline-end: 6px; width: 18px; height: 18px; transform: scale(0); transition: transform 130ms ease-out; }
+.choice::after { border-radius: 18px; background: var(--primary); }
+.choice::before { z-index: 1; background: var(--on-primary); mask: var(--check) center / 12px no-repeat; } /* the check is a mask, so it follows --on-primary */
+.choice.in-row::after, .choice.in-row::before { inset-block: 0; inset-inline-end: 14px; margin-block: auto; }
+.choice.in-row { padding-inline-end: 44px; }
+.choice:is(:has(:checked), [aria-checked='true'], [data-state='checked']) { background: var(--tint); box-shadow: inset 0 0 0 2px var(--primary); }
+.choice:is(:has(:checked), [aria-checked='true'], [data-state='checked']) .name { font-weight: 500; }
+.choice:is(:has(:checked), [aria-checked='true'], [data-state='checked'])::after,
+.choice:is(:has(:checked), [aria-checked='true'], [data-state='checked'])::before { transform: none; }
+.choice:is(:has(:disabled), [aria-disabled='true'], [data-disabled]) { background: color-mix(in srgb, var(--surface) 45%, transparent); color: var(--ink-2); cursor: default; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: inherit; }
+.choice:is(:has(:focus-visible), :focus-visible) { outline: 3px solid color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 3px; }
+
+/* Message sheet: a question rises from the bottom, at the thumb. It is a <dialog>: focus, Esc and the screen reader come with it. */
+.ask { position: fixed; inset-block: auto calc(16px + env(safe-area-inset-bottom)); width: min(398px, 100% - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; margin-inline: auto; border: 0; border-radius: 22px; padding: 22px 16px 16px; background: var(--raised); color: var(--ink); text-align: center; }
+.ask::backdrop { background: rgb(0 0 0 / 0.55); }
+.ask .title { color: var(--danger); margin-block: 10px 2px; font-size: var(--text-title); font-weight: 500; line-height: 1.47; }
+.ask.calm .title { color: var(--ink); }
+.ask .said { color: var(--ink-2); }
+.ask .which { background: var(--raised-inset); border-radius: 12px; padding: 8px 12px; margin-block-start: 14px; }
+.ask :is(form, .answers) { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.4rem, 1fr)); gap: 10px; margin-block-start: 20px; }
+.ask .btn { padding-inline: 8px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ask[open] { animation: craft-rise 280ms cubic-bezier(0.2, 0.9, 0.2, 1); }
+  @keyframes craft-rise { from { transform: translateY(calc(100% + 24px)); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .press, .press:active, .choice::after, .choice::before { transition: none; }
+  .press:active { transform: none; }
+  .btn[aria-busy='true']::before { animation-duration: 2.4s, 1ms; }
+}
+
+/* Tiles: the columns are counted in rem, so large text gets fewer of them and nothing is cut. */
+.tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile, 4.5rem)), 1fr)); }
+.tiles.times { --tile: 5.5rem; }
+.times .choice { min-height: 48px; padding-block: 4px; line-height: 1.35; }
+
+/* The bar at the thumb. --page-side is the page's own side padding. Where it would cover much of the screen (text at
+   200%, a phone on its side) it goes back into the page. */
+.action-bar { position: sticky; inset-block-end: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; margin-inline: calc(-1 * var(--page-side, 16px)); padding: 10px var(--page-side, 16px) calc(10px + env(safe-area-inset-bottom)); background: var(--surface); }
+.action-bar .btn { flex: 0 1 50%; }
+:root:has(.action-bar) { scroll-padding-block: 16px 100px; }
+@media (max-width: 17rem), (max-height: 24rem) { .action-bar { position: static; flex-wrap: wrap; } .action-bar .btn { flex: 1 1 9rem; } }
+
+/* Shadows and fills disappear in forced colours, so the states are drawn with outlines. */
+@media (forced-colors: active) {
+  .choice:is(:has(:checked), [aria-checked='true'], [data-state='checked']) { outline: 3px solid Highlight; }
+  .field.is-invalid :is(.input, .field-box), .phone:focus-within { outline: 2px solid; }
+}

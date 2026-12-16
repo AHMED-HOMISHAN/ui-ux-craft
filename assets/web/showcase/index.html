@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مثال لحجز رحلة</title>
 <link rel="stylesheet" href="../field-attention.css">
+<link rel="stylesheet" href="../parts.css">
 <link rel="stylesheet" href="showcase.css">
 <script>
   const asked = new URLSearchParams(location.search).get('theme');
@@ -157,7 +158,7 @@
     </fieldset>
     <div class="field" data-signal="shake">
       <label class="field-label plain" for="phone">رقم الجوال <span class="req">مطلوب</span></label>
-      <div class="phone"><span class="code">+966</span><input id="phone" inputmode="tel" autocomplete="tel-national" placeholder="5X XXX XXXX" required aria-describedby="phone-error"></div>
+      <div class="phone"><span class="code">+966</span><input class="input" id="phone" inputmode="tel" autocomplete="tel-national" placeholder="5X XXX XXXX" required aria-describedby="phone-error"></div>
       <p class="field-error" id="phone-error" hidden></p>
     </div>
     <dl class="card sum" aria-label="تفاصيل السعر">

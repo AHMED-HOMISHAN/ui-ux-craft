@@ -1,0 +1,8 @@
+/* Only the page around the parts. The space before the form makes "scroll to the first error" mean something. */
+body { font-family: system-ui, sans-serif; }
+main { max-width: 430px; margin: auto; padding: 16px 16px 48px; }
+main h1 { font-size: var(--text-headline); margin: 0 0 16px; }
+.space { height: 700px; }
+.field { margin-block-end: 20px; }
+.field-box { display: grid; gap: 8px; }
+.row { display: grid; gap: 8px; }

@@ -4,6 +4,8 @@
     python3 empty_space.py shots/*.png              prints each screen's largest band
     python3 empty_space.py --max 15 shots/*.png     exits 1 when a band is taller than 15% (the default)
 
+Exits 2 when an image can't be read: a screen that was not measured has not passed.
+
 A row is empty when every pixel in it has the page's one colour, and a band is a run of such rows. Space inside a card
 is not counted, and neither is space inside a picture. Use phone captures at the normal
 text size, of the visible screen (not the whole scrolled page). Standard library only: 8-bit PNG, not interlaced.
@@ -31,6 +33,8 @@ def read_rows(path):
         elif kind == b'IDAT':
             packed += body
         position += 12 + length
+    if header is None or not packed:
+        raise ValueError('a damaged PNG')
     width, height, depth, colour, _, _, interlaced = header
     if depth != 8 or interlaced or colour not in (0, 2, 4, 6):
         raise ValueError('needs an 8-bit PNG without a palette or interlacing')
@@ -83,18 +87,19 @@ def main():
     parser.add_argument('images', nargs='+')
     parser.add_argument('--max', type=float, default=15, help='percent of the height (default 15)')
     options = parser.parse_args()
-    failed = 0
+    failed = unread = 0
     for path in options.images:
         try:
             start, length, height = largest_band(path)
-        except (OSError, ValueError) as error:
-            print(f'SKIP   {path}: {error}')
+        except (OSError, ValueError, IndexError, struct.error, zlib.error) as error:
+            print(f'UNREAD {path}: {error}')
+            unread += 1
             continue
         share = 100 * length / height
         is_bad = share > options.max
         failed += is_bad
         print(f"{'EMPTY' if is_bad else 'ok   '}  {share:4.0f}%  from {100 * start / height:3.0f}% down  {path}")
-    sys.exit(1 if failed else 0)
+    sys.exit(2 if unread else 1 if failed else 0)
 
 
 if __name__ == '__main__':
