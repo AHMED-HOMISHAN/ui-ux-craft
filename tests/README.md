@@ -11,6 +11,7 @@ For whoever changes this skill. A project that uses it doesn't need this folder.
 | Contrast, targets, names, focus, system settings | `accessibility.md` |
 | Page, steps, borders, weights, the look of "selected", pictures | `surfaces.md` |
 | What a product may change, and the floor | `identity.md` §7, §8 |
+| How many colours, and which has which job | `identity.md` §6 |
 | Text sizes and line heights | `type-scale.md` |
 | Required, rejected, shake or pulse, sent once | `validation.md` |
 | Questions from the bottom, every control | `components.md` |

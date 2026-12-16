@@ -35,7 +35,8 @@ A refactor or bug fix keeps the existing look. Never change a good screen to mak
 | A check here, a yellow ring there, a dot elsewhere | One look for selected ([surfaces.md](surfaces.md) §4) |
 | The same drawing or motif again and again | Once. Distinct icons for the rest |
 | A poster where people need the facts (a booking, a payment) | A receipt with actions |
-| Dark cards that melt into a dark page, or everything in one hue | Cards a computed step up; page, cards and action not all one hue |
+| Dark cards that melt into a dark page | Cards a computed step up; the action a clearly lighter tint |
+| Colours that don't belong together: a page, a button, a "selected" and a set of pictures from different sides of the circle | Three families at most, one job one colour ([identity.md](identity.md) §6). `scripts/color_families.py` finds them |
 | A light and dark switch in the header | Settings |
 | A home screen that never names the product | Its mark and name in the header |
 | A carousel that cuts a price or a word in half | Two whole cards and a sliver of picture |

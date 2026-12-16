@@ -90,7 +90,7 @@ Not cures: stretched cards, items pushed apart to the edges, a large picture, ti
 - **A wrong answer is part of playing:** the piece goes back by itself, the sound is soft, and after two misses the right place hints. No red, no ×, no lost points, no "wrong". The red border and the shake are for forms.
 - **Progress is a thing that fills** (steps on a path, stars in a jar), and what was finished stays finished.
 - **The end of a level is the reward:** a scene is right here (identity §8), under two seconds before "Next" can be pressed, and it can be skipped.
-- **For the adult:** settings, buying, links out and anything about the child's data sit behind a question a small child can't answer. No ads, no streaks, no timers that push, no names or photos collected.
+- **For the adult:** settings, buying, links out and anything about the child's data sit behind a question a small child can't answer. No ads, no streaks, no timers that push, no photos. A name only to tell children on one device apart: a first name or a nickname, kept on the device, and said so beside the field.
 
 **Wallet.** Identity card with the balance as the one hero · two or three round actions · history grouped by day, additions in the success colour with a plus sign.
 
