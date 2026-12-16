@@ -44,7 +44,7 @@ watch(open, sync, { flush: 'post' });
   >
     <slot name="icon" />
     <h2 :id="`${id}-title`" class="title">{{ title }}</h2>
-    <p v-if="$slots.default" :id="`${id}-said`" class="said"><slot /></p>
+    <div v-if="$slots.default" :id="`${id}-said`" class="said"><slot /></div>
     <p v-if="subject" class="which">{{ subject }}</p>
     <div class="answers">
       <button v-if="keep" type="button" class="btn plain press" :disabled="busy" @click="open = false">{{ keep }}</button>

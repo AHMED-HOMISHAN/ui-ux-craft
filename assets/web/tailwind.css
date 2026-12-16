@@ -48,8 +48,8 @@
   --text-headline: var(--text-headline);
   --text-display: var(--text-display);
 
-  --radius-control: 14px;
-  --radius-card: 16px;
-  --radius-sheet: 22px;
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+  --radius-sheet: var(--radius-sheet);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }

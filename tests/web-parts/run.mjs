@@ -253,6 +253,22 @@ for (const name of names) {
     await page.waitForTimeout(200);
     check('a disabled option is passed over', await page.evaluate(() => document.activeElement === document.querySelectorAll('[type=radio]')[1]));
 
+    // On a long page the first error stops near the upper third, not in the middle or under the header
+    const stop = await page.evaluate(async () => {
+      const form = document.querySelector('main form');
+      form.insertAdjacentHTML('beforebegin', '<div id="above" style="height: 1200px"></div>');
+      form.insertAdjacentHTML('afterend', '<div id="below" style="height: 1200px"></div>');
+      scrollTo(0, 0);
+      form.requestSubmit();
+      await new Promise((done) => { setTimeout(done, 300); });
+      const at = document.querySelector('.field.is-invalid').getBoundingClientRect().top / innerHeight;
+      document.querySelector('#above').remove();
+      document.querySelector('#below').remove();
+      scrollTo(0, 0);
+      return at;
+    });
+    check('the first error stops near the upper third', stop > 0.15 && stop < 0.32, stop);
+
     // A long question at the largest text: the mark stays beside its last word
     const ring = await page.evaluate(() => { const box = document.querySelector('.field-box'); return box.getBoundingClientRect().top - box.closest('.field').querySelector('.field-label').getBoundingClientRect().bottom; });
     check('the red line is clear of the question above it', ring >= 9, ring);
@@ -281,7 +297,8 @@ for (const name of names) {
         <dialog class="ask" id="pick"><div class="card"><label class="choice in-row"><input type="radio" name="y"><span class="name">One</span></label></div><label class="choice in-row"><input type="radio" name="y"><span class="name">Two</span></label></dialog>
         <div class="tiles times"><label class="choice press"><input type="radio" name="x"><span><span class="name">9:30</span></span></label>
           <label class="choice press"><input type="radio" name="x" disabled><span><span class="name">10:00</span><span class="detail">Booked</span></span></label></div>
-        <div style="height: 900px"></div><div class="action-bar"><span>3 to go</span><button class="btn press">Book</button></div>`);
+        <div class="tiles" id="three">${'<label class="choice press"><input type="radio" name="z"><span class="name">A</span></label>'.repeat(3)}</div>
+        <div style="height: 900px"></div><div class="action-bar" id="alone"><button class="btn press">Book</button></div><div class="action-bar" id="last"><span>3 to go</span><button class="btn press">Book</button></div>`);
       const look = (el) => { const s = getComputedStyle(el); return [s.borderTopColor, s.borderTopWidth, s.boxShadow, s.backgroundColor].join(' '); };
       const tel = document.querySelector('#tel');
       const bare = look(tel);
@@ -289,7 +306,15 @@ for (const name of names) {
       document.querySelector('#p').classList.remove('is-invalid');
       tel.focus({ preventScroll: true });
       scrollTo(0, 0);
-      const bar = document.querySelector('.action-bar').getBoundingClientRect();
+      const bar = document.querySelector('#last').getBoundingClientRect();
+      const right = (el) => el.getBoundingClientRect().right;
+      const row = document.querySelector('#three');
+      const gap = Math.abs(right(row) - right(row.lastElementChild));
+      const alone = document.querySelector('#alone').clientWidth - document.querySelector('#alone .btn').offsetWidth;
+      const button = document.querySelector('#last .btn');
+      document.documentElement.style.setProperty('--radius-control', '3px');
+      const corners = [button, tel.parentElement, document.querySelector('form .input'), row.lastElementChild].map((el) => getComputedStyle(el).borderTopLeftRadius);
+      document.documentElement.style.removeProperty('--radius-control');
       const pick = document.querySelector('#pick');
       pick.showModal();
       const fill = (el) => getComputedStyle(el).backgroundColor;
@@ -303,7 +328,7 @@ for (const name of names) {
       pick.close();
       const much = document.querySelector('#much');
       const amount = { size: parseFloat(getComputedStyle(much).fontSize), look: look(much) };
-      return { sheet, amount, bare, focused: look(tel), red, ring: getComputedStyle(tel.parentElement).boxShadow, height: tel.parentElement.offsetHeight,
+      return { gap, alone, corners, sheet, amount, bare, focused: look(tel), red, ring: getComputedStyle(tel.parentElement).boxShadow, height: tel.parentElement.offsetHeight,
         times: [...document.querySelectorAll('.times .choice')].map((el) => el.offsetHeight), bar: [bar.bottom, bar.width] };
     });
     const nothing = (look) => look.includes(' 0px none rgba(0, 0, 0, 0)');
@@ -311,6 +336,9 @@ for (const name of names) {
     check('amount: the same box, larger digits', parts.amount.size === 20 && nothing(parts.amount.look), parts.amount);
     check('a choice inside a sheet can be seen, in both modes', Object.values(parts.sheet).every(([sheet, inCard, bare]) => inCard !== sheet && bare !== sheet), parts.sheet);
     check('short tiles are as low as a button', parts.times[0] === 48 && parts.times[1] === 48, parts.times);
+    check('three tiles fill their row', parts.gap < 1, parts.gap);
+    check('a button alone fills the bar', parts.alone === 32, parts.alone);
+    check('one token changes every corner', parts.corners.every((corner) => corner === '3px'), parts.corners);
     check('the action bar stays at the bottom', parts.bar[0] === 700 && parts.bar[1] === 390, parts.bar);
     await page.close();
   }

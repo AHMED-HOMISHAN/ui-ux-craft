@@ -122,7 +122,10 @@ class _MessageCard extends StatelessWidget {
                             child: Text(
                               title,
                               textAlign: TextAlign.center,
-                              style: theme.textTheme.titleMedium?.copyWith(color: accent, fontWeight: FontWeight.w500),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: isDestructive ? colors.error : colors.onSurface,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                           if (text case final text?) ...[

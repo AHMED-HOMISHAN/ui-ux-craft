@@ -91,8 +91,8 @@ Drop slides, springs, shakes, pulses, parallax and autoplay. Keep short crossfad
 .button { transition: transform var(--quick) var(--ease-out), background-color var(--quick); }
 .button:active { transform: scale(0.97); }
 
-.card { transition: border-color var(--quick); }
-@media (hover: hover) { .card:hover { border-color: var(--ink-muted); } }
+.row { transition: background-color var(--quick); }
+@media (hover: hover) { .row:hover { background-color: var(--inset); } }
 
 @media (prefers-reduced-motion: reduce) {
   .button:active { transform: none; }

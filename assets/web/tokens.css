@@ -33,6 +33,7 @@
   --accent: #ffb98a;
   --on-accent: #2b1607;
 
+  /* Red text stands on the page as well as on cards: on a page with a colour, compute it on both */
   --danger: light-dark(#b3261e, #ff8a80);
   --danger-tint: light-dark(#fdeeec, #3a2324);
   --on-danger: light-dark(#ffffff, #2b0a07);
@@ -45,6 +46,11 @@
   --text-headline: 1.25rem;
   --text-display: 1.5rem;
   --leading: 1.5;
+
+  /* Corners of the parts. Square, round or in between: one family for the whole product */
+  --radius-control: 14px;
+  --radius-card: 16px;
+  --radius-sheet: 22px;
 
   /* Motion (references/motion.md §3) */
   --quick: 130ms;
