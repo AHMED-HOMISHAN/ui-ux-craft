@@ -5,8 +5,22 @@
 // Plain HTML: showErrors(form, errors) writes the messages and goes to the first.
 // React, Vue, Svelte, Angular: the framework draws .is-invalid and the message, because it owns that text;
 // then goToFirstError(form), called after the DOM is updated, does the rest.
+//
+// It also keeps a form that is being sent from being sent again: while its submit button has aria-busy="true", Enter in
+// a field and the keyboard on the button do nothing. CSS stops only the pointer. Set aria-busy in the same handler that
+// starts the request, and let that handler return early too.
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const busy = 'button[aria-busy="true"]';
+if (typeof document !== 'undefined') { // a server also loads this file
+  const refuse = (event) => { event.preventDefault(); event.stopImmediatePropagation(); };
+  // Capture, on the document: before any handler of the page or of a framework.
+  document.addEventListener('submit', (event) => {
+    if ([...event.target.elements].some((el) => el.type === 'submit' && el.matches(busy))) refuse(event);
+  }, true);
+  document.addEventListener('click', (event) => { if (event.target.closest?.(busy)) refuse(event); }, true);
+}
 
 export function showErrors(form, errors) {
   for (const field of form.querySelectorAll('.field')) {
@@ -61,12 +75,13 @@ function reveal(field) {
   field.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
   const control = controlOf(field);
   focusTarget(control).focus({ preventScroll: true }); // focus reads label, error and state aloud
-  navigator.vibrate?.(10); // an enhancement: iOS Safari has no vibration
+  // An enhancement: iOS Safari has no vibration, and Chrome refuses it, with a warning, before the first tap on the page.
+  if (navigator.userActivation?.hasBeenActive !== false) navigator.vibrate?.(10);
   if (still) return;
 
   whenVisible(field, () => {
     if (!field.classList.contains('is-invalid')) return; // answered during the scroll
-    const signal = field.dataset.signal === 'pulse' ? pulse(control) : shake(control.closest('.phone') ?? control);
+    const signal = field.dataset.signal === 'pulse' ? pulse(control) : shake(control.closest('.phone, .amount') ?? control);
     stopWhenFixed(field, signal);
   });
 }
@@ -93,11 +108,13 @@ function shake(element) {
 }
 
 function pulse(element) {
-  const danger = getComputedStyle(element).getPropertyValue('--danger').trim();
-  const ring = (size, opacity) =>
-    `0 0 0 1px ${danger}, 0 0 0 ${size}px color-mix(in srgb, ${danger} ${opacity}%, transparent)`;
+  const style = getComputedStyle(element);
+  const danger = style.getPropertyValue('--danger').trim();
+  const line = style.boxShadow === 'none' ? `0 0 0 1px ${danger}` : style.boxShadow; // the red line it has stays where it is
+  const edge = Math.max(1, ...[...line.matchAll(/([\d.]+)px(?=\s*(?:,|$|inset))/g)].map(([, size]) => Number(size)));
+  const ring = (size, opacity) => `${line}, 0 0 0 ${edge + size}px color-mix(in srgb, ${danger} ${opacity}%, transparent)`;
   // Three beats in 1.8 s: calm, finite, and well under three flashes per second.
-  return element.animate([{ boxShadow: ring(1, 55) }, { boxShadow: ring(10, 0) }], {
+  return element.animate([{ boxShadow: ring(0, 55) }, { boxShadow: ring(9, 0) }], {
     duration: 600, iterations: 3, easing: 'ease-out',
   });
 }

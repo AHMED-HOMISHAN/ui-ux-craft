@@ -18,8 +18,8 @@ let count = 0;
   styles: ':host { display: block; }',
   template: `
     <ng-template #words>
-      @if (help()) { <p class="field-help" [id]="id + '-help'">{{ help() }}</p> }
       <p class="field-error" [id]="id + '-error'" [hidden]="!error()">{{ error() }}</p>
+      @if (help()) { <p class="field-help" [id]="id + '-help'">{{ help() }}</p> }
     </ng-template>
     <ng-template #content><ng-content /></ng-template>
 
@@ -33,7 +33,7 @@ let count = 0;
       </fieldset>
     } @else {
       <div class="field" [attr.data-signal]="signal()" [class.is-invalid]="error()" [class.is-answered]="answered()">
-        <label class="field-label plain" [attr.for]="id">
+        <label class="field-label" [class.plain]="!question()" [attr.for]="id">
           {{ label() }} @if (required()) { <span class="req" aria-hidden="true">{{ mark() }}</span> }
         </label>
         <ng-container [ngTemplateOutlet]="content" />
@@ -57,6 +57,8 @@ export class UiField {
   /** Read aloud for a group, which has no aria-required of its own. Translate it. */
   readonly requiredWord = input('Required');
   readonly signal = input<'shake' | 'pulse'>('shake');
+  /** The label of one control is a question that heads this part of the form, like a group's: "How much?" */
+  readonly question = input(false, { transform: booleanAttribute });
 
   readonly id = `ui-field-${count++}`;
   readonly describedBy = computed(

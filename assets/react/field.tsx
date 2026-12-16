@@ -30,15 +30,17 @@ export type ControlProps = {
 const stateClass = (error?: string, answered?: boolean) =>
   `field${error ? ' is-invalid' : ''}${answered ? ' is-answered' : ''}`;
 
-export function Field({ label, required, error, answered, help, mark = '*', signal = 'shake', children }: Shared & {
+export function Field({ label, required, error, answered, help, mark = '*', signal = 'shake', question = false, children }: Shared & {
   signal?: 'shake' | 'pulse';
+  /** Its label is a question that heads this part of the form, like a group's: "How much?" */
+  question?: boolean;
   children: (control: ControlProps) => ReactNode;
 }) {
   const id = useId();
   const describedBy = [help && `${id}-help`, error && `${id}-error`].filter(Boolean).join(' ');
   return (
     <div className={stateClass(error, answered)} data-signal={signal}>
-      <label className="field-label plain" htmlFor={id}>
+      <label className={`field-label${question ? '' : ' plain'}`} htmlFor={id}>
         {label} {required && <span className="req" aria-hidden="true">{mark}</span>}
       </label>
       {children({
@@ -47,8 +49,8 @@ export function Field({ label, required, error, answered, help, mark = '*', sign
         'aria-invalid': error ? true : undefined,
         'aria-describedby': describedBy || undefined,
       })}
-      {help && <p className="field-help" id={`${id}-help`}>{help}</p>}
       <p className="field-error" id={`${id}-error`} hidden={!error}>{error}</p>
+      {help && <p className="field-help" id={`${id}-help`}>{help}</p>}
     </div>
   );
 }
@@ -67,8 +69,8 @@ export function FieldGroup({ label, required, error, answered, help, mark = '*',
         {label} {required && <span className="req" role="img" aria-label={requiredWord}>{mark}</span>}
       </legend>
       <div className={`field-box ${className}`} id={id}>{children}</div>
-      {help && <p className="field-help" id={`${id}-help`}>{help}</p>}
       <p className="field-error" id={`${id}-error`} hidden={!error}>{error}</p>
+      {help && <p className="field-help" id={`${id}-help`}>{help}</p>}
     </fieldset>
   );
 }

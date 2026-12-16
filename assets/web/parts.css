@@ -2,9 +2,11 @@
    Colours and sizes come from tokens.css (the showcase brings its own). The markup each part expects:
 
    Button    <button class="btn press">   + second | plain | stop | danger | wide     aria-busy="true" while it works
+             (field-attention.js also stops the keyboard then; CSS stops only the pointer)
    Field     <div class="field" data-signal="shake">  <label class="field-label plain">  <input class="input">  <p class="field-error">
    Group     <fieldset class="field" data-signal="pulse">  <legend class="field-label">  <div class="field-box" id="…">  …
    Phone     in a Field, around the input:  <div class="phone"><span class="code">+00</span><input class="input" inputmode="tel"></div>
+   Amount    the same with  <div class="amount"><span class="code">$</span><input class="input" inputmode="decimal"></div>
    Choice    <label class="choice in-row press"><input type="radio">  <span class="name">  <span class="detail">
              or a headless library's element that carries aria-checked or data-state="checked"
    Tiles     <div class="tiles">  as many equal columns as fit, 72 px or more each (--tile)   + times: short tiles, 48 high
@@ -54,17 +56,21 @@
 .field .field-box { border: 0; border-radius: 16px; }
 .field.is-invalid .field-box { box-shadow: 0 0 0 5px var(--danger-tint), 0 0 0 6.5px var(--danger); background: var(--danger-tint); }
 .field .field-error { display: flex; gap: 6px; align-items: center; font-weight: 500; margin-block-start: 12px; }
-.field :is(.input, .phone) ~ .field-error { margin-block-start: 8px; }
+.field :is(.input, .phone, .amount) ~ .field-error { margin-block-start: 8px; }
 .field .field-error::before { content: ''; margin: 0; width: 16px; height: 16px; flex: none; background: currentColor; mask: var(--warning) center / contain no-repeat; }
 .field .field-error[hidden] { display: none; }
 
-/* A phone number is one left-to-right piece: code, hairline, number. The box has the states, the input inside has none. */
-.phone { display: flex; align-items: center; gap: 10px; direction: ltr; min-height: 48px; padding-inline: 14px; border-radius: 14px; background: var(--field); }
-.phone .code { flex: none; color: var(--ink-2); padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
-.field .phone .input:is(*, :focus) { flex: 1; min-width: 0; padding-inline: 0; border: 0; background: none; box-shadow: none; }
-@media (prefers-contrast: more) { .phone { box-shadow: inset 0 0 0 1px var(--border); } }
-.phone:focus-within { box-shadow: inset 0 0 0 2px var(--primary); }
-.field.is-invalid .phone { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-tint); }
+/* A phone number or an amount is one left-to-right piece: code or currency, hairline, number. The box has the states, the input inside has none. */
+:is(.phone, .amount) { display: flex; align-items: center; gap: 10px; direction: ltr; min-height: 48px; padding-inline: 14px; border-radius: 14px; background: var(--field); }
+:is(.phone, .amount) .code { flex: none; color: var(--ink-2); padding-inline-end: 10px; border-inline-end: 1px solid var(--line); }
+.field :is(.phone, .amount) .input:is(*, :focus) { flex: 1; min-width: 0; padding-inline: 0; border: 0; background: none; box-shadow: none; }
+@media (prefers-contrast: more) { :is(.phone, .amount) { box-shadow: inset 0 0 0 1px var(--border); } }
+:is(.phone, .amount):focus-within { box-shadow: inset 0 0 0 2px var(--primary); }
+.field.is-invalid :is(.phone, .amount) { box-shadow: inset 0 0 0 2px var(--danger); background: var(--danger-tint); }
+.field.is-invalid .input { background: var(--danger-tint); }
+.amount { min-height: 56px; }
+.field .amount :is(.input, .code) { font-size: var(--text-headline); font-variant-numeric: tabular-nums; }
+.amount .code { border: 0; padding: 0; }
 
 /* Choices: every option looks the same when it is chosen: tint, a 2 px line, the check in one place, a heavier name. */
 .choice { position: relative; display: grid; justify-items: center; align-content: center; min-height: 72px; padding: 9px 4px 8px; border-radius: 14px; background: var(--surface); text-align: center; cursor: pointer; transition: background-color 130ms; }
@@ -90,6 +96,8 @@
 .ask { position: fixed; inset-block: auto calc(16px + env(safe-area-inset-bottom)); width: min(398px, 100% - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; margin-inline: auto; border: 0; border-radius: 22px; padding: 22px 16px 16px; background: var(--raised); color: var(--ink); text-align: center; }
 .ask::backdrop { background: rgb(0 0 0 / 0.55); }
 .ask .title { color: var(--danger); margin-block: 10px 2px; font-size: var(--text-title); font-weight: 500; line-height: 1.47; }
+.ask { --inset: var(--raised-inset); } /* a sheet is one step up, so what is quiet inside it is one step down */
+.ask .choice:not(:has(:checked), [aria-checked='true'], [data-state='checked']) { background: var(--raised-inset); }
 .ask.calm .title { color: var(--ink); }
 .ask .said { color: var(--ink-2); }
 .ask .which { background: var(--raised-inset); border-radius: 12px; padding: 8px 12px; margin-block-start: 14px; }
@@ -121,5 +129,5 @@
 /* Shadows and fills disappear in forced colours, so the states are drawn with outlines. */
 @media (forced-colors: active) {
   .choice:is(:has(:checked), [aria-checked='true'], [data-state='checked']) { outline: 3px solid Highlight; }
-  .field.is-invalid :is(.input, .field-box), .phone:focus-within { outline: 2px solid; }
+  .field.is-invalid :is(.input, .field-box), :is(.phone, .amount):focus-within { outline: 2px solid; }
 }
