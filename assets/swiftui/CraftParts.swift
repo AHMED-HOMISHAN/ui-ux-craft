@@ -133,10 +133,10 @@ struct CraftField<Content: View>: View {
                     .modifier(Asking(signal: .shake, attention: reduceMotion ? 0 : attention))
                     .accessibilityHint(error ?? help ?? "")
             }
-            if let help { Text(help).font(Craft.small).foregroundStyle(Craft.ink2) }
             if let error {
                 Label(error, systemImage: "exclamationmark.circle.fill").font(Craft.small.weight(.medium)).foregroundStyle(Craft.danger)
             }
+            if let help { Text(help).font(Craft.small).foregroundStyle(Craft.ink2) }
         }
         .sensoryFeedback(.impact(weight: .light), trigger: attention) { _, new in new > 0 }
     }

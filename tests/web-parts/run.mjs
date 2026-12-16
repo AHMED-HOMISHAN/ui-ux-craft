@@ -119,6 +119,11 @@ for (const name of names) {
     check('one shake, on the input only', JSON.stringify(await page.evaluate(() => window.signals)) === '[{"kind":"shake","on":"INPUT"}]', await page.evaluate(() => window.signals));
   }
   await shot(page, 'rejected');
+  if (!native) check('the message is right under the field, the help after it', await page.evaluate(() => {
+    const top = (el) => el.getBoundingClientRect().top;
+    const field = document.querySelector('.field.is-invalid');
+    return top(field.querySelector('.field-error')) < top(field.querySelector('.field-help'));
+  }));
 
   await input().fill('Sara');
   check('the red leaves as soon as it is fixed', await soon(async () => await said(t.noName) === 0) && await said(t.noTime) === 1);
@@ -126,6 +131,13 @@ for (const name of names) {
 
   await page.evaluate(() => { window.signals.length = 0; });
   await send();
+  if (!native) {
+    check('the red line around a group stays while it beats', await soon(() => page.evaluate(() => {
+      const box = document.querySelector('.field.is-invalid .field-box');
+      const beats = box.getAnimations().find((a) => a.constructor.name === 'Animation');
+      return Boolean(beats) && beats.effect.getKeyframes().every((frame) => frame.boxShadow.includes('6.5px'));
+    })));
+  }
   await page.waitForTimeout(1100);
   if (!native) {
     check('the second submit goes to the next one, with a pulse', JSON.stringify(await page.evaluate(() => window.signals)) === '[{"kind":"pulse","on":"DIV"}]', await page.evaluate(() => window.signals));
@@ -149,6 +161,25 @@ for (const name of names) {
   await shot(page, 'chosen');
   await send();
   check('a correct form is sent', await status(t.sent) === t.sent);
+
+  if (!native) { // While it works, nothing sends it again: not Enter in a field, not the keyboard on the button
+    const sends = () => page.evaluate(() => window.sends);
+    await page.evaluate((label) => {
+      window.sends = 0;
+      const form = document.querySelector('main form');
+      form.addEventListener('submit', () => { window.sends += 1; });
+      window.button = [...form.querySelectorAll('button')].find((el) => el.textContent.trim() === label);
+      window.button.setAttribute('aria-busy', 'true');
+    }, t.send);
+    for (let times = 0; times < 3; times += 1) await input().press('Enter');
+    await page.evaluate(() => window.button.focus());
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Space');
+    check('a form that is being sent is not sent again', await sends() === 0, await sends());
+    await page.evaluate(() => window.button.removeAttribute('aria-busy'));
+    await input().press('Enter');
+    check('and Enter works again afterwards', await sends() === 1, await sends());
+  }
 
   // The message sheet
   const opener = page.getByRole('button', { name: t.open, exact: true });
@@ -227,6 +258,8 @@ for (const name of names) {
       document.querySelector('main').insertAdjacentHTML('beforeend', `
         <div class="field is-invalid" id="p"><label class="field-label plain" for="tel">Mobile</label>
           <div class="phone"><span class="code">+00</span><input class="input" id="tel" inputmode="tel"></div><p class="field-error">Nine digits</p></div>
+        <div class="field"><label class="field-label" for="much">How much?</label><div class="amount"><span class="code">$</span><input class="input" id="much" inputmode="decimal"></div></div>
+        <dialog class="ask" id="pick"><div class="card"><label class="choice in-row"><input type="radio" name="y"><span class="name">One</span></label></div><label class="choice in-row"><input type="radio" name="y"><span class="name">Two</span></label></dialog>
         <div class="tiles times"><label class="choice press"><input type="radio" name="x"><span><span class="name">9:30</span></span></label>
           <label class="choice press"><input type="radio" name="x" disabled><span><span class="name">10:00</span><span class="detail">Booked</span></span></label></div>
         <div style="height: 900px"></div><div class="action-bar"><span>3 to go</span><button class="btn press">Book</button></div>`);
@@ -238,11 +271,26 @@ for (const name of names) {
       tel.focus({ preventScroll: true });
       scrollTo(0, 0);
       const bar = document.querySelector('.action-bar').getBoundingClientRect();
-      return { bare, focused: look(tel), red, ring: getComputedStyle(tel.parentElement).boxShadow, height: tel.parentElement.offsetHeight,
+      const pick = document.querySelector('#pick');
+      pick.showModal();
+      const fill = (el) => getComputedStyle(el).backgroundColor;
+      const sheet = {};
+      for (const theme of ['light', 'dark']) {
+        document.documentElement.dataset.theme = theme;
+        for (const el of pick.querySelectorAll('.choice')) el.style.transition = 'none';
+        sheet[theme] = [fill(pick), ...[...pick.querySelectorAll('.choice')].map(fill)];
+      }
+      document.documentElement.dataset.theme = 'light';
+      pick.close();
+      const much = document.querySelector('#much');
+      const amount = { size: parseFloat(getComputedStyle(much).fontSize), look: look(much) };
+      return { sheet, amount, bare, focused: look(tel), red, ring: getComputedStyle(tel.parentElement).boxShadow, height: tel.parentElement.offsetHeight,
         times: [...document.querySelectorAll('.times .choice')].map((el) => el.offsetHeight), bar: [bar.bottom, bar.width] };
     });
     const nothing = (look) => look.includes(' 0px none rgba(0, 0, 0, 0)');
     check('phone: one box, the input inside draws none', nothing(parts.bare) && nothing(parts.focused) && parts.red.includes('179, 38, 30') && parts.ring.includes('32, 85, 138') && parts.height === 48, parts);
+    check('amount: the same box, larger digits', parts.amount.size === 20 && nothing(parts.amount.look), parts.amount);
+    check('a choice inside a sheet can be seen, in both modes', Object.values(parts.sheet).every(([sheet, inCard, bare]) => inCard !== sheet && bare !== sheet), parts.sheet);
     check('short tiles are as low as a button', parts.times[0] === 48 && parts.times[1] === 48, parts.times);
     check('the action bar stays at the bottom', parts.bar[0] === 700 && parts.bar[1] === 390, parts.bar);
     await page.close();

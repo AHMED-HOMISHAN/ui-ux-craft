@@ -24,6 +24,8 @@ const { mark = '*', requiredWord = 'Required', group, signal, help, error, requi
   /** Read aloud for a group, which has no aria-required of its own. Translate it. */
   requiredWord?: string;
   signal?: 'shake' | 'pulse';
+  /** The label of one control is a question that heads this part of the form, like a group's: "How much?" */
+  question?: boolean;
 }>();
 
 const id = useId();
@@ -47,12 +49,12 @@ const control = computed(() => ({
     <legend v-if="group" class="field-label">
       {{ label }} <span v-if="required" class="req" role="img" :aria-label="requiredWord">{{ mark }}</span>
     </legend>
-    <label v-else class="field-label plain" :for="id">
+    <label v-else class="field-label" :class="{ plain: !question }" :for="id">
       {{ label }} <span v-if="required" class="req" aria-hidden="true">{{ mark }}</span>
     </label>
     <div v-if="group" :id="id" class="field-box"><slot /></div>
     <slot v-else v-bind="control" />
-    <p v-if="help" :id="`${id}-help`" class="field-help">{{ help }}</p>
     <p :id="`${id}-error`" class="field-error" :hidden="!error">{{ error }}</p>
+    <p v-if="help" :id="`${id}-help`" class="field-help">{{ help }}</p>
   </component>
 </template>

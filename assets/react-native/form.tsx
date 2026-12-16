@@ -155,8 +155,8 @@ export function Field({ label, group = false, required = false, error, answered 
         )}
         {typeof children === 'function' ? children(control) : children}
       </Animated.View>
-      {help && <Text style={[type.small, styles.below, { color: colors.ink2 }]}>{help}</Text>}
       {error && <Text style={[type.small, group ? styles.belowGroup : styles.below, { color: colors.danger, fontWeight: '500' }]}>⚠︎ {error}</Text>}
+      {help && <Text style={[type.small, styles.below, { color: colors.ink2 }]}>{help}</Text>}
     </View>
   );
 }

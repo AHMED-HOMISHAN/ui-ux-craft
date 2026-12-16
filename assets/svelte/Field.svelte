@@ -26,11 +26,13 @@
     /** Read aloud for a group, which has no aria-required of its own. Translate it. */
     requiredWord?: string;
     signal?: 'shake' | 'pulse';
+    /** The label of one control is a question that heads this part of the form, like a group's: "How much?" */
+    question?: boolean;
     children: Snippet<[Control]>;
   };
   let {
     label, group = false, required = false, error, answered = false, help,
-    mark = '*', requiredWord = 'Required', signal, children,
+    mark = '*', requiredWord = 'Required', signal, question = false, children,
   }: Props = $props();
 
   const id = $props.id();
@@ -55,11 +57,11 @@
     </legend>
     <div class="field-box" {id}>{@render children(control)}</div>
   {:else}
-    <label class="field-label plain" for={id}>
+    <label class={['field-label', { plain: !question }]} for={id}>
       {label} {#if required}<span class="req" aria-hidden="true">{mark}</span>{/if}
     </label>
     {@render children(control)}
   {/if}
-  {#if help}<p class="field-help" id="{id}-help">{help}</p>{/if}
   <p class="field-error" id="{id}-error" hidden={!error}>{error}</p>
+  {#if help}<p class="field-help" id="{id}-help">{help}</p>{/if}
 </svelte:element>

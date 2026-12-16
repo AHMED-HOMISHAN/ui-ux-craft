@@ -9,7 +9,7 @@ so that every family looks as large as the scale intends.
     python3 scripts/font_scale.py Cairo.ttf --script latin
     python3 scripts/font_scale.py a.ttf b.ttf --compare      one line per font
 
-Needs fonttools (pip install fonttools). Reads .ttf and .otf; .woff2 also needs brotli.
+Needs fonttools (pip install fonttools). Reads .ttf, .otf and the first face of a .ttc; .woff2 also needs brotli.
 """
 import argparse
 import os
@@ -17,7 +17,7 @@ import sys
 
 try:
     from fontTools.pens.boundsPen import BoundsPen
-    from fontTools.ttLib import TTFont
+    from fontTools.ttLib import TTFont, TTLibError
 except ImportError:
     sys.exit("This script needs fonttools: pip install fonttools")
 
@@ -36,7 +36,12 @@ REFERENCE = {"arabic": 0.533, "latin": 0.594}
 
 
 def measure(path, script):
-    font = TTFont(path)
+    try:
+        font = TTFont(path, fontNumber=0)  # the first face of a .ttc collection
+    except ImportError:
+        sys.exit(f"{path}: reading .woff2 also needs brotli: pip install brotli")
+    except (OSError, TTLibError) as error:
+        sys.exit(f"{path}: {error}")
     units, cmap = font["head"].unitsPerEm, font.getBestCmap()
     regular = {"wght": 400} if "fvar" in font else None
     glyphs = font.getGlyphSet(location=regular) if regular else font.getGlyphSet()
