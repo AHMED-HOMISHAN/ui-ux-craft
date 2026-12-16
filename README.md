@@ -125,13 +125,13 @@ anonymous usage data unless you set `DISABLE_TELEMETRY=1`.
 **Without Node,** clone it. Codex, Cursor, Gemini CLI and GitHub Copilot share one folder:
 
 ```bash
-git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
 ```
 
 **Claude Code** has its own:
 
 ```bash
-git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
 | Agent | For one project only | Call it |
@@ -178,6 +178,7 @@ scripts/
   add_parts.py              copies the ready parts for one framework into a project
   contrast.py               WCAG contrast for one pair or a whole palette, and the nearest shade that passes
   empty_space.py            the largest blank band of each screenshot
+  color_families.py         how many colour families each screenshot uses, and large ones that fight
   font_scale.py             text sizes and line heights for a font file
   make_lottie.py            small animations from the product's own drawings and colours
   lottie_check.py           is a Lottie light enough? slims and recolours it
@@ -185,7 +186,7 @@ scripts/
 
 ## Status
 
-`1.0.0-beta`. The parts for the web frameworks pass the same checks in Chrome, six of the Flutter parts have widget tests,
+`1.0.0-beta.3`. The parts for the web frameworks pass the same checks in Chrome, six of the Flutter parts have widget tests,
 and the showcase was walked through in light and dark, on a
 320 px screen and at 200% text. Not tested yet: real phones, haptics included, and real screen readers. It was
 built and tried with Claude Code; the folders for the other agents come from their own documentation, and reports from
@@ -277,7 +278,7 @@ npx skills add AHMED-HOMISHAN/ui-ux-craft
 </div>
 
 ```bash
-git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
 ```
 
 <div dir="rtl">
@@ -287,7 +288,7 @@ git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-
 </div>
 
 ```bash
-git clone --branch v1.0.0-beta.2 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
 <div dir="rtl">
