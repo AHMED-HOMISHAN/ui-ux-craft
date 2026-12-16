@@ -1,8 +1,8 @@
 # Mobile UI: structure, colour, depth, layout
 
-Read before designing or changing a phone or tablet screen, on any framework. Apple's design principles
-([ui-craft.md](ui-craft.md)) are the base; this file turns them into decisions. Arabic and other RTL
-apps add [arabic-ui.md](arabic-ui.md), which wins where the two differ.
+Read before designing or changing a phone or tablet screen, on any framework. [ui-craft.md](ui-craft.md) is how it behaves
+under the finger; this file turns the rest into decisions. Arabic and other RTL apps add [arabic-ui.md](arabic-ui.md),
+which wins where the two differ.
 
 ## 1. Order of work
 
@@ -20,41 +20,29 @@ Polishing a screen whose layout is still wrong wastes the polish.
 - **One brand colour, one neutral ramp, three semantic colours** (success, danger, info). Waiting and "in review" take a quiet tint of the brand, not a fourth colour.
 - **Roughly 60 / 30 / 10:** background and neutrals, then surfaces and text, then action and accent at no more than a tenth.
 - **Derive, don't add.** From the brand colour: a pressed shade about 15% darker, a tint at 8 to 12% for selected backgrounds, and a darker "ink" shade when the original fails as text.
-- **Contrast is computed, never estimated:** `python3 scripts/contrast.py <text> <background>`. Text 4.5:1, large text, icons and the lines that show state 3:1. Golds, yellows, oranges and light greens usually fail as text on white: keep the original for decoration and use the passing shade (`--suggest 4.5`) for words and buttons.
+- **Golds, yellows, oranges and light greens usually fail as text on white:** keep the original for decoration and take the passing shade for words and buttons (`python3 scripts/contrast.py <text> <background> --suggest 4.5`). The limits are in [accessibility.md](accessibility.md) §1.
 - **Names say the role:** `surface`, `textSecondary`, `onPrimary`, not `grey200`. Each has a light and a dark value.
 - **Status colours from a server** go through one converter with a neutral fallback for unknown values. They are never typed into a screen.
 - **Badges:** the semantic colour as text over the same colour at 12% (light) or 16% (dark), no border. Check the text's contrast on that tint.
 
-### Dark mode
-
-Both modes are designed together, and both are opened before delivery.
-
-- Not an inversion: the page is black, cards rise by a **visible** step (1.2:1 or more), text is off-white, and second text reaches 7:1.
-- Accents usually get lighter, and the text on them may have to turn dark.
-- Photos keep their colours. Floating buttons over photos become dark translucent instead of white.
-- The status bar and navigation bar icons follow the mode.
+**Dark mode** is designed with the light one, not inverted from it: its grounds and steps are in [surfaces.md](surfaces.md) §1. Besides those, accents usually get lighter and the text on them may have to turn dark; photos keep their colours; floating buttons over photos become dark translucent; the status and navigation bar icons follow the mode.
 
 ## 3. Type
 
-Sizes for every role and widget: [type-scale.md](type-scale.md). Family: [typography.md](typography.md).
-
-- Regular by default, 500 for what heads a group, 700 two or three times on a screen: [surfaces.md](surfaces.md) §3.
-- In a price, the number leads and the currency is smaller and quieter. Tabular figures wherever numbers change or line up.
+Sizes for every role and widget: [type-scale.md](type-scale.md). Weights: [surfaces.md](surfaces.md) §3. Family: [typography.md](typography.md). In a price, the number leads and the currency is smaller and quieter.
 
 ## 4. Spacing, radius, size
 
 - Spacing: **4 8 12 16 20 24 32 40 48**. One side margin for every screen (16). Cards: 12 to 16 inside. Space inside a group is smaller than space between groups.
 - Radius grows with the element: badge 8, tile 11–13, field and button 14, card 16–18, identity surface 22, sheet 24 on top only, chip full. Change the whole family together, never one part of it. Nested: inner = outer − padding.
-- **Compact by default.** Heights: button and field 48, round button 40, row 54 to 64, chip 34, compact button 36 with a full-size touch area.
-- **Touch target:** 44×44 pt on iOS, 48×48 dp on Android, 8 apart, even when the visible element is smaller. **The touch area is what must be large, not the drawing:** a 40 button gets 4 invisible around it.
+- **Compact by default.** Heights: button and field 48, round button 40, row 54 to 64, chip 34, compact button 36.
+- **The touch area is what must be large, not the drawing:** a 40 button gets 4 invisible around it. The sizes: [accessibility.md](accessibility.md) §3.
 
 ## 5. Depth
 
-- **Fill shows it, not lines:** a plain card on a grey or black page, no border and no shadow ([surfaces.md](surfaces.md) §1 and §2).
-- **One shadow, for what truly floats:** the tab bar, the sticky action bar, a sheet, a toast.
+- **Fill shows it, not lines:** a plain card on the page, no border and no shadow ([surfaces.md](surfaces.md) §2). **One shadow, for what truly floats:** the tab bar, the sticky action bar, a sheet, a toast.
 - Overlap is depth too: a detail sheet that rises over the bottom of its photo.
 - Gradients only when they work for a living, such as darkening the foot of a photo under text. None for decoration; a drawn night sky or sunset is a picture, and its light is allowed.
-- Translucency on small chrome only. Reduced transparency makes it solid.
 
 ## 6. Layout that draws people in
 
@@ -78,20 +66,11 @@ Every screen type from top to bottom, with measurements: [screen-recipes.md](scr
 - Respect the platform's idiom for pickers, share sheets, alerts and back. Brand lives in colour, type, pictures and wording.
 - Tablets get two panes or a capped width, not a stretched phone.
 
-## 8. Illustration and animated artwork
-
-Lottie for moments that carry meaning only: welcome, empty, success, waiting, offline, server down. Choosing, making and adding it: [lottie.md](lottie.md).
-
-- One per screen, never inside a list or a button, made from the product's own drawings in light and dark.
-- Once for success (about 1.1 s, with the button already usable), three rounds and a rest for empty. A still frame under reduced motion.
-- Under 60 KB, prepared on the step before, never at startup.
+Illustration that moves, for the few moments that carry meaning: [lottie.md](lottie.md).
 
 ## Checklist
 
 - [ ] No raw colour, size or spacing in the screen; every value has a role name
-- [ ] Contrast computed for every new pair, in light and dark
 - [ ] One focal point, one primary action in thumb reach, uneven rhythm
-- [ ] One depth system; a shadow only on what floats
-- [ ] Skeleton, empty and error states exist and match the real layout
 - [ ] Small phone (360 wide), large phone, tablet, landscape, largest text size
 - [ ] Safe areas and bottom padding: the last item is reachable

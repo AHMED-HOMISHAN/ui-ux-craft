@@ -34,8 +34,8 @@ A refactor or bug fix keeps the existing look. Never change a good screen to mak
 | A symbol or logo beside the person's name | Their picture or initial, or nothing |
 | A check here, a yellow ring there, a dot elsewhere | One look for selected ([surfaces.md](surfaces.md) §4) |
 | The same drawing or motif again and again | Once. Distinct icons for the rest |
-| A confirmation that looks like a poster | A receipt with actions |
-| Dark cards that melt into a dark page, or everything in one hue | Black page, neutral cards a computed step up |
+| A poster where people need the facts (a booking, a payment) | A receipt with actions |
+| Dark cards that melt into a dark page, or everything in one hue | Cards a computed step up; page, cards and action not all one hue |
 | A light and dark switch in the header | Settings |
 | A home screen that never names the product | Its mark and name in the header |
 | A carousel that cuts a price or a word in half | Two whole cards and a sliver of picture |
@@ -44,7 +44,8 @@ A refactor or bug fix keeps the existing look. Never change a good screen to mak
 | "Cancelled" under the same drawing as "Booked" or "Nothing yet" | Its own state: pale, with an ×, which one, the way on |
 | An account page that could belong to any app | The person on the identity surface, a picture from the product's world, drawn options |
 | Two dates or two numbers for one booking | One stored booking, read by every screen |
-| A service with no price and no word about it | A price, a range, or how and when it is set, before the first question |
+| A service with no price and no word about it | The owner's price or range, or who sets it and when, before the first question |
+| A price nobody approved, shown as real | Take it off and say who sets the price; in a demo, "Sample price" beside it |
 | The booked card and the offered one look alike | A "Confirmed" badge and a quiet button on one, the booking button on the other |
 | A line from a van to a house with two times | "Expected between 4 and 6 pm" |
 | Make, model and year typed on every booking | Saved cars to pick from, and "Add a car" |
@@ -79,7 +80,7 @@ Removing is half the job, and on a bare screen it is the wrong half. First bring
 
 ## 4. Test it with four questions
 
-1. **Swap test.** Put another product's name on the screen. If it still fits, the direction is too weak.
+1. **Swap test.** Put another product's name on the screen. If it still fits, the direction is too weak. Grey page, rounded white cards and one dark blue card fit anything: look at [identity.md](identity.md) §8.
 2. **Squint test.** Blur it. The first thing seen must be the most important one.
 3. **Bare test.** Cover the text. Is anything left worth looking at? If only boxes remain, it is not designed yet.
 4. **Daily test.** Would this still be pleasant on the hundredth visit? If not, calm it.
@@ -109,6 +110,7 @@ Floor → spacing → colour → icons → wording → type → layout → detai
 
 ## 7. Limits
 
+- A default the product changed for a written reason ([identity.md](identity.md) §8) isn't a fault. Judge whether it works, not whether it is the default.
 - The product's name, features, facts and order of sections stay unless the user asks.
 - Removed decoration is not replaced by new decoration, and one trend is not swapped for another.
 - Generated pictures that cost money need the user's yes, each time.

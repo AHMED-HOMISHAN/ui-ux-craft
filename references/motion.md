@@ -1,7 +1,6 @@
 # Motion: principles, tokens and the web
 
 Read before adding or changing any animation. Flutter code: [motion-flutter.md](motion-flutter.md). React, Vue, Svelte, Angular, React Native: the motion part of their file in [frameworks.md](frameworks.md). Lottie: [lottie.md](lottie.md).
-Baseline on every screen: [ui-craft.md](ui-craft.md) §2–4.
 
 ## 1. Does it earn its place?
 
@@ -56,11 +55,7 @@ Screens use the names, never a number. If a value is missing, it joins the token
 
 ## 4. Feels right under the finger
 
-- **Answers on touch-down.** Scale near 0.97 or a surface step, held for at least about 110 ms so a quick tap is still seen. The visual shrinks, the touch area does not.
-- **Follows 1:1** from the point that was grabbed.
-- **Can be caught and reversed** at any moment, starting from where it is on screen.
-- **Keeps the finger's speed** on release, and lands where the throw was heading.
-- **Resists at the edge** instead of stopping dead.
+Answers on touch-down, follows 1:1, can be caught and reversed, keeps the finger's speed, resists at the edge: [ui-craft.md](ui-craft.md) §2 and §3, with the springs above.
 
 ## 5. The set worth building once
 
@@ -74,7 +69,6 @@ They live inside shared components, so no screen writes its own version.
 - No loops on things that are not live. Allowed: a skeleton's breathing, a waiting illustration, a live indicator, and an empty or offline drawing that rests after three rounds.
 - No parallax, floating shapes, or sections that each fly in on scroll.
 - No overshoot on things that only fade in.
-- Nobody waits for an animation: input is never blocked.
 
 ## 7. Reduced motion
 
@@ -113,9 +107,6 @@ Drop slides, springs, shakes, pulses, parallax and autoplay. Keep short crossfad
 ## Checklist
 
 - [ ] Each animation answers one of the three questions
-- [ ] Values come from tokens; nothing typed in a screen
-- [ ] Caught and reversed half-way without a jump, on a device
-- [ ] RTL: horizontal movement mirrored
 - [ ] Reduced motion opened: calmer and just as clear
 - [ ] Frames measured in a release or profile build
 - [ ] Used fast, like someone who knows the app: nothing made you wait

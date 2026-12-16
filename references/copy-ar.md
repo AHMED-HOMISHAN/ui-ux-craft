@@ -21,7 +21,9 @@ mistakes in Arabic apps. Direction, bidi and plural mechanics are in [i18n.md](i
 | A question a person would ask politely | «تنام هناك؟» | «هل ترغب بالمبيت؟» |
 | A button says where it goes | «تم» after a booking | «الذهاب إلى رحلاتي» |
 | An arrival window is a sentence | «4:00 ← 6:00» beside a van | «الوصول المتوقع بين 4 و6 مساءً» |
-| Price not known yet | Nothing, or «السعر عند الزيارة» | «من 120 ريالاً، ويؤكد الفني السعر قبل أن يبدأ» |
+| Price not given by the owner | Nothing, «السعر عند الزيارة», or a number of your own: «من 120 ريالاً» | «يحدد الفني السعر بعد الفحص، ولا يبدأ العمل إلا بموافقتك» |
+| A start price the owner approved | «120 ريالاً» when it can rise | «من 120 ريالاً، ويؤكد الفني السعر قبل أن يبدأ» |
+| A number put there for a demo | It looks final | «سعر تجريبي» beside it, until the owner approves it |
 | The way on after cancelling | «احجز الآن»، «لا رحلات بعد» | «استكشف ليالي أخرى» |
 | Buttons name the action | «نعم»، «موافق» on a destructive question | «حذف الحجز» / «إلغاء» |
 | Stale text | A hint describing behaviour that changed | Every behaviour change is followed by a search for the text that describes it |

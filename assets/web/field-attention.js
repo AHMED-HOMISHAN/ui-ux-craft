@@ -12,14 +12,19 @@
 
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const busy = 'button[aria-busy="true"]';
+/** The submit button that says this form is being sent. Only in forms made of these parts: a project's other forms, and
+ *  busy buttons that send nothing ("Stop" beside an upload), are not this file's business. */
+const sending = (form) => [...form.elements].find((el) => el.type === 'submit' && el.getAttribute('aria-busy') === 'true'
+  && (el.matches('.btn') || form.querySelector('.field')));
+
 if (typeof document !== 'undefined') { // a server also loads this file
   const refuse = (event) => { event.preventDefault(); event.stopImmediatePropagation(); };
   // Capture, on the document: before any handler of the page or of a framework.
-  document.addEventListener('submit', (event) => {
-    if ([...event.target.elements].some((el) => el.type === 'submit' && el.matches(busy))) refuse(event);
+  document.addEventListener('submit', (event) => { if (sending(event.target)) refuse(event); }, true);
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest?.('button[aria-busy="true"]');
+    if (button?.type === 'submit' && button.form && sending(button.form)) refuse(event);
   }, true);
-  document.addEventListener('click', (event) => { if (event.target.closest?.(busy)) refuse(event); }, true);
 }
 
 export function showErrors(form, errors) {

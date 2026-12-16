@@ -2,7 +2,7 @@
 
 How the good version is built, part by part. Use it with the product's own identity ([identity.md](identity.md)).
 Sizes are dp, pt or px. Text sizes: [type-scale.md](type-scale.md). Change a number when the product's system says so.
-These are skeletons: the product's world decides the shape. If the result could be taken for [the showcase](../assets/web/showcase/index.html), it isn't finished.
+**A recipe says what has to be there, not what it looks like.** The contents and the reasons hold; the order, the proportions and the shapes are a first suggestion, and the product's world decides them ([identity.md](identity.md) §8). Two products built from this file shouldn't be recognisable as cousins, and neither should look like [the showcase](../assets/web/showcase/index.html).
 
 ## 1. Parts
 
@@ -22,7 +22,7 @@ These are skeletons: the product's world decides the shape. If the result could 
 | **Stepper** | A card: what is left at the start, − number + at the end, buttons 40 drawn, 48 touched, their signs 18 and as strong as the icons around them |
 | **Progress of steps** | Bars with names. Three states told apart without comparing blues: **done** has a check and the success colour, **now** has the action colour and weight 500, **next** is grey |
 | **Price breakdown** | Before the confirming button, whenever the total has more than one part: each part with its quantity ("Trip, 2 people · 360", "Tent, 2 people · 240"), a hairline, the total and when it is paid. A short form of it stands over the total in the action bar ("Trip 360 + tent 240"), so nobody has to scroll to learn why it is 600. **After booking it is still one tap away:** the total on the receipt and in the details is a button in the action colour with a small chevron, and opens a short sheet with the same parts ("180 × 2 people"), the total, and how it is paid. The receipt itself stays short |
-| **Price before commitment** | Known **where the service is chosen,** before a date or an address is asked for, in the most exact form that is true: fixed ("120"), a start ("from 120"), a range with what moves it ("120 to 180, by engine size"). If only an inspection can tell, the first step says who gives the price, when, that work waits for a yes, and what the visit costs if the answer is no. A time or a duration doesn't replace it |
+| **Price before commitment** | Known **where the service is chosen,** before a date or an address is asked for, in the most exact form **the owner gave**: fixed ("120"), a start ("from 120"), a range with what moves it ("120 to 180, by engine size"). **No number from the owner, no number on the screen,** "from" and "about" included: people hold a business to what they read. Then the first step says who sets the price, when, and that work waits for a yes, with the visit's own cost only if it is known. A demo that needs numbers marks each one "Sample price" in words, beside it, until the owner approves it. A time or a duration doesn't replace a price |
 | **Arrival window** | A sentence: "Expected between 4 and 6 pm", with how long the work takes as a separate fact. Never a vehicle and a house joined by a line with a time at each end: that reads as a two-hour drive. A route is drawn only when it is live |
 | **Saved things** | What someone owns and uses again (car, address, passenger, pet, card) is picked, not retyped: saved ones as choice tiles with name and one telling detail ("Camry 2021", "plate ends 482"), the last used selected, "Add a car" as the last tile. Details: [components-more.md](components-more.md) §3 |
 | **Action bar** | Fixed, surface, no line on top, padding 10/16 · caption over price 17 at 700, or what is left to answer ("3 to go") · button 48 high, radius 14, about half the width |
@@ -35,7 +35,7 @@ These are skeletons: the product's world decides the shape. If the result could 
 
 **How much must fit** on a 390 × 844 phone, or the parts are too big: home shows the header, the whole identity card, the whole first picture card and the start of the next section; a booking form of four short questions, each one row of tiles or one field, shows all four above the action bar. Where an answer takes two rows or the identity surface stands above, the first two questions show whole, and the rest takes no more than one more screen.
 
-**And how empty it may be.** White space separates groups; a band that takes a third of the screen while the facts crowd at the top says the screen is unfinished. No empty band over **15% of the height**, measured on 390 × 844 in the state people see longest (filled, not only untouched): `python3 scripts/empty_space.py shots/*.png`. Cure it in this order:
+**And how empty it may be.** White space separates groups; a band that takes a third of the screen while the facts crowd at the top says the screen is unfinished. `python3 scripts/empty_space.py shots/*.png` points at bands over **15% of the height**, on 390 × 844 in the state people see longest (filled, not only untouched). **It is a question, not a fault:** a short answer, an empty list, a sign-in or a game may be right with more air, and then it stays and the report says so. Never fill a band only to pass the number. When the screen really is unfinished, cure it in this order:
 
 1. **Merge.** A step with two short questions is not a step. Split a form only when it doesn't fit one screen and a little scroll.
 2. **Add what the person needs there,** from the table. Every line is true and useful that minute; if it could be cut without anyone asking for it, it is filler. An ending has something to say too: under a cancelled booking, the nearest free times.
@@ -54,13 +54,15 @@ Not cures: stretched cards, items pushed apart to the edges, a large picture, ti
 
 ## 2. Screens, top to bottom
 
-**Home.** Header · identity card about the person's next or best thing · what they can order: a strip of 3 to 5 cards **when there are real photos**, otherwise a grid of compact tiles with a distinct icon, name, time and price · a row group or tiles in a different shape · tab bar. The first screenful holds the header, the whole identity card and the start of the strip.
+**Home.** Answers "what now?" in the first screenful, then shows what else there is. What leads is the thing this product is about, and only one of these: the next date, the balance, a large picture of one thing, the search, the map, the board of a game. The usual form: header · identity card about the person's next or best thing · what they can order: a strip of 3 to 5 cards **when there are real photos**, otherwise a grid of compact tiles with a distinct icon, name, time and price · a row group or tiles in a different shape · tab bar. The first screenful holds the header, the whole identity card and the start of the strip.
+
+**No tab bar** when there is one place to be: a game, a single tool, a product of one page, a kiosk. Home is then the thing itself, the rest opens over it, and the way back is always in the same corner.
 
 **Detail** of something being chosen. Picture to the edges, 220–250 on a 390 × 844 phone and never over 30% of the height, floating round buttons · sheet overlapping it by about 26 · name 20 with one status pill · one quiet line · facts · description, 3 lines at most · what will happen, as a timeline · action bar.
 
-**Booking, checkout, any form.** Back and title · named steps as bars with labels · **the chosen thing as a row with its picture and "Change"** · then one question per group, worded as a person would ask it ("Which night?"), each with the control that suits it, answered by options that repeat the answer ("Yes, in a tent", "No, I go back the same night") · help that reacts to the answer ("No moon tonight: best for faint stars") · action bar with the running total. The price, or how it is set, is there from the first step. Plain inputs come last, and only where typing is unavoidable. **More than five questions:** split into two or three named steps, or fold each answered group into one row with "Change". What was answered last time (car, address, phone) comes back as a ready choice, never again as an empty field.
+**Booking, checkout, any form.** Back and title · named steps as bars with labels · **the chosen thing as a row with its picture and "Change"** · then one question per group, worded as a person would ask it ("Which night?"), each with the control that suits it, answered by options that repeat the answer ("Yes, in a tent", "No, I go back the same night") · help that reacts to the answer ("No moon tonight: best for faint stars") · action bar with the running total. The price, or how it is set, is there from the first step. Plain inputs come last, and only where typing is unavoidable. **A long form** is first grouped under two to four section titles on one page ([surfaces.md](surfaces.md) §3). It is split into named steps only when an answer decides what comes next, or when the groups together take more than about two screens; an answered group may also fold into one row with "Change". What was answered last time (car, address, phone) comes back as a ready choice, never again as an empty field.
 
-**Confirmation.** The check finishing itself once (72 to 96), a title and one sentence · the receipt card · what can be done with it, as rows: add to calendar (through the system's own calendar screen, so no permission is asked; in Flutter that is a small package, so ask first, or leave the row out), directions, change the time, cancel · one button **named after where it goes** ("Go to my trips", "Back to home"), matching what it really opens, not "Done"; a product of one page has nowhere to go, so it has no such button. Everything above the fold on a 390 × 844 phone.
+**Confirmation** (the receipt; for the scene see identity §8). The check finishing itself once (72 to 96), a title and one sentence · the receipt card · what can be done with it, as rows: add to calendar (through the system's own calendar screen, so no permission is asked; in Flutter that is a small package, so ask first, or leave the row out), directions, change the time, cancel · one button **named after where it goes** ("Go to my trips", "Back to home"), matching what it really opens, not "Done"; a product of one page has nowhere to go, so it has no such button. Everything above the fold on a 390 × 844 phone.
 
 **Cancelled.** Its own screen state, never the empty one or the success one with other words:
 - the thing with an ×, and drained of its colour: a pale ticket, the × small in the warm accent. Calm, not red: red belongs to the question before, not to the outcome. No celebration, no animation;
@@ -81,6 +83,14 @@ Not cures: stretched cards, items pushed apart to the edges, a large picture, ti
 - what is theirs first (saved people, cars, addresses, reminders, payment), then the app (appearance, language), then sign-out;
 - **appearance as three options with drawings:** sun, moon, device. Filled on the chosen one, outline on the others, like the tab bar. On a narrow phone the drawing stands over the word in all three;
 - **sign-out** has its own icon (a door with an arrow, pointing out towards the end of the line) and red text, without a fill or a box.
+
+**Game, or a child's screen.** One task on the screen, as large as it can be, and no tab bar.
+- **Say it and show it.** Someone who can't read yet needs the instruction spoken, with a button to hear it again, and a hand or an example that does it once. Sound starts after the first tap, and everything works with it off.
+- **Big and forgiving:** things to press or drag 64 or more, 16 apart. A drop near the target counts. Everything dragged can also be tapped, then tapped into place.
+- **A wrong answer is part of playing:** the piece goes back by itself, the sound is soft, and after two misses the right place hints. No red, no ×, no lost points, no "wrong". The red border and the shake are for forms.
+- **Progress is a thing that fills** (steps on a path, stars in a jar), and what was finished stays finished.
+- **The end of a level is the reward:** a scene is right here (identity §8), under two seconds before "Next" can be pressed, and it can be skipped.
+- **For the adult:** settings, buying, links out and anything about the child's data sit behind a question a small child can't answer. No ads, no streaks, no timers that push, no names or photos collected.
 
 **Wallet.** Identity card with the balance as the one hero · two or three round actions · history grouped by day, additions in the success colour with a plus sign.
 
@@ -104,7 +114,7 @@ Not cures: stretched cards, items pushed apart to the edges, a large picture, ti
 | Symptom | Cure |
 | --- | --- |
 | Title, inputs, button | Add the chosen thing, turn choices into tiles and cards, add the result bar |
-| Grey on white everywhere | Add the identity surface and colour in the pictures; keep the page neutral |
+| Grey on white everywhere | Add the identity surface and colour in the pictures; or ask whether this product's page should have a colour (identity §8) |
 | Every part has an outline, like a form | Remove them all, then give back only what is selected ([surfaces.md](surfaces.md) §2) |
 | Everything is semibold | Regular by default, 500 on what heads a group, 700 two or three times ([surfaces.md](surfaces.md) §3) |
 | Browser or Material defaults showing | Style every control in the family: radio, checkbox, date, select, switch |

@@ -114,7 +114,7 @@ motion). Each entry says what it must do and the case that usually breaks.
 - **One saved booking, read by every screen.** Home, the list, the ticket, the cancel sheet and the message show the date, people, option, total and **reference number** of the same stored object. None keeps its own copy, none reads the open form, none makes up a number.
 - **A change that isn't saved changes nothing outside the form.** Going back leaves the ticket as it was, and opening the form again starts from the booking, not from the abandoned answers.
 - **Verify** by walking one booking: book, read the five places; change and go back without saving, read them again; change and save, read them again; cancel.
-- An estimate looks like one: "about", "from" or a range, and what can change it. It is never repeated later as if it were the final price.
+- An estimate the owner approved looks like one: "about", "from" or a range, and what can change it. It is never repeated later as if it were the final price. An estimate of your own is never shown ([screen-recipes.md](screen-recipes.md) §1, Price before commitment).
 
 ## 6. Also taking an answer
 

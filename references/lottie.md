@@ -13,6 +13,8 @@ Everything else moves with [motion.md](motion.md).
 | A wait of more than 2 s with nothing to show yet | until it ends | 96–112 | What is being prepared |
 | Offline, server down | 2 or 3 rounds, then rests | 96–112 | A signal, a server |
 
+A file from `make_lottie.py` keeps a third of its canvas free for the movement, so its drawing shows at **two thirds of the box**. A still `DrawnIcon` of 64 therefore needs a box of 96, or the drawing changes size when the animation takes over.
+
 One on a screen. Never in a list row, a button, a tab, an app bar, or over content. Not for a short wait: a
 skeleton or the button's own spinner. Not for a small success (saved, copied, added): a check in the button and a
 haptic. Never as a splash that has to finish.

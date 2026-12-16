@@ -16,6 +16,7 @@ Svelte 4 project keep its style, `export let` and slots, and translate. What eve
 
   async function submit(event: SubmitEvent) {
     event.preventDefault();
+    if (sending) return;                                         // Enter in a field doesn't care that the button is busy
     rejected = now;
     if (isFine(now)) return send(values);
     await tick();                                                // the messages are on the page now

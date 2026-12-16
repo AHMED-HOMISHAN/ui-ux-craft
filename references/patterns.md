@@ -31,27 +31,23 @@ important: on iOS, changing the app icon programmatically shows a system alert e
 
 ## Fields
 
-| Pattern | Inspiration | In practice | Fits when | Verify |
-| --- | --- | --- | --- | --- |
-| Large amount entry | Finance apps: the amount large and centred, a numeric keypad, separators as you type | Numeric keypad, locale separators while typing, the currency fixed beside the number, the cursor never jumps | Entering money | Formatter tests: insert and delete in the middle, native digits, locale separators |
-| Phone number | Finance apps | Numeric keypad, grouping, fixed country code, digits only in the sent value, always LTR | Entering a phone | Formatter and sent-value tests |
-| One-time code autofill | iOS and finance apps show the code above the keyboard | `oneTimeCode` hint; pasting the whole code fills the boxes and submits. Android: SMS Retriever if the server supports it | SMS verification | Paste test and a device check |
-| Picking instead of typing | Wallet payment sheets: every field is a row you pick | Dates, addresses and methods are rows that open a picker; the keyboard only for free text | Known values | Screenshot review |
-| Validation on leaving the field | Finance apps | Inline, after leaving the field or on submit, cleared once fixed ([validation.md](validation.md)) | Always | Partial typing shows nothing, leaving shows it, fixing clears it |
-| Nothing typed is lost | Finance and wallet apps | Submit failures, going back and backgrounding never clear fields; long forms keep a draft | Always | Server error then back: fields intact |
+Amount, phone, password and one-time code are in [components.md](components.md) §1. Two habits of finance apps go further:
+
+| Pattern | In practice | Fits when | Verify |
+| --- | --- | --- | --- |
+| Picking instead of typing | Dates, addresses and methods are rows that open a picker; the keyboard only for free text | Known values | Screenshot review |
+| Nothing typed is lost | Submit failures, going back and backgrounding never clear fields; long forms keep a draft | Always | Server error, then back: fields intact |
 
 ## Buttons
 
 | Pattern | Inspiration | In practice | Fits when | Verify |
 | --- | --- | --- | --- | --- |
 | A press you can feel | Learning-app buttons that visibly sink when pressed | On touch-down the button shrinks slightly or sinks, with a light haptic, and springs back | Always (lighter in professional apps) | Screenshot while pressed; reduced motion removes it |
-| Loading inside the button | Finance and wallet apps | The spinner inside the button, the width kept, a second tap doesn't submit twice | Anything that calls the server | Two quick taps = one request |
+| Loading inside the button | Finance and wallet apps | The spinner inside the button, the width kept. Sent once, whatever pressed it: [validation.md](validation.md) §5 | Anything that calls the server | Two quick taps, then two Enters = one request |
 | Success in place | The wallet "Done" check mark with a haptic and a sound | The button turns into a check mark with the success signal, then the screen moves on by itself, with nothing needing "OK" | An expected, clear success | State sequence test and a screenshot per state |
-| Disabled explains itself | Learning apps keep "Check" grey until an answer is chosen | Disabled says what is missing, or stays enabled and points to the missing field on tap | Always | Tapping disabled shows the reason |
 | Confirming big actions | Wallets: Face ID or a double press; finance apps: biometrics for large sums | Biometrics for payments and large amounts when enabled, with a fallback | Money or sensitive data | The path with and without biometrics |
 | Irreversible: swipe | "Slide to confirm" | A final step in the field, or a large delete: drag to the end; releasing early springs back; the screen reader activates it with a double tap. Direction follows reading direction | Mistaken taps are likely and the step is final | A short drag doesn't confirm, a tap doesn't confirm, the screen reader does |
 | Reversible: undo | Mail and list apps | A short toast with "Undo" for a few seconds instead of a question | Removing or deleting something reversible | Removal shows it, adding doesn't, Undo restores |
-| One primary button | Learning apps: one wide button at the bottom | One primary action within thumb reach; secondary ones as text or outline | Always | Screenshot review |
 
 ## Payment and confirmation
 
