@@ -46,7 +46,7 @@ On every change, an error that is showing is checked again and leaves when fixed
 
 ## Next.js
 
-- **`'use client'` goes as low as it can:** on the file with the form, not on the page. `Field`, `MessageSheet` and `useFormAttention` take functions and state, so they are imported from such a file. `DrawnIcon` also works in a server component.
+- **`'use client'` goes as low as it can:** on the file with the form, not on the page. `Field`, `MessageSheet` and `useFormAttention` take functions and state, so they are imported from such a file. `DrawnIcon` and [`AccentIcon`](../accent-icons.md) also work in a server component.
 - **`loading.tsx`** is a skeleton in the shape of the page. It shows at once, so for a fast page leave it out, or it flashes. **`error.tsx`** says what happened and offers a retry; **`not-found.tsx`** has a way home. All three are screens of the product, not the defaults.
 - `next/font` for fonts (it adjusts the fallback, so nothing jumps), with the Arabic subset when there is Arabic; `next/image` with real sizes, and the hero image loaded first.
 - `<html lang dir>` from the locale, in the root layout.

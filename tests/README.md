@@ -22,6 +22,8 @@ For whoever changes this skill. A project that uses it doesn't need this folder.
 
 `SKILL.md` and `design-review.md` may name a rule in a line, because they are read alone.
 
+**Accented line icons.** The web suite first checks the 55 names and 11 tab states against Flutter and TypeScript. Run `node icons.mjs` in `tests/web-parts/` for just the icon checks. Chrome renders both palettes, muted and high-contrast icons, and both tab shapes. The cancellation sheet exercises each framework component.
+
 **The web frameworks and React Native.** One form, written once in each framework from the parts in `assets/`, built for
 production and put through the same checks in Chrome: the required marks, an empty submit, one signal on the first error,
 fixing it, choosing by mouse and by keyboard, the message sheet and every way to leave it, reduced motion, light and dark,

@@ -66,7 +66,7 @@ every framework shares one stylesheet and one script, so the same form looks and
 - **Calm surfaces by default.** Grey page in light, black or almost black in dark, no outlines at rest, three text weights, and one way to show a choice everywhere. A product with a reason may change the page colour, the hero line, the shape of cards, the success screen or the hand of its icons; contrast, targets and clear errors never change.
 - **Recipes with measurements** for home, detail, booking, confirmation, cancelling, sign-in, lists, account, dashboard and empty screens.
 - **Text sizes that follow the font.** The same number looks 40% larger in one Arabic family than in another. There is a measured row for 24 families, and a script for any other font file.
-- **Icons with character.** A drawn family in two states, recoloured for a brand by changing ten colours. 34 drawings, and how to add objects from your product's world.
+- **Two icon families.** Choose 34 pastel illustrations or [55 themeable line icons](references/accent-icons.md). Eleven navigation icons have a filled state.
 - **Motion that never feels slow.** Short, interruptible, and never in the way of the next tap. For the few big moments, small Lottie files made from the product's own icons.
 
 **Use**
@@ -103,7 +103,7 @@ python3 scripts/add_parts.py react src/components/craft --tailwind
 | A choice tile for every kind of option | yes | yes | yes | yes |
 | A bottom sheet for questions and warnings | yes | yes | yes | yes |
 | Required marks, errors, shake and pulse | yes | yes | yes | yes |
-| The drawn icon family | yes | yes | | yes |
+| 55 accented line icons and 34 pastel illustrations | yes | yes | | yes |
 | A light Lottie moment | yes | | | yes |
 | One place for haptics | | | | yes |
 | Screen pictures from a test | | | | yes |
@@ -125,13 +125,13 @@ anonymous usage data unless you set `DISABLE_TELEMETRY=1`.
 **Without Node,** clone it. Codex, Cursor, Gemini CLI and GitHub Copilot share one folder:
 
 ```bash
-git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.4 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
 ```
 
 **Claude Code** has its own:
 
 ```bash
-git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.4 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
 | Agent | For one project only | Call it |
@@ -160,11 +160,11 @@ The scripts need Python 3. Only `font_scale.py` needs a package, `fonttools`. Th
 
 ```
 SKILL.md                    what to read, the order of work, what is never skipped
-references/                 35 files, each read only when the task needs it
+references/                 36 files, each read only when the task needs it
   frameworks  frameworks/                          where each rule lives in React, Vue, Angular and the rest
   identity  screen-recipes                         what makes it look designed
   surfaces  mobile-ui  web-ui  arabic-ui  ui-craft look and layout
-  type-scale  typography  icons                    text sizes, fonts, icons
+  type-scale  typography  icons  accent-icons      text sizes, fonts, icons
   motion  motion-flutter  lottie                   movement
   design-review                                    what to remove, what to add
   validation  accessibility  feedback              behaviour
@@ -172,7 +172,7 @@ references/                 35 files, each read only when the task needs it
   i18n  copy-ar  copy-en  testing  measure         language and proof
 assets/web/                 the web parts every framework shares, and the showcase
 assets/react/  vue/  svelte/  angular/  react-native/  swiftui/
-assets/flutter/             the Flutter parts, six of them with tests
+assets/flutter/             the Flutter parts, seven of them with tests
 tests/                      the same form built in every framework, and the checks it goes through
 scripts/
   add_parts.py              copies the ready parts for one framework into a project
@@ -186,7 +186,7 @@ scripts/
 
 ## Status
 
-`1.0.0-beta.3`. The parts for the web frameworks pass the same checks in Chrome, six of the Flutter parts have widget tests,
+`1.0.0-beta.4`. The parts for the web frameworks pass the same checks in Chrome, seven of the Flutter parts have widget tests,
 and the showcase was walked through in light and dark, on a
 320 px screen and at 200% text. Not tested yet: real phones, haptics included, and real screen readers. It was
 built and tried with Claude Code; the folders for the other agents come from their own documentation, and reports from
@@ -240,7 +240,7 @@ with the agent you used, what you asked for and what you got.
 - **أسطح هادئة:** خلفية رمادية في الفاتح، وسوداء أو قريبة من الأسود في الداكن، بلا إطارات في الوضع العادي، وشكل واحد للاختيار في كل مكان.
 - **وصفات بمقاسات** للرئيسية والتفاصيل والحجز والتأكيد والإلغاء والدخول والقوائم والحساب والشاشات الفارغة.
 - **أحجام تتبع نوع الخط:** الرقم نفسه يبدو كبيراً في خط وصغيراً في آخر. فيها قياس 21 خطاً، وسكربت لأي خط غيرها.
-- **أيقونات لها شخصية:** 34 رسماً بحالتين، تأخذ ألوان علامتك، وطريقة لإضافة أشياء من عالم منتجك.
+- **مجموعتان من الأيقونات.** اختر بين ٣٤ رسمة بألوان هادئة و[٥٥ أيقونة خطية](references/accent-icons.md) تتكيّف مع ألوان الواجهة. يتغيّر شكل ١١ أيقونة تبويب عند التحديد.
 - **حركة لا تُشعر بالبطء:** قصيرة ولا تؤخر زراً. وللحظات الكبيرة القليلة ملفات Lottie صغيرة من رسوم المنتج نفسه.
 
 ### الاستخدام
@@ -278,7 +278,7 @@ npx skills add AHMED-HOMISHAN/ui-ux-craft
 </div>
 
 ```bash
-git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.4 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
 ```
 
 <div dir="rtl">
@@ -288,7 +288,7 @@ git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-
 </div>
 
 ```bash
-git clone --branch v1.0.0-beta.3 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
+git clone --branch v1.0.0-beta.4 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
 <div dir="rtl">

@@ -2,6 +2,7 @@
 import { computed, reactive, ref, useTemplateRef, watch } from 'vue';
 import { check, isFine, t, type Errors } from '../demo.js';
 import ChoiceTile from './craft/ChoiceTile.vue';
+import AccentIcon from './craft/AccentIcon.vue';
 import DrawnIcon from './craft/DrawnIcon.vue';
 import MessageSheet from './craft/MessageSheet.vue';
 import UiField from './craft/UiField.vue';
@@ -50,7 +51,7 @@ function cancelled() {
       </div>
     </form>
     <MessageSheet v-model:open="asking" loses :title="t.ask" :subject="t.subject" :confirm="t.yes" :keep="t.no" @confirm="cancelled">
-      <template #icon><DrawnIcon name="calendarNo" :size="64" /></template>
+      <template #icon><AccentIcon name="cancelled" :size="64" /></template>
       {{ t.said }}
     </MessageSheet>
   </main>

@@ -1,12 +1,14 @@
 import './craft/ui-craft.css';
 import '../demo.css';
 import { check, t } from '../demo.js';
+import { accentIcon } from './craft/accent-icons.js';
 import { drawnIcon } from './craft/drawn-icons.js';
 import { clearError, showErrors } from './craft/field-attention.js';
 import { isBackdropClick } from './craft/sheet.js';
 
 for (const el of document.querySelectorAll('[data-t]')) el.textContent = t[el.dataset.t];
 for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', t[el.dataset.label]);
+for (const el of document.querySelectorAll('[data-accent-icon]')) el.innerHTML = accentIcon(el.dataset.accentIcon, { size: Number(el.dataset.size ?? 28) });
 for (const el of document.querySelectorAll('[data-icon]')) el.innerHTML = drawnIcon(el.dataset.icon, { size: el.dataset.size ?? 28 });
 
 const form = document.querySelector('main form');

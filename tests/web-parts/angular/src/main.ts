@@ -4,6 +4,7 @@ import { NonNullableFormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { check, isFine, t, type Errors } from '../../demo.js';
 import { ChoiceTile } from './craft/choice-tile';
+import { AccentIcon } from './craft/accent-icon';
 import { DrawnIcon } from './craft/drawn-icon';
 import { UiControl, UiField } from './craft/field';
 import { formAttention } from './craft/form-attention';
@@ -11,7 +12,7 @@ import { MessageSheet } from './craft/message-sheet';
 
 @Component({
   selector: 'app-root',
-  imports: [ChoiceTile, DrawnIcon, MessageSheet, ReactiveFormsModule, UiControl, UiField],
+  imports: [AccentIcon, ChoiceTile, DrawnIcon, MessageSheet, ReactiveFormsModule, UiControl, UiField],
   template: `
     <main>
       <h1>{{ t.title }}</h1>
@@ -34,7 +35,7 @@ import { MessageSheet } from './craft/message-sheet';
         </div>
       </form>
       <ui-message-sheet [(open)]="asking" loses [heading]="t.ask" [subject]="t.subject" [confirm]="t.yes" [keep]="t.no" (confirmed)="cancelled()">
-        <ui-icon icon name="calendarNo" size="64" />{{ t.said }}
+        <ui-accent-icon icon name="cancelled" size="64" />{{ t.said }}
       </ui-message-sheet>
     </main>
   `,

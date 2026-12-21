@@ -2,7 +2,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node run.mjs",
+    "test": "node icons.mjs && node run.mjs",
     "types": "tsc -p . && vue-tsc -p . && svelte-check --tsconfig tsconfig.json --threshold warning"
   },
   "devDependencies": {

@@ -120,7 +120,7 @@ Not cures: stretched cards, items pushed apart to the edges, a large picture, ti
 | Browser or Material defaults showing | Style every control in the family: radio, checkbox, date, select, switch |
 | Rows of text only | A lead picture, figure or drawn icon |
 | Everything at the top, half the screen blank | Merge thin steps, then add what is needed there (§1, "how empty it may be") |
-| The same thin line icons as every app | The drawn family in the brand's colours, with five or six objects from its world |
+| Generic icons that say little about the product | The drawn family in the brand's colours, with five or six objects from its world |
 | One text size | Four roles, with a jump between them |
 | Big letters, big buttons, big icons, and little on the screen | Back to the sizes in §1. Emphasis comes from weight, colour and space, not from making everything larger |
 | A large empty middle | Bring the action bar down and give the space to a picture or to the next useful thing |

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { AppRegistry, Text, View } from 'react-native';
 import { check, isFine, t, type Errors } from '../demo.js';
 import { ChoiceTile } from './craft/choice-tile';
+import { AccentIcon } from './craft/accent-icon';
 import { DrawnIcon } from './craft/drawn-icon';
 import { Field, FieldInput, Form, type FormHandle } from './craft/form';
 import { MessageSheet } from './craft/message-sheet';
@@ -46,7 +47,7 @@ function App() {
           <Text accessibilityLiveRegion="polite" role="status" style={[type.small, { color: colors.ink2 }]}>{status}</Text>
         </View>
       </Form>
-      <MessageSheet open={asking} loses title={t.ask} said={t.said} subject={t.subject} confirm={t.yes} keep={t.no} icon={<DrawnIcon name="calendarNo" size={64} />}
+      <MessageSheet open={asking} loses title={t.ask} said={t.said} subject={t.subject} confirm={t.yes} keep={t.no} icon={<AccentIcon name="cancelled" size={64} />}
         onClose={() => setAsking(false)} onConfirm={() => { setAsking(false); setStatus(t.gone); }} />
     </View>
   );

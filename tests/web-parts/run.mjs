@@ -364,6 +364,13 @@ for (const name of names) {
     await page.waitForTimeout(400);
     found = await audit();
     check(`${label}: axe, sheet`, found.length === 0, found);
+    const calendar = await page.locator('svg').evaluateAll((icons, theme) => icons.some(svg => {
+      const box = svg.getBoundingClientRect();
+      if (box.width !== 64 || box.height !== 64) return false;
+      const strokes = new Set(Array.from(svg.querySelectorAll('path, rect'), el => getComputedStyle(el).stroke));
+      return strokes.has(theme === 'dark' ? 'rgb(145, 202, 255)' : 'rgb(33, 101, 168)');
+    }), theme);
+    check(`${label}: the cancellation icon uses the theme accent`, calendar);
     await shot(page, `${theme}-${lang}-sheet`);
     await page.close();
   }

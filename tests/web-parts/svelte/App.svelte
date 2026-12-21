@@ -2,6 +2,7 @@
   import { tick } from 'svelte';
   import { check, isFine, t, type Errors } from '../demo.js';
   import ChoiceTile from './craft/ChoiceTile.svelte';
+  import AccentIcon from './craft/AccentIcon.svelte';
   import DrawnIcon from './craft/DrawnIcon.svelte';
   import Field from './craft/Field.svelte';
   import { goToFirstError } from './craft/field-attention.js';
@@ -47,7 +48,7 @@
     </div>
   </form>
   <MessageSheet bind:open={asking} loses title={t.ask} subject={t.subject} confirm={t.yes} keep={t.no} onconfirm={() => { asking = false; status = t.gone; }}>
-    {#snippet icon()}<DrawnIcon name="calendarNo" size={64} />{/snippet}
+    {#snippet icon()}<AccentIcon name="cancelled" size={64} />{/snippet}
     {t.said}
   </MessageSheet>
 </main>

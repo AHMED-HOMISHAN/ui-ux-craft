@@ -60,7 +60,7 @@ A new screen is never less than **Screen**, even when the request says "just a p
 | Surfaces | [surfaces.md](references/surfaces.md): the page, no borders at rest, weights that lead and weights that rest, one way to show a choice, few pictures | the same |
 | Arabic or RTL | [arabic-ui.md](references/arabic-ui.md) | [arabic-ui.md](references/arabic-ui.md) |
 | Text sizes | [type-scale.md](references/type-scale.md), a size for every role and widget, **and the row of the font in use** | the same |
-| Icons | [icons.md](references/icons.md), without being asked: a family drawn for the product, from the kit in the ready parts | the same |
+| Icons | [icons.md](references/icons.md) on every screen in scope. For line icons with a theme accent, use [accent-icons.md](references/accent-icons.md) | the same |
 | Fonts | [typography.md](references/typography.md), when choosing or changing | the same |
 | Motion | [motion.md](references/motion.md) §2 first, and [motion-flutter.md](references/motion-flutter.md) in Flutter | [motion.md](references/motion.md) §2 first, and the framework's own file |
 | Lottie | [lottie.md](references/lottie.md), **without being asked**, when the screen is a welcome, a big success, empty, a long wait, offline or server down: made from the product's own drawings by `scripts/make_lottie.py` | the same |
@@ -107,7 +107,8 @@ field or sheet keeps it, and gets the behaviour.
 | Every question and outcome, as a card at the bottom | `.ask`, `sheet.js` | `MessageSheet` | `message-sheet.tsx` | `message_sheet.dart` | `.messageSheet` |
 | Required marks, red border, message, scroll, shake or pulse | `field-attention.js`, `.css`; it also stops a busy form from being sent again | `Field`, form attention | `form.tsx` | `field_attention.dart` | `CraftField` |
 | Phone with its code, amount with its currency, grid of tiles, short time tiles, action bar | `.phone` `.amount` `.tiles` `.times` `.action-bar` | the same | | | |
-| The drawn icon family | `drawn-icons.js` | `DrawnIcon` | `drawn-icon.tsx` | `drawn_icon.dart` | |
+| [55 accented line icons](references/accent-icons.md) | `accent-icons.js` | `AccentIcon` | `accent-icon.tsx` | `accent_icon.dart` | |
+| 34 pastel illustrations | `drawn-icons.js` | `DrawnIcon` | `drawn-icon.tsx` | `drawn_icon.dart` | |
 | One light Lottie moment | `moment.js` | the same | | `lottie_moment.dart` | |
 
 **To learn from, not to copy:** the identity surface, a motif and a drawn scene in `assets/flutter/identity_card.dart`

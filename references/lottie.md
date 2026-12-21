@@ -29,7 +29,7 @@ haptic. Never as a splash that has to finish.
    python3 scripts/make_lottie.py all --object tent --out assets/lottie
    ```
 
-   `--object` is any drawing in the icon family ([icons.md](icons.md) §3). Pick it from the product's world: a clinic
+   `--object` takes a drawing from the 34 pastel illustrations ([icons.md](icons.md) §3). The accented line icons are static. Pick it from the product's world: a clinic
    takes the tooth, a shop the bag. If the right object isn't there, draw it first; it then serves as an icon too.
    `palette.json` holds the icon colours for light and dark, so it is the brand by construction. A Flutter project
    needs no JSON: give it the Dart files it already has.

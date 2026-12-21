@@ -1,7 +1,7 @@
 # React Native and Expo
 
 Parts: `assets/react-native/`, copied by `add_parts.py react-native <folder>`. They use only React Native itself;
-`drawn-icon.tsx` also needs `react-native-svg`. It is a phone app, so [mobile-ui.md](../mobile-ui.md) applies, not
+`drawn-icon.tsx` and [`accent-icon.tsx`](../../assets/react-native/accent-icon.tsx) also need `react-native-svg`. It is a phone app, so [mobile-ui.md](../mobile-ui.md) applies, not
 `web-ui.md`. What every framework shares is in [frameworks.md](../frameworks.md).
 
 ## A form

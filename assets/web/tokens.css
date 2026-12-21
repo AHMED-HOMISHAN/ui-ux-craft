@@ -58,6 +58,13 @@
   --slow: 300ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Accented line icons. Change the detail and selection colours together for another brand. */
+  --accent-icon-line: light-dark(#536478, #b4c3d3);
+  --accent-icon-detail: light-dark(#2165a8, #91caff);
+  --accent-icon-selected: var(--primary);
+  --accent-icon-surface: var(--surface);
+  --accent-icon-strong: var(--ink);
+
   /* The drawn icons: the same fills in both modes, only the lines change */
   --icon-ink: light-dark(#17325a, #0b1c33);
   --icon-free: light-dark(#17325a, #8ec2f7);

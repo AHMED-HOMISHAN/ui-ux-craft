@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './main.css';
 import { check, isFine, t, type Errors } from '../demo.js';
 import { ChoiceTile } from './craft/choice-tile';
+import { AccentIcon } from './craft/accent-icon';
 import { DrawnIcon } from './craft/drawn-icon';
 import { Field, FieldGroup } from './craft/field';
 import { MessageSheet } from './craft/message-sheet';
@@ -54,7 +55,7 @@ function App() {
           <p className="hidden bg-tint text-tint-ink rounded-card dark:opacity-50" data-testid="utility" />
         </div>
       </form>
-      <MessageSheet open={asking} loses title={t.ask} subject={t.subject} confirm={t.yes} keep={t.no} icon={<DrawnIcon name="calendarNo" size={64} />}
+      <MessageSheet open={asking} loses title={t.ask} subject={t.subject} confirm={t.yes} keep={t.no} icon={<AccentIcon name="cancelled" size={64} />}
         onClose={() => setAsking(false)} onConfirm={() => { setAsking(false); setStatus(t.gone); }}>
         {t.said}
       </MessageSheet>

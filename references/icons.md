@@ -30,6 +30,16 @@ A new product or a redesign gets the drawn family. An existing product keeps its
 
 ## 3. The drawn family
 
+Choose one family for the product's objects. Follow the existing brand and the user's reference.
+
+### Accented outlines
+
+Use the [55 line icons](accent-icons.md) for neutral outlines with one contrasting detail.
+The shortcuts keep their centres transparent.
+The 11 tab designs have a filled shape for selection. Follow the sizes, stroke widths and palette in that guide, then check §§4–8 below.
+
+### Pastel illustrations
+
 Small illustrations that share one hand: **a dark ink outline with soft pastel fills.** They say what the product is like before a word is read. Ready code with 34 drawings: `assets/web/drawn-icons.js` and `assets/flutter/drawn_icon.dart`. See them in use in [the interface example](../assets/web/showcase/index.html).
 
 | Rule | Value |

@@ -17,10 +17,11 @@ import sys
 from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent.parent / 'assets'
+ICONS = ['drawn-icons.js', 'drawn-icons.d.ts', 'accent-icons.js', 'accent-icons.d.ts']
 WEB = ['ui-craft.css', 'tokens.css', 'parts.css', 'field-attention.css', 'field-attention.js', 'field-attention.d.ts',
-       'sheet.js', 'sheet.d.ts', 'drawn-icons.js', 'drawn-icons.d.ts']
+       'sheet.js', 'sheet.d.ts', *ICONS]
 MOMENT = ['moment.js', 'moment.d.ts', 'lottie_light.min.js', 'lottie-web-LICENSE.txt']
-FLUTTER = ['pressable', 'choice_tile', 'message_sheet', 'field_attention', 'drawn_icon', 'app_feedback']
+FLUTTER = ['pressable', 'choice_tile', 'message_sheet', 'field_attention', 'drawn_icon', 'accent_icon', 'app_feedback']
 WEB_FRAMEWORKS = ['html', 'react', 'vue', 'svelte', 'angular']
 
 
@@ -31,7 +32,7 @@ def files_for(framework: str, tailwind: bool, moment: bool) -> list[Path]:
     if framework == 'swiftui':
         return own
     if framework == 'react-native':
-        return own + [ASSETS / 'web' / name for name in ('drawn-icons.js', 'drawn-icons.d.ts')]
+        return own + [ASSETS / 'web' / name for name in ICONS]
     shared = WEB + (['tailwind.css'] if tailwind else []) + (MOMENT if moment else [])
     return own + [ASSETS / 'web' / name for name in shared]
 
