@@ -1,0 +1,25 @@
+{
+  "name": "ui-ux-craft",
+  "description": "Designs, builds and reviews mobile and web interfaces in Arabic (RTL) and English, with a look of their own, every state, validation, dark mode and accessibility.",
+  "version": "1.0.0",
+  "author": {
+    "name": "AHMED HOMISHAN",
+    "url": "https://github.com/AHMED-HOMISHAN"
+  },
+  "homepage": "https://github.com/AHMED-HOMISHAN/ui-ux-craft",
+  "repository": "https://github.com/AHMED-HOMISHAN/ui-ux-craft",
+  "license": "MIT",
+  "keywords": [
+    "ui",
+    "ux",
+    "design",
+    "rtl",
+    "arabic",
+    "accessibility",
+    "flutter",
+    "react"
+  ],
+  "skills": [
+    "./"
+  ]
+}

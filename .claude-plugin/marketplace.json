@@ -1,0 +1,27 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ui-ux-craft",
+  "owner": {
+    "name": "AHMED HOMISHAN",
+    "url": "https://github.com/AHMED-HOMISHAN"
+  },
+  "metadata": {
+    "description": "An agent skill that designs, builds and reviews mobile and web interfaces in Arabic (RTL) and English."
+  },
+  "plugins": [
+    {
+      "name": "ui-ux-craft",
+      "source": "./",
+      "description": "Designs, builds and reviews mobile and web interfaces in Arabic (RTL) and English, with a look of their own, every state, validation, dark mode and accessibility.",
+      "category": "design",
+      "keywords": [
+        "ui",
+        "ux",
+        "design",
+        "rtl",
+        "arabic",
+        "accessibility"
+      ]
+    }
+  ]
+}
