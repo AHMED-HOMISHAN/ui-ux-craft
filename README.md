@@ -1,23 +1,32 @@
 # UI/UX Craft
 
-Designs, builds, reviews and verifies interfaces for mobile apps and websites, in Arabic and English, in React, Next.js,
-Vue, Svelte, Angular, Tailwind, plain HTML, React Native, Flutter and SwiftUI. Use when making or
-improving any screen, page, form or component, when a design looks generic or AI-made, or when asking "is it ready?".
+[العربية](#بالعربية) · [The comparison](#the-comparison) · [Install](#install) · [Frameworks](#frameworks) · [What it covers](#what-it-covers) · [Ready code](#ready-code) · [Status](#status)
+
+**Your coding agent already makes screens that work. With this skill they look like your product, and they are ready
+for dark mode, a lost connection, a server error and a change of mind after the order is placed.** For mobile apps and
+websites, in Arabic (RTL) and English.
 
 ```bash
 npx skills add AHMED-HOMISHAN/ui-ux-craft
 ```
 
-It isn't tied to one assistant. It is plain Markdown, code and small scripts in the open
-[Agent Skills](https://agentskills.io) format, which Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot all read,
-and any other agent that can open files can follow it.
+<picture><source media="(max-width: 600px)" srcset="docs/compare-en-narrow.webp"><img src="docs/compare-en.webp" alt="The same checkout screen built twice from one prompt: without the skill there is no dark mode; with it there is."></picture>
 
-Ask an agent for a screen and you often get something that works and looks like every other generated screen: a title,
-a column of outlined boxes, a purple button, and nothing for the moment the network drops. This skill gives it the
-two things that are missing: a way to make a screen that belongs to **your** product, and a list of what has to work
-before it may be called done.
+<sub>Same prompt, same model, one attempt each, nothing edited. How it was made, and what else differed, is in
+[The comparison](#the-comparison).</sub>
 
-[العربية](#بالعربية) · [Install](#install) · [Frameworks](#frameworks) · [What it covers](#what-it-covers) · [Ready code](#ready-code) · [Status](#status)
+In Claude Code it is also a plugin: `/plugin install ui-ux-craft --marketplace AHMED-HOMISHAN/ui-ux-craft`.
+**[Try the example app in your browser](https://ahmed-homishan.github.io/ui-ux-craft/showcase/)**, and [the 55 line icons](https://ahmed-homishan.github.io/ui-ux-craft/icons/).
+
+It works in React, Next.js, Vue, Svelte, Angular, Tailwind, plain HTML, React Native, Flutter and SwiftUI. It isn't tied
+to one assistant: it is plain Markdown, code and small scripts in the open [Agent Skills](https://agentskills.io) format,
+which Claude Code, Codex, Cursor, Gemini CLI and GitHub Copilot all read, and any other agent that can open files can
+follow it.
+
+Ask an agent for a screen and you get one that works in light mode, when everything goes right. What is usually missing
+is a look of its own, and the moments that go wrong: dark mode, no network, a server error, changing your mind after
+booking. This skill gives the agent both: a way to make a screen that belongs to **your** product, and a list of what has
+to work before it may be called done.
 
 ## What you can ask for
 
@@ -32,85 +41,130 @@ by name: "use ui-ux-craft".
 | "Review this page" | Writes a report with the exact value for each fix, and changes nothing unless you ask |
 | "The form does nothing when I press Send" | Adds required marks, clear errors, a scroll to the first one, and tests |
 | "Is it ready?" | Checks the screen in light and dark, on a small phone, with large text, offline and empty |
+| "Use clean line icons" | Uses its 55 line icons in your colours, with a filled shape for the selected tab, and draws new ones in the same hand |
 
 It works in this order: the problem as the user sees it, the product's identity, structure, every state, behaviour,
 icons and wording, motion, then a design review on the rendered screen. In an existing product, your request and your
 design system always win over the skill's own taste, and a bug fix keeps the look you have.
 
+## The comparison
+
+Four prompts, each given to two fresh agents with the same model (Claude Opus 5.5) on 21 December 2026. One agent
+loaded this skill, the other was told not to. Each had one attempt. Every screen was captured by the same script in
+Chrome at 390×844, first in light, then with the phone set to dark, and is shown unedited.
+
+<picture><source media="(max-width: 600px)" srcset="docs/compare-ar-narrow.webp"><img src="docs/compare-ar.webp" alt="The same Arabic booking screen for a mobile car wash, built twice: without the skill there is no dark mode; with it the screen has its own name, mark and drawing, and a dark mode."></picture>
+
+What each one built, read from its code. Each cell gives the car wash first, then the bakery:
+
+| | Without the skill | With the skill |
+| --- | :-: | :-: |
+| Errors on the fields, reduced motion, screen-reader messages | ✓ · ✓ | ✓ · ✓ |
+| Can't be sent twice | ✓ · – | ✓ · ✓ |
+| Dark mode | – · – | ✓ · ✓ |
+| A message when there is no network | – · – | ✓ · ✓ |
+| A message when the server fails | – · – | ✓ · ✓ |
+| Change or cancel after booking | – · – | ✓ · ✓ |
+
+Without the skill the model already makes a tidy light screen, and both bakeries look good. The skill's work is in what
+the screen does when things are not ideal, and in a look that comes from the product. It costs time: about 20 minutes
+against 5, because it checks its own work in light and dark before it says it is done.
+
+### With its two icon families
+
+Two more prompts that ask for line icons, the Arabic one for illustrations too. Here both agents built a dark mode, and
+both screens are good. The difference is the icons: with the skill the agent used its ready families, the line icons with
+one coloured detail and a filled shape for the selected tab, and in Arabic the pastel illustrations beside the section
+titles, instead of drawing a new set each time.
+
+<picture><source media="(max-width: 600px)" srcset="docs/compare-en-icons-narrow.webp"><img src="docs/compare-en-icons.webp" alt="A coworking home screen built twice from one prompt asking for line icons; with the skill, its accented line icons and a filled selected tab."></picture>
+
+<picture><source media="(max-width: 600px)" srcset="docs/compare-ar-icons-narrow.webp"><img src="docs/compare-ar-icons.webp" alt="An Arabic home screen for a neighbourhood library built twice; with the skill, its line icons in the tab bar and buttons, and its pastel illustrations beside the section titles."></picture>
+
+The prompts are in the pictures. To repeat it, give them to two agents, one with the skill and one without.
+
 ## Frameworks
 
 The agent finds out what the project uses, opens the short guide for it, and writes in that framework's own way.
+There are ready parts for HTML and CSS or any framework that ends as HTML, and for React, Next.js, Vue, Svelte 5,
+Angular, Tailwind 4, React Native, Flutter and SwiftUI. In Tailwind the colours and sizes become utilities.
 
-| Framework | Guide | Ready parts | Checked how |
-| --- | --- | --- | --- |
-| HTML and CSS, or any framework that ends as HTML | yes | yes | Chrome, production build |
-| React | yes | yes | Chrome, production build; and in Next.js |
-| Vue | yes | yes | Chrome, production build |
-| Svelte 5 | yes | yes | Chrome, production build |
-| Angular | yes | yes | Chrome, production build, reactive forms |
-| Tailwind 4 | yes | the same parts, with the tokens as utilities | With React, in Chrome |
-| React Native | yes | yes | Types, and drawn in Chrome. Not on a phone yet |
-| Flutter | yes | yes | Widget tests |
-| SwiftUI | yes | yes | Compiled, opened on an iPhone simulator |
-| Jetpack Compose | a table of where each rule lives | not yet | Not compiled |
-| shadcn/ui, MUI, Ant Design, Bootstrap, Vuetify, Angular Material and others | what to change in their defaults | | Guidance only, not run |
-
-Nuxt, SvelteKit and Tailwind 3 are covered in their framework's guide and were not built as whole projects. On the web,
-every framework shares one stylesheet and one script, so the same form looks and behaves the same in all of them.
+The web parts were checked in Chrome in a release build, React also in Next.js and Angular with reactive forms. The
+Flutter parts have widget tests, and the SwiftUI parts were compiled and opened on an iPhone simulator. Nuxt, SvelteKit
+and Tailwind 3 are covered in their framework's guide and were not built as whole projects. On the web, every framework
+shares one stylesheet and one script, so the same form looks and behaves the same in all of them.
 
 ## What it covers
 
-**Look**
+### Look
 
-- **An identity, not a template.** A method for drawing a product's motif, surface, pictures and signature from its own world, with a floor no screen may go below.
-- **Calm surfaces by default.** Grey page in light, black or almost black in dark, no outlines at rest, three text weights, and one way to show a choice everywhere. A product with a reason may change the page colour, the hero line, the shape of cards, the success screen or the hand of its icons; contrast, targets and clear errors never change.
-- **Recipes with measurements** for home, detail, booking, confirmation, cancelling, sign-in, lists, account, dashboard and empty screens.
-- **Text sizes that follow the font.** The same number looks 40% larger in one Arabic family than in another. There is a measured row for 24 families, and a script for any other font file.
-- **Two icon families.** Choose 34 pastel illustrations or [55 themeable line icons](references/accent-icons.md). Eleven navigation icons have a filled state.
-- **Motion that never feels slow.** Short, interruptible, and never in the way of the next tap. For the few big moments, small Lottie files made from the product's own icons.
+- A method for drawing a product's motif, surface, pictures and signature from its own world, and a minimum that every
+  screen has to reach.
+- Calm surfaces by default: a grey page in light mode, black or near black in dark, no outlines at rest, three text
+  weights, and one way to show a choice everywhere. A product with a reason may change the page colour, the hero line,
+  the shape of cards, the success screen or the style of its icons. Contrast, touch targets and clear errors stay fixed.
+- Recipes with measurements for home, detail, booking, confirmation, cancelling, sign-in, lists, account, dashboard and
+  empty screens.
+- Text sizes that follow the font. The same size looks 40% larger in one Arabic family than in another, so there is a
+  measured row for 24 families and a script for any other font file.
+- Two icon families: 34 pastel illustrations and [55 themeable line icons](references/accent-icons.md). Eleven of the
+  line icons are tab icons with a filled state.
+- Short motion that can be interrupted and never delays the next tap. The few big moments get small Lottie files made
+  from the product's own icons.
 
-**Use**
+### Use
 
-- **Every state:** loading, empty, no results, offline, server error, disabled with its reason, long text, permission denied.
-- **Validation on every widget, not only text fields.** Marks before submit. After it, a red border and a message, a scroll to the first error, a shake or a red pulse, and one light haptic. Checkboxes, choices, uploads, maps and signatures included.
-- **Booking and ordering without surprises.** The price you gave, or who sets it and when, before the first question. It never shows an estimate of its own as if it were yours. A form can't go out twice by Enter or a double tap. Its parts before the button and one tap away on the receipt. Saved items to pick from. Change and cancel in plain sight. One booking that shows the same date, total and number on every screen.
-- **Questions rise from the bottom,** where the thumb is, instead of a dialog in the middle. A cancel sheet names what is being cancelled.
-- **Accessibility:** computed contrast, touch targets, screen readers, keyboard, large text, reduced motion.
-- **Wording** in Arabic and English, with the common mistakes of each: plurals, digits, dates, blame, buttons that say where they lead.
+- Every state: loading, empty, no results, offline, server error, disabled with its reason, long text, permission
+  denied.
+- Validation on every kind of widget, including checkboxes, choices, uploads, maps and signatures. Required marks show
+  before submit. After a failed submit there is a red border and a message, a scroll to the first error, a shake or a
+  red pulse, and one light haptic.
+- Booking and ordering. The price you set, or who sets it and when, appears before the first question, and the agent
+  never shows its own estimate as if it were your price. A form can't be sent twice by Enter or a double tap. The
+  breakdown appears before the button and stays one tap away on the receipt. Saved items can be picked again, change
+  and cancel are easy to find, and one booking shows the same date, total and number on every screen.
+- Questions open in a sheet at the bottom, near the thumb, instead of a dialog in the middle. A cancel sheet names what
+  is being cancelled.
+- Accessibility: computed contrast, touch targets, screen readers, keyboard, large text and reduced motion.
+- Wording in Arabic and English, with the common mistakes of each: plurals, digits, dates, blame, and buttons that say
+  where they lead.
 
-**Proof**
+### Proof
 
-- **A reviewer that gives orders:** remove, add or fix, with exact values and a limit on additions, so a screen stops looking generic without getting louder.
-- **Pictures of real screens** from a Flutter widget test, without a device.
-- **Numbers instead of opinions:** scripts for contrast, for blank space on a screen, for text sizes and for the weight of animations.
+- A design review that gives exact instructions (remove, add or fix, with values) and limits how much it adds, so a
+  generic screen gets more specific without getting louder.
+- Pictures of real screens from a Flutter widget test, without a device.
+- Scripts that measure contrast, blank space on a screen, text sizes and the weight of animations.
 
-**Arabic is designed for, not translated into.** Fonts with real weights, line height, one digit system, mirroring,
-Hijri dates where people use them, grammar in counts, and sentences a person would say.
+Arabic has its own rules from the start: fonts with real weights, line height, one digit system, mirroring, Hijri dates
+where people use them, grammar in counts, and sentences a person would say.
 
 ## Ready code
 
-Parts to copy, so they aren't written again for each project. One command puts the right files in one folder and never
-replaces a file that is there:
+The ready parts are there to copy, so you don't write them again for each project. One command puts the files for your
+framework in one folder and never replaces a file that is already there:
 
 ```bash
 python3 scripts/add_parts.py react src/components/craft --tailwind
 ```
 
-| Part | Web, React, Vue, Svelte, Angular | React Native | SwiftUI | Flutter |
-| --- | --- | --- | --- | --- |
-| Colours and sizes by name, light and dark | yes | yes | yes | in the guide |
-| Press with keyboard focus and a screen-reader role | yes | yes | yes | yes |
-| A choice tile for every kind of option | yes | yes | yes | yes |
-| A bottom sheet for questions and warnings | yes | yes | yes | yes |
-| Required marks, errors, shake and pulse | yes | yes | yes | yes |
-| 55 accented line icons and 34 pastel illustrations | yes | yes | | yes |
-| A light Lottie moment | yes | | | yes |
-| One place for haptics | | | | yes |
-| Screen pictures from a test | | | | yes |
+"Web" means plain HTML and the React, Vue, Svelte and Angular parts.
 
-`assets/web/showcase/` is a complete example: a sample booking flow with home, trip, booking, ticket, my trips,
-cancelling and account, in light and dark. To try it, run `python3 -m http.server -d assets/web` and open `/showcase/`.
-Submit the form empty, book a night, then cancel it.
+| Part | For |
+| --- | --- |
+| Colours and sizes by name, light and dark | Web, React Native, SwiftUI; in the guide for Flutter |
+| Press with keyboard focus and a screen-reader role | Web, React Native, SwiftUI, Flutter |
+| A choice tile for every kind of option | Web, React Native, SwiftUI, Flutter |
+| A bottom sheet for questions and warnings | Web, React Native, SwiftUI, Flutter |
+| Required marks, errors, shake and pulse | Web, React Native, SwiftUI, Flutter |
+| 55 accented line icons and 34 pastel illustrations | Web, React Native, Flutter |
+| A light Lottie moment | Web, Flutter |
+| One place for haptics | Flutter |
+| Screen pictures from a test | Flutter |
+
+`assets/web/showcase/` is a complete example: a sample booking flow with home, all sites, a site, booking, ticket,
+my trips, cancelling, notifications and account, in light and dark. [Try it in your browser](https://ahmed-homishan.github.io/ui-ux-craft/showcase/),
+or run `python3 -m http.server -d assets/web` and open `/showcase/`. Submit the form empty, book a night, then cancel it.
 
 ## Install
 
@@ -122,25 +176,36 @@ It asks which agents you use and puts the skill in the right folders of the curr
 your projects. It needs Node, and uses the open [skills](https://github.com/vercel-labs/skills) installer, which sends
 anonymous usage data unless you set `DISABLE_TELEMETRY=1`.
 
+**Claude Code, as a plugin,** so `/plugin` keeps it up to date:
+
+```
+/plugin install ui-ux-craft --marketplace AHMED-HOMISHAN/ui-ux-craft
+```
+
+On a version of Claude Code older than 2.1.275, add the marketplace first, then install:
+`/plugin marketplace add AHMED-HOMISHAN/ui-ux-craft`, then `/plugin install ui-ux-craft@ui-ux-craft`.
+
+<details>
+<summary>Other ways: without Node, one agent's folder, any other agent, claude.ai, update and remove</summary>
+
 **Without Node,** clone it. Codex, Cursor, Gemini CLI and GitHub Copilot share one folder:
 
 ```bash
-git clone --branch v1.0.0-beta.4 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+git clone --branch v1.0.0 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
 ```
 
 **Claude Code** has its own:
 
 ```bash
-git clone --branch v1.0.0-beta.4 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
+git clone --branch v1.0.0 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
-| Agent | For one project only | Call it |
-| --- | --- | --- |
-| Codex | `.agents/skills/ui-ux-craft` | `$ui-ux-craft`. Name it yourself: recent versions of the CLI list skills without their descriptions |
-| Cursor | `.agents/skills/ui-ux-craft` | by itself, or from the `/` menu |
-| Gemini CLI | `.agents/skills/ui-ux-craft` | by itself, or by name |
-| GitHub Copilot | `.agents/skills/ui-ux-craft` | by itself, or by name |
-| Claude Code | `.claude/skills/ui-ux-craft` | by itself, or `/ui-ux-craft` |
+For one project only, put it in the project's own folder:
+
+- **Codex, Cursor, Gemini CLI, GitHub Copilot:** `.agents/skills/ui-ux-craft`. Cursor, Gemini CLI and Copilot load it
+  by themselves or by name, Cursor also from the `/` menu. In Codex name it yourself, `$ui-ux-craft`: recent versions
+  of the CLI list skills without their descriptions.
+- **Claude Code:** `.claude/skills/ui-ux-craft`. It loads by itself, or with `/ui-ux-craft`.
 
 **Any other agent:** put the folder in your project and add this line to the instructions file it reads, such as
 `AGENTS.md`:
@@ -154,9 +219,14 @@ For any interface work, read ui-ux-craft/SKILL.md first and follow it.
 To update, run `npx skills update ui-ux-craft`, or, inside a cloned folder, `git fetch --depth 1 origin tag <new-tag>` then `git checkout <new-tag>` with the tag from the [releases](https://github.com/AHMED-HOMISHAN/ui-ux-craft/tags). To remove it, run
 `npx skills remove ui-ux-craft`, or delete the folder.
 
+</details>
+
 The scripts need Python 3. Only `font_scale.py` needs a package, `fonttools`. They run on your machine and send nothing.
 
 ## Inside
+
+<details>
+<summary>What each folder holds</summary>
 
 ```
 SKILL.md                    what to read, the order of work, what is never skipped
@@ -170,10 +240,12 @@ references/                 36 files, each read only when the task needs it
   validation  accessibility  feedback              behaviour
   components  components-more  patterns  delight   widget by widget
   i18n  copy-ar  copy-en  testing  measure         language and proof
-assets/web/                 the web parts every framework shares, and the showcase
+assets/web/                 the web parts every framework shares, the showcase, and a live page of the line icons
 assets/react/  vue/  svelte/  angular/  react-native/  swiftui/
 assets/flutter/             the Flutter parts, seven of them with tests
 tests/                      the same form built in every framework, and the checks it goes through
+docs/                       the pictures of the comparisons
+.claude-plugin/             the plugin and marketplace manifests for Claude Code
 scripts/
   add_parts.py              copies the ready parts for one framework into a project
   contrast.py               WCAG contrast for one pair or a whole palette, and the nearest shade that passes
@@ -184,14 +256,15 @@ scripts/
   lottie_check.py           is a Lottie light enough? slims and recolours it
 ```
 
+</details>
+
 ## Status
 
-`1.0.0-beta.4`. The parts for the web frameworks pass the same checks in Chrome, seven of the Flutter parts have widget tests,
-and the showcase was walked through in light and dark, on a
-320 px screen and at 200% text. Not tested yet: real phones, haptics included, and real screen readers. It was
-built and tried with Claude Code; the folders for the other agents come from their own documentation, and reports from
-them are very welcome. The newest
-booking, cancelling and account rules have not yet been used to build a new app from nothing.
+`1.0.0`. The parts for the web frameworks pass the same checks in Chrome, seven of the Flutter parts have widget
+tests, the 55 line icons keep the same names and tab states on Flutter and the web, and the showcase was walked through
+in light and dark, on a 320 px screen and at 200% text. Not tested yet: real phones, haptics included, and real screen readers. It was built and tried with Claude Code; the folders for the other agents come
+from their own documentation, and reports from people who use them are welcome. The account rules have not yet been used to build a new app
+from nothing.
 
 Found something wrong, or a screen it made badly? Open an [issue](https://github.com/AHMED-HOMISHAN/ui-ux-craft/issues)
 with the agent you used, what you asked for and what you got.
@@ -202,9 +275,27 @@ with the agent you used, what you asked for and what you got.
 
 مهارة (Skill) لوكلاء البرمجة بالذكاء الاصطناعي، تصمم واجهات تطبيقات الجوال والمواقع، وتبنيها وتراجعها وتتأكد من عملها، بالعربية والإنجليزية. ليست مرتبطة بمساعد واحد: هي ملفات نصية وأكواد وسكربتات صغيرة بالصيغة المفتوحة [Agent Skills](https://agentskills.io)، يقرؤها Claude Code وCodex وCursor وGemini CLI وGitHub Copilot، ويستطيع اتباعها أي وكيل يفتح الملفات.
 
-حين تطلب شاشة من وكيل ذكاء اصطناعي، كثيراً ما تحصل على شيء يعمل لكنه يشبه كل شاشة مولّدة: عنوان، وصناديق محاطة بإطارات، وزر بنفسجي، ولا شيء للحظة انقطاع الشبكة. هذه المهارة تعطيه أمرين ناقصين: طريقة لصنع شاشة تخص منتجك أنت، وقائمة بما يجب أن يعمل قبل أن يقول «انتهيت».
+حين تطلب شاشة من وكيل ذكاء اصطناعي تحصل على شاشة تعمل في الوضع الفاتح حين يسير كل شيء كما يجب. وما ينقصها عادة هو شكل يخصها، واللحظات التي لا تسير كما يجب: الوضع الداكن، وانقطاع الشبكة، وخطأ الخادم، والتراجع بعد الحجز. هذه المهارة تعطي الوكيل الأمرين: طريقة لصنع شاشة تخص منتجك أنت، وقائمة بما يجب أن يعمل قبل أن يقول «انتهيت».
 
-### ماذا تطلب منها
+</div>
+
+<picture><source media="(max-width: 600px)" srcset="docs/compare-ar-narrow.webp"><img src="docs/compare-ar.webp" alt="شاشة حجز عربية لغسيل سيارات متنقل بُنيت مرتين من الطلب نفسه: دون المهارة لا يوجد وضع داكن، ومعها للشاشة اسم وشعار ورسمة خاصة ووضع داكن."></picture>
+
+<div dir="rtl">
+
+<sub>الطلب نفسه والنموذج نفسه، محاولة واحدة لكلٍّ منهما، دون أي تعديل على الصور. دون المهارة يصنع النموذج شاشة فاتحة مرتبة، ومع المهارة يضيف ما يحدث حين لا تسير الأمور كما يجب: الوضع الداكن، ورسالة انقطاع الشبكة وخطأ الخادم، وتغيير الحجز أو إلغاؤه، مع شكل يأتي من المنتج نفسه. وتأخذ وقتاً أطول، نحو 20 دقيقة مقابل 5، لأنها تتحقق من عملها في الوضعين قبل أن تقول «انتهيت». التفاصيل في [The comparison](#the-comparison).</sub>
+
+</div>
+
+<picture><source media="(max-width: 600px)" srcset="docs/compare-ar-icons-narrow.webp"><img src="docs/compare-ar-icons.webp" alt="الشاشة الرئيسية لمكتبة في الحي بُنيت مرتين من الطلب نفسه: مع المهارة استخدم الوكيل أيقوناتها الخطية في التبويبات والأزرار، ورسومها الملونة بجانب عناوين الأقسام."></picture>
+
+<div dir="rtl">
+
+<sub>وعند طلب أيقونات خطية ورسوم ملونة، يبني الطرفان وضعاً داكناً وشاشة جيدة. الفرق في الأيقونات: مع المهارة يستخدم الوكيل عائلتيها الجاهزتين، الخطية بتفصيلة ملونة واحدة والتبويب المحدد يمتلئ، والرسوم الملونة لعناوين الأقسام، بدل أن يرسم مجموعة جديدة في كل مرة.</sub>
+
+جرّب [التطبيق التجريبي في المتصفح](https://ahmed-homishan.github.io/ui-ux-craft/showcase/)، و[معرض الأيقونات الخطية](https://ahmed-homishan.github.io/ui-ux-craft/icons/).
+
+### ماذا يمكنك أن تطلب منها؟
 
 أغلب الوكلاء يشغّلونها تلقائياً مع أي عمل على الواجهة، وتستطيع دائماً أن تطلبها بالاسم: «استخدم ui-ux-craft».
 
@@ -215,49 +306,38 @@ with the agent you used, what you asked for and what you got.
 | «راجع هذه الصفحة» | تكتب تقريراً فيه القيمة الدقيقة لكل إصلاح، ولا تغيّر شيئاً إلا إذا طلبت |
 | «النموذج لا يفعل شيئاً عند الإرسال» | تضيف علامات المطلوب، وأخطاء واضحة، وانتقالاً إلى أولها، واختبارات |
 | «هل هو جاهز؟» | تفحص الشاشة في الوضعين، وعلى جوال صغير، وبخط كبير، وبلا شبكة، وفارغة |
+| «استخدم أيقونات خطية أنيقة» | تستخدم أيقوناتها الخطية الـ55 بألوان واجهتك، ويمتلئ التبويب المحدد، وترسم الجديد منها بالأسلوب نفسه |
 
 ### أطر العمل
 
-تتعرف على تقنية مشروعك، وتفتح الدليل القصير الخاص بها، وتكتب بأسلوبها.
+تتعرف على تقنية مشروعك، وتفتح الدليل القصير الخاص بها، وتكتب بأسلوبها. وفيها أجزاء جاهزة لـ HTML وCSS وأي إطار ينتهي إلى HTML، ولـ React وNext.js وVue وSvelte 5 وAngular وTailwind 4 وReact Native وFlutter وSwiftUI. في Tailwind تصير الألوان والأحجام أصنافاً جاهزة.
 
-| التقنية | دليل | أجزاء جاهزة |
-| --- | --- | --- |
-| React وNext.js | نعم | نعم |
-| Vue وNuxt | نعم | نعم |
-| Svelte وSvelteKit | نعم | نعم |
-| Angular | نعم | نعم |
-| Tailwind | نعم | الأجزاء نفسها، والألوان والأحجام أصناف جاهزة |
-| HTML وCSS، وأي إطار ينتهي إلى HTML | نعم | نعم |
-| React Native | نعم | نعم، ولم تُجرَّب على جوال بعد |
-| Flutter | نعم | نعم |
-| SwiftUI | نعم | نعم |
-| Jetpack Compose | جدول بمكان كل قاعدة | ليس بعد |
-| مكتبات مثل shadcn/ui وMUI وAnt Design وBootstrap | ما يجب تغييره في شكلها الافتراضي | |
+جُرّبت أجزاء الويب في Chrome بنسخة الإصدار، وأجزاء Flutter باختبارات widget، وبُنيت أجزاء SwiftUI وفُتحت على محاكي iPhone. أما Nuxt وSvelteKit وTailwind 3 فمشروحة في دليل إطارها، ولم يُبنَ بها مشروع كامل.
 
 ### المظهر
 
-- **هوية لا قالب:** سطح وزخرفة ورسوم وعلامة خاصة من عالم المنتج، وحد أدنى لا تنزل عنه أي شاشة.
-- **أسطح هادئة:** خلفية رمادية في الفاتح، وسوداء أو قريبة من الأسود في الداكن، بلا إطارات في الوضع العادي، وشكل واحد للاختيار في كل مكان.
-- **وصفات بمقاسات** للرئيسية والتفاصيل والحجز والتأكيد والإلغاء والدخول والقوائم والحساب والشاشات الفارغة.
-- **أحجام تتبع نوع الخط:** الرقم نفسه يبدو كبيراً في خط وصغيراً في آخر. فيها قياس 21 خطاً، وسكربت لأي خط غيرها.
-- **مجموعتان من الأيقونات.** اختر بين ٣٤ رسمة بألوان هادئة و[٥٥ أيقونة خطية](references/accent-icons.md) تتكيّف مع ألوان الواجهة. يتغيّر شكل ١١ أيقونة تبويب عند التحديد.
-- **حركة لا تُشعر بالبطء:** قصيرة ولا تؤخر زراً. وللحظات الكبيرة القليلة ملفات Lottie صغيرة من رسوم المنتج نفسه.
+- طريقة لاستخراج زخرفة المنتج وسطحه ورسومه وعلامته من عالمه، وحد أدنى يجب أن تبلغه كل شاشة.
+- أسطح هادئة افتراضياً: خلفية رمادية في الوضع الفاتح، وسوداء أو قريبة من الأسود في الداكن، بلا إطارات في الحالة العادية، وشكل واحد للاختيار في كل مكان.
+- وصفات بمقاسات للرئيسية والتفاصيل والحجز والتأكيد والإلغاء والدخول والقوائم والحساب والشاشات الفارغة.
+- أحجام نص تتبع الخط، لأن الحجم نفسه يبدو كبيراً في خط وصغيراً في آخر. فيها قياس لـ 24 خطاً، وسكربت لأي خط غيرها.
+- مجموعتان من الأيقونات: 34 رسمة بألوان هادئة، و[55 أيقونة خطية](references/accent-icons.md) تأخذ ألوان واجهتك، منها 11 أيقونة تبويب تمتلئ عند التحديد.
+- حركة قصيرة لا تؤخر أي زر. وللحظات الكبيرة القليلة ملفات Lottie صغيرة من رسوم المنتج نفسه.
 
 ### الاستخدام
 
-- **كل الحالات:** التحميل، والفراغ، وانقطاع الشبكة، وخطأ الخادم، والزر المعطل مع سببه، والنص الطويل، ورفض الإذن.
-- **تحقق واضح على كل عنصر:** علامة «مطلوب» قبل الإرسال، ثم إطار أحمر ورسالة وانتقال إلى أول خطأ، مع اهتزاز أو نبض أحمر وهزة خفيفة في الهاتف.
-- **حجز بلا مفاجآت:** السعر أو طريقة تحديده من البداية، وتفصيله قبل التأكيد وفي التذكرة، وعناصر محفوظة للاختيار، والتغيير والإلغاء ظاهران، وحجز واحد ببيانات واحدة في كل الشاشات.
-- **الأسئلة تصعد من أسفل الشاشة** قرب الإبهام بدل نافذة في وسطها، وتذكر ما الذي سيُلغى.
-- **سهولة الوصول:** تباين محسوب، ومساحات لمس كافية، وقارئ الشاشة، والخط الكبير، وتقليل الحركة.
+- كل الحالات: التحميل، والفراغ، وانقطاع الشبكة، وخطأ الخادم، والزر المعطل مع سببه، والنص الطويل، ورفض الإذن.
+- تحقق على كل عنصر: علامة «مطلوب» قبل الإرسال. وبعد إرسال ناقص يظهر إطار أحمر ورسالة، وتنتقل الشاشة إلى أول خطأ، مع اهتزاز أو نبض أحمر وهزة خفيفة في الهاتف.
+- في الحجز يظهر السعر، أو طريقة تحديده، من البداية، ويظهر تفصيله قبل التأكيد وفي التذكرة. والعناصر المحفوظة جاهزة للاختيار، والتغيير والإلغاء ظاهران، والحجز الواحد يحمل البيانات نفسها في كل الشاشات.
+- الأسئلة تظهر في لوحة من أسفل الشاشة قرب الإبهام، بدل نافذة في وسطها. ولوحة الإلغاء تذكر ما الذي سيُلغى.
+- سهولة الوصول: تباين محسوب، ومساحات لمس كافية، وقارئ الشاشة، والخط الكبير، وتقليل الحركة.
 
 ### الإثبات
 
-- **مراجع يعطي أوامر محددة:** أزل، أضف، أصلح، بقيم دقيقة.
-- **صور لشاشات حقيقية** من اختبار Flutter بلا جهاز.
-- **أرقام بدل الآراء:** سكربتات للتباين، والمساحات الفارغة، وأحجام النصوص، ووزن الحركة.
+- مراجعة تصميم تعطي أوامر دقيقة بقيم محددة: أزل، أو أضف، أو أصلح.
+- صور لشاشات حقيقية من اختبار Flutter، دون جهاز.
+- سكربتات تقيس التباين، والمساحات الفارغة، وأحجام النصوص، ووزن الحركة.
 
-**العربية أصل لا ترجمة:** خطوطها، وارتفاع سطرها، وأرقامها، واتجاهها، والتاريخ الهجري حيث يُستعمل، وقواعد العدد، وجمل يقولها الناس فعلاً.
+وللعربية قواعدها من البداية: خطوط بأوزان حقيقية، وارتفاع السطر، ونظام أرقام واحد، والاتجاه، والتاريخ الهجري حيث يُستعمل، وقواعد العدد، وجمل يقولها الناس فعلاً.
 
 ### التثبيت
 
@@ -273,31 +353,42 @@ npx skills add AHMED-HOMISHAN/ui-ux-craft
 
 يسألك عن الوكلاء الذين تستخدمهم، ويضع المهارة في المجلد الصحيح داخل مشروعك. أضف `-g` لتكون متاحة في كل مشاريعك. يحتاج إلى Node.
 
-أو بلا Node، انسخها بـ git. لـ Codex وCursor وGemini CLI وGitHub Copilot مجلد واحد مشترك:
+وفي Claude Code تستطيع تثبيتها إضافةً (plugin) بأمر واحد: `/plugin install ui-ux-craft --marketplace AHMED-HOMISHAN/ui-ux-craft`. وفي إصدار أقدم من 2.1.275 أضف المتجر أولاً: `/plugin marketplace add AHMED-HOMISHAN/ui-ux-craft`، ثم `/plugin install ui-ux-craft@ui-ux-craft`.
 
 </div>
 
+<details dir="rtl">
+<summary>طرق أخرى للتثبيت: بلا Node، ولوكلاء آخرين</summary>
+
+بلا Node، انسخها بـ git. لـ Codex وCursor وGemini CLI وGitHub Copilot مجلد واحد مشترك:
+
+<div dir="ltr">
+
 ```bash
-git clone --branch v1.0.0-beta.4 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
+git clone --branch v1.0.0 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.agents/skills/ui-ux-craft
 ```
 
-<div dir="rtl">
+</div>
 
 ولـ Claude Code مجلده:
 
-</div>
+<div dir="ltr">
 
 ```bash
-git clone --branch v1.0.0-beta.4 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
+git clone --branch v1.0.0 --depth 1 https://github.com/AHMED-HOMISHAN/ui-ux-craft ~/.claude/skills/ui-ux-craft
 ```
 
-<div dir="rtl">
+</div>
 
 في Codex اطلبها بالاسم `$ui-ux-craft`، لأن إصداراته الحديثة تعرض أسماء المهارات بلا وصفها. ولأي وكيل آخر، ضع المجلد في مشروعك، واكتب في ملف التعليمات الذي يقرؤه، مثل `AGENTS.md`، أن يقرأ `ui-ux-craft/SKILL.md` قبل أي عمل على الواجهة.
 
+</details>
+
+<div dir="rtl">
+
 القواعد تصلح لأي تقنية. ولنسخ الأجزاء الجاهزة إلى مشروعك: `python3 scripts/add_parts.py react <folder>`.
 
-**الحالة:** إصدار تجريبي أول. بُنيت وجُرّبت مع Claude Code، ومجلدات بقية الوكلاء مأخوذة من وثائقها الرسمية. لم تُجرَّب بعد على جوال حقيقي ولا مع قارئ شاشة. إن وجدت خطأ أو شاشة خرجت سيئة، فافتح [بلاغاً](https://github.com/AHMED-HOMISHAN/ui-ux-craft/issues) واذكر الوكيل الذي استخدمته، وما طلبته، وما حصلت عليه.
+**الحالة:** الإصدار الأول (`1.0.0`). بُنيت وجُرّبت مع Claude Code، ومجلدات بقية الوكلاء مأخوذة من وثائقها الرسمية. لم تُجرَّب بعد على جوال حقيقي ولا مع قارئ شاشة. إن وجدت خطأ أو شاشة خرجت سيئة، فافتح [بلاغاً](https://github.com/AHMED-HOMISHAN/ui-ux-craft/issues) واذكر الوكيل الذي استخدمته، وما طلبته، وما حصلت عليه.
 
 </div>
 
