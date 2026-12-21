@@ -1,6 +1,7 @@
 <!doctype html>
-<!-- A worked example of this skill, in Arabic: an invented product with its own identity, seven screens, real
-     validation, light and dark. Modules need a server: python3 -m http.server -d assets/web, then /showcase/ -->
+<!-- A worked example of this skill, in Arabic: an invented product with its own identity, nine screens, real
+     validation, light and dark. Every button answers: a button marked data-later says, in a note, that it is outside
+     the example. Modules need a server: python3 -m http.server -d assets/web, then /showcase/ -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -30,7 +31,7 @@
   <header class="row hello">
     <span class="mark" data-mark aria-hidden="true"></span>
     <div class="grow"><h1 class="name">الرحلات</h1><p class="small muted">مساء الخير</p></div>
-    <button class="round press" aria-label="الإشعارات، لديك جديد"><span class="symbol" data-icon="bell" data-size="24"></span><span class="dot"></span></button>
+    <button class="round press" data-go="notices" data-bell aria-label="الإشعارات، لديك جديد"><span class="symbol" data-icon="bell" data-size="24"></span><span class="dot"></span></button>
   </header>
 
   <section class="night next" aria-labelledby="best mine">
@@ -39,17 +40,17 @@
       <p class="when">أظلم ليلة قريبة</p>
       <h2 id="best">الخميس 7 يناير</h2>
       <p class="on2">بلا قمر، فتظهر أخفت النجوم</p>
-      <button class="go press" data-go="trip">استكشف رحلات هذه الليلة</button>
+      <button class="go press" data-go="trip/dunes">استكشف رحلات هذه الليلة</button>
     </div>
     <div data-mine hidden>
       <div class="row"><p class="when grow">رحلتك القادمة</p><p class="sure"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>مؤكدة</p></div>
       <h2 id="mine" data-mine-date></h2>
-      <p class="on2">المخيم، التجمع 5:15 مساءً</p>
+      <p class="on2"><span data-mine-site></span>، التجمع 5:15 مساءً</p>
       <button class="go calm press" data-go="ticket">عرض التذكرة</button>
     </div>
   </section>
 
-  <div class="section"><h2 class="title">مواقع الرصد</h2><button class="link">الكل</button></div>
+  <div class="section"><h2 class="title">مواقع الرصد</h2><button class="link" data-go="sites">الكل</button></div>
   <div class="strip" data-sites></div>
 
   <div class="section"><h2 class="title">ما ستراه هذا الشهر</h2></div>
@@ -58,10 +59,24 @@
 
 <nav class="tabs" aria-label="الأقسام">
   <button class="press" data-go="home" data-tab="home"><span class="symbol" data-icon="home" data-size="24"></span><span class="symbol" data-icon="home" data-size="24" data-outline></span>الرئيسية</button>
-  <button class="press"><span class="symbol" data-icon="mountain" data-size="24" data-outline></span>المواقع</button>
+  <button class="press" data-go="sites" data-tab="sites"><span class="symbol" data-icon="mountain" data-size="24"></span><span class="symbol" data-icon="mountain" data-size="24" data-outline></span>المواقع</button>
   <button class="press" data-go="trips" data-tab="trips"><span class="symbol" data-icon="ticket" data-size="24"></span><span class="symbol" data-icon="ticket" data-size="24" data-outline></span>رحلاتي</button>
   <button class="press" data-go="account" data-tab="account"><span class="symbol" data-icon="person" data-size="24"></span><span class="symbol" data-icon="person" data-size="24" data-outline></span>حسابي</button>
 </nav>
+
+<main class="view" id="sites" hidden>
+  <h1 class="headline">مواقع الرصد</h1>
+  <p class="muted">بعيدة عن أضواء المدينة، ونأخذك إليها ونعيدك</p>
+  <div class="all-sites" data-sites></div>
+</main>
+
+<main class="view" id="notices" hidden>
+  <header class="top"><button class="round press" data-go="home" aria-label="رجوع"><svg class="icon" aria-hidden="true"><use href="#i-caret-right"/></svg></button><h1 class="title">الإشعارات</h1></header>
+  <ul class="card after">
+    <li data-notice-mine hidden><span class="symbol" data-icon="ticket" data-size="30"></span><span class="grow"><span>رحلتك القادمة</span><br><span class="small muted" data-mine-date></span></span><button class="link" data-go="ticket">التذكرة</button></li>
+    <li><span class="symbol" data-icon="calendar" data-size="30"></span><span class="grow"><span>أظلم ليلة قريبة</span><br><span class="small muted">الخميس 7 يناير، بلا قمر</span></span><button class="link" data-go="trip/dunes">استكشف</button></li>
+  </ul>
+</main>
 
 <main class="view" id="trips" hidden>
   <h1 class="headline">رحلاتي</h1>
@@ -70,7 +85,7 @@
       <span class="moment" data-icon="ticket" data-size="76" data-moment="empty" style="--box:130px"></span>
       <h2 class="title">لا رحلات بعد</h2>
       <p class="muted">احجز ليلة، وتجد تذكرتها هنا.</p>
-      <button class="btn press" data-go="trip">شاهد أظلم ليلة قريبة</button>
+      <button class="btn press" data-go="trip/dunes">شاهد أظلم ليلة قريبة</button>
     </div>
     <div data-gone hidden>
       <span class="symbol" data-icon="ticketNo" data-size="88"></span>
@@ -83,7 +98,7 @@
   <div class="section"><h2 class="title">كيف تسير ليلتك</h2></div>
   <ul class="card after">
     <li><span class="symbol" data-icon="bus" data-size="30"></span><span class="grow"><span>نأخذك من المدينة</span><br><span class="small muted">التجمع 5:15 مساءً، والعودة معنا</span></span></li>
-    <li><span class="symbol" data-icon="tent" data-size="30"></span><span class="grow"><span>كل شيء جاهز في المخيم</span><br><span class="small muted">تلسكوبات وبطانيات وشاي</span></span></li>
+    <li><span class="symbol" data-icon="tent" data-size="30"></span><span class="grow"><span>كل شيء جاهز في الموقع</span><br><span class="small muted">تلسكوبات وبطانيات وشاي</span></span></li>
     <li><span class="symbol" data-icon="wallet" data-size="30"></span><span class="grow"><span>تدفع عند الوصول</span><br><span class="small muted">والإلغاء مجاني حتى ظهر يوم الرحلة</span></span></li>
   </ul>
 </main>
@@ -91,9 +106,9 @@
 <main class="view" id="upcoming" hidden>
   <h1 class="headline">رحلاتي</h1>
   <section class="card trip-card">
-    <div class="row"><span class="pic" data-scene="dunes" data-seed="5"></span><div class="grow"><h2 class="title">المخيم</h2><p class="small muted" data-ticket-date></p></div><span class="pill">مؤكدة</span></div>
+    <div class="row"><span class="pic" data-mine-pic></span><div class="grow"><h2 class="title" data-mine-site></h2><p class="small muted" data-ticket-date></p></div><span class="pill">مؤكدة</span></div>
     <p class="small muted" style="margin-block-start:10px">التجمع 5:15 مساءً، موقف الحديقة الشمالية</p>
-    <div class="manage"><button class="btn second press" data-go="ticket">عرض التذكرة</button><button class="btn plain press" data-go="book">تغيير الموعد</button></div>
+    <div class="manage"><button class="btn second press" data-go="ticket">عرض التذكرة</button><button class="btn plain press" data-go="book" data-change>تغيير الموعد</button></div>
   </section>
   <div class="section"><h2 class="title">قبل رحلتك</h2></div>
   <ul class="card after">
@@ -106,33 +121,33 @@
 </main>
 
 <main class="view" id="trip" hidden>
-  <div class="cover"><span data-scene="dunes"></span>
+  <div class="cover" data-site-cover>
     <div class="tools"><button class="round press" data-go="home" aria-label="رجوع"><svg class="icon" aria-hidden="true"><use href="#i-caret-right"/></svg></button><span class="grow"></span>
-    <button class="round press" aria-label="مشاركة"><svg class="icon" aria-hidden="true"><use href="#i-share-network"/></svg></button><button class="round press" aria-label="إضافة إلى المفضلة"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
+    <button class="round press" data-later aria-label="مشاركة"><svg class="icon" aria-hidden="true"><use href="#i-share-network"/></svg></button><button class="round press" data-later aria-label="إضافة إلى المفضلة"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button></div>
   </div>
   <div class="sheet">
-    <div class="row"><h1 class="headline grow">المخيم</h1><span class="pill">متاح 7 يناير</span></div>
-    <p class="small muted">على بعد ساعة وربع من المدينة</p>
+    <div class="row"><h1 class="headline grow" data-site-name></h1><span class="pill" data-site-tag></span></div>
+    <p class="small muted">على بعد <span data-site-drive></span> من المدينة</p>
     <dl class="card facts">
-      <div><dt>ظلمة السماء</dt><dd>ممتازة</dd></div><div><dt>المسافة</dt><dd><bdi>85</bdi> كم</dd></div><div><dt>المجموعة</dt><dd>حتى 12</dd></div>
+      <div><dt>ظلمة السماء</dt><dd>ممتازة</dd></div><div><dt>المسافة</dt><dd><bdi data-site-far></bdi> كم</dd></div><div><dt>المجموعة</dt><dd>حتى 12</dd></div>
     </dl>
     <p class="muted">نصل قبل أن يكتمل الظلام، ونجلس حول الشاي ريثما تعتاد العين. ثم نرفع التلسكوب إلى سديم الجبار.</p>
     <div class="section"><h2 class="title">ليلتك بالترتيب</h2></div>
     <ol class="card plan">
       <li><time>5:15</time><span class="node"></span><div><p>التجمع والانطلاق</p><p class="small muted">موقف الحديقة الشمالية</p></div></li>
-      <li><time>6:30</time><span class="node"></span><div><p>الوصول إلى المخيم</p><p class="small muted">الشاي والبطانيات جاهزة</p></div></li>
+      <li><time>6:30</time><span class="node"></span><div><p>الوصول إلى <span data-site-place></span></p><p class="small muted">الشاي والبطانيات جاهزة</p></div></li>
       <li><time>7:45</time><span class="node"></span><div><p>جولة بالعين المجردة</p><p class="small muted">نتعرّف إلى النجوم والتجمّعات النجمية</p></div></li>
       <li class="peak"><time>9:00</time><span class="node"></span><div><p>التلسكوب</p><p class="small muted">سديم الجبار في أعلى السماء</p></div></li>
-      <li><time>11:30</time><span class="node"></span><div><p>العودة</p><p class="small muted">أو المبيت في المخيم</p></div></li>
+      <li><time>11:30</time><span class="node"></span><div><p>العودة</p><p class="small muted">أو المبيت في <span data-site-place></span></p></div></li>
     </ol>
   </div>
-  <div class="bar"><div><p class="caption muted">للشخص</p><p class="price num">180 <small>ريال</small></p></div><button class="btn press" data-go="book">اختر ليلتك</button></div>
+  <div class="bar"><div><p class="caption muted">للشخص</p><p class="price num"><span data-site-price></span> <small>ريال</small></p></div><button class="btn press" data-go="book">اختر ليلتك</button></div>
 </main>
 
 <main class="view" id="book" hidden>
   <header class="top"><button class="round press" data-go="trip" aria-label="رجوع"><svg class="icon" aria-hidden="true"><use href="#i-caret-right"/></svg></button><h1 class="title">حجز ليلة</h1></header>
   <ol class="steps"><li class="past">الموقع</li><li aria-current="step">الليلة والعدد</li><li>التذكرة</li></ol>
-  <div class="card chosen"><span class="pic" data-scene="dunes" data-seed="5"></span><div class="grow"><p>المخيم</p><p class="small muted">التجمع 5:15 مساءً</p></div><button class="link" data-go="home">تغيير</button></div>
+  <div class="card chosen"><span class="pic" data-site-pic></span><div class="grow"><p data-site-name></p><p class="small muted">التجمع 5:15 مساءً</p></div><button class="link" data-go="home">تغيير</button></div>
   <form novalidate>
     <fieldset class="field" data-signal="pulse">
       <legend class="field-label">أي ليلة في يناير؟ <span class="req">مطلوب</span></legend>
@@ -174,27 +189,27 @@
   <div class="row"><span class="moment" data-icon="ticket" data-size="50" data-moment="success" style="--box:86px"></span>
     <div class="grow"><h1 class="headline" data-ticket-title>حُجزت ليلتك</h1><p class="muted">نذكّرك قبل الموعد بيوم.</p></div></div>
   <section class="card pass" aria-label="تذكرة الرحلة">
-    <div class="row"><div class="grow"><h2 class="title">المخيم</h2><p class="small muted" data-ticket-date></p></div><div class="figure" data-figure="constellation"></div></div>
+    <div class="row"><div class="grow"><h2 class="title" data-mine-site></h2><p class="small muted" data-ticket-date></p></div><div class="figure" data-figure="constellation"></div></div>
     <dl>
-      <div><dt>التجمع</dt><dd class="num">5:15 م</dd></div><div><dt>الوصول للمخيم</dt><dd class="num">6:30 م</dd></div><div><dt>العودة</dt><dd class="num" data-ticket-back></dd></div>
+      <div><dt>التجمع</dt><dd class="num">5:15 م</dd></div><div><dt>الوصول</dt><dd class="num">6:30 م</dd></div><div><dt>العودة</dt><dd class="num" data-ticket-back></dd></div>
       <div><dt>نوع الحجز</dt><dd data-ticket-kind></dd></div><div><dt>العدد</dt><dd data-ticket-people></dd></div><div><dt>تدفع عند الوصول</dt><dd class="num"><button class="why" data-cost aria-haspopup="dialog" aria-describedby="cost-title"><span data-ticket-total></span> ريال<svg class="icon sm" aria-hidden="true"><use href="#i-caret-left"/></svg></button></dd></div>
     </dl>
     <div class="cut"><i></i><i></i></div>
     <div class="code"><p class="small muted">رقم الحجز <span class="ltr num" data-number style="color:var(--ink)">DEMO-001</span></p><button class="link" data-copy>نسخ</button></div>
   </section>
   <ul class="card after">
-    <li><span class="map" data-map></span><span class="grow"><span>موقف الحديقة الشمالية</span><br><span class="small muted">نقطة التجمع</span></span><button class="link">الاتجاهات</button></li>
-    <li><span class="symbol" data-icon="calendar" data-size="30"></span><span class="grow">في تقويمك</span><button class="link">إضافة</button></li>
+    <li><span class="map" data-map></span><span class="grow"><span>موقف الحديقة الشمالية</span><br><span class="small muted">نقطة التجمع</span></span><button class="link" data-later>الاتجاهات</button></li>
+    <li><span class="symbol" data-icon="calendar" data-size="30"></span><span class="grow">في تقويمك</span><button class="link" data-later>إضافة</button></li>
     <li><span class="symbol" data-icon="bag" data-size="30"></span><span class="grow"><span>ملابس دافئة وحذاء مغلق</span><br><span class="small muted">البرد يشتد بعد التاسعة</span></span></li>
   </ul>
-  <div class="manage"><button class="btn second press" data-go="book">تغيير الموعد</button><button class="btn danger press" data-cancel>إلغاء الحجز</button></div>
+  <div class="manage"><button class="btn second press" data-go="book" data-change>تغيير الموعد</button><button class="btn danger press" data-cancel>إلغاء الحجز</button></div>
   <p class="small muted rule">التغيير والإلغاء مجانيان حتى ظهر يوم الرحلة</p>
   <button class="btn wide press" data-go="trips">الذهاب إلى رحلاتي</button>
 </main>
 
 <dialog class="ask" aria-labelledby="cancel-title" aria-describedby="cancel-text">
   <span class="symbol" data-icon="calendarNo" data-size="64"></span>
-  <h2 class="title" id="cancel-title">تلغي ليلتك في المخيم؟</h2>
+  <h2 class="title" id="cancel-title">تلغي ليلتك في <span data-mine-site></span>؟</h2>
   <p class="muted" id="cancel-text">لن تدفع شيئاً، ويُتاح مقعدك لغيرك.</p>
   <p class="which small"><span data-ticket-date></span><br><span data-ticket-people></span>، <span data-ticket-kind></span></p>
   <form method="dialog"><button class="btn plain press" value="keep">أبقِ الحجز</button><button class="btn stop press" value="cancel">ألغِ الحجز</button></form>
@@ -204,7 +219,7 @@
   <span class="symbol" data-icon="wallet" data-size="56"></span>
   <h2 class="title" id="cost-title">تفاصيل المبلغ</h2>
   <dl class="sum">
-    <div><dt>الرحلة، 180 × <span data-ticket-people></span></dt><dd class="num"><span data-cost-trip></span> ريال</dd></div>
+    <div><dt>الرحلة، <span data-mine-price></span> × <span data-ticket-people></span></dt><dd class="num"><span data-cost-trip></span> ريال</dd></div>
     <div data-cost-row><dt>المبيت، 120 × <span data-ticket-people></span></dt><dd class="num"><span data-cost-stay></span> ريال</dd></div>
     <div class="all"><dt>الإجمالي</dt><dd class="num"><span data-ticket-total></span> ريال</dd></div>
   </dl>
@@ -214,7 +229,7 @@
 
 <main class="view" id="account" hidden>
   <h1 class="headline">حسابي</h1>
-  <section class="night who"><svg class="sky" viewBox="0 0 358 96" preserveAspectRatio="xMinYMid slice" aria-hidden="true" data-dust></svg><span class="avatar" data-avatar></span><div class="grow"><p class="title">حساب تجريبي</p><p class="small on2"><bdi>+966 5X XXX XXXX</bdi></p></div><button class="edit press">تعديل</button></section>
+  <section class="night who"><svg class="sky" viewBox="0 0 358 96" preserveAspectRatio="xMinYMid slice" aria-hidden="true" data-dust></svg><span class="avatar" data-avatar></span><div class="grow"><p class="title">حساب تجريبي</p><p class="small on2"><bdi>+966 5X XXX XXXX</bdi></p></div><button class="edit press" data-later>تعديل</button></section>
   <div class="section"><h2 class="title" id="look">المظهر</h2></div>
   <div class="card segments" role="radiogroup" aria-labelledby="look">
     <button class="press" role="radio" data-look="light"><span class="both" data-both="sun"></span>فاتح</button><button class="press" role="radio" data-look="dark"><span class="both" data-both="moon"></span>داكن</button><button class="press" role="radio" data-look="device"><span class="both" data-both="device"></span>حسب الجهاز</button>
@@ -230,8 +245,9 @@
   <ul class="card after">
     <li><span class="symbol" data-icon="chat" data-size="30"></span><span class="grow">اللغة</span><span class="small muted">العربية</span><svg class="icon sm" aria-hidden="true"><use href="#i-caret-left"/></svg></li>
   </ul>
-  <button class="btn danger wide press"><span class="symbol leave" data-icon="signOut" data-size="22" data-outline></span>تسجيل الخروج</button>
+  <button class="btn danger wide press" data-later><span class="symbol leave" data-icon="signOut" data-size="22" data-outline></span>تسجيل الخروج</button>
 </main>
+<p class="note" role="status" data-note></p>
 </div>
 <script type="module" src="showcase.js"></script>
 </body>

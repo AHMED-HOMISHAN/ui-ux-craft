@@ -108,6 +108,13 @@ h1.title { font-weight: 700; }
 .site .in { display: block; padding: 8px 14px 10px; }
 .site .facts-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 8px; }
 .site .tag { position: absolute; inset-block-start: 8px; inset-inline-start: 14px; background: rgb(9 20 35 / 0.78); color: #fff; }
+.all-sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.3rem, 1fr)); gap: 10px; margin-block-start: 14px; }
+.all-sites .site { width: auto; }
+.after li[hidden] { display: none; }
+.after li[hidden] + li::before { display: none; } /* the line above the first one shown goes too */
+/* What a button outside the example says. Always in the page, so screen readers hear it change; empty, it takes no room. */
+.note { position: fixed; z-index: 6; inset-inline: 0; inset-block-end: calc(96px + env(safe-area-inset-bottom)); width: fit-content; max-width: min(390px, 100% - 32px); margin: auto; padding: 10px 16px; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: var(--text-small); text-align: center; }
+.note:empty { padding: 0; }
 .seen li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; }
 .seen li + li { border-block-start: 1px solid var(--line); margin-inline: 12px; padding-inline: 0; }
 .seen .figure svg { width: 100%; height: 100%; }
