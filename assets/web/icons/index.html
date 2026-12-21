@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- The 55 accented line icons, live: every name, the 11 tab states, light and dark, high contrast and muted.
+     Modules need a server: python3 -m http.server -d assets/web, then /icons/ -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accented line icons · UI/UX Craft</title>
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  @font-face { font-family: 'Readex Pro'; src: url(../showcase/readex-pro.woff2) format('woff2'); font-weight: 160 700; font-display: swap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 'Readex Pro', system-ui, sans-serif; }
+  main { max-width: 960px; margin: auto; padding: 32px 20px 120px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0; }
+  h2 { font-size: 18px; margin: 36px 0 12px; }
+  p { margin: 6px 0 0; color: var(--ink-2); }
+  [dir=rtl] { font-size: 15px; }
+  a { color: inherit; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--ink) 55%, transparent); outline-offset: 2px; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-block-start: 22px; }
+  .controls fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--surface); }
+  .controls legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .seg { position: relative; }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; min-height: 40px; padding: 8px 16px; border-radius: 10px; }
+  .seg input:checked + span { background: var(--inset); font-weight: 500; }
+  .seg input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--ink) 55%, transparent); }
+  .check { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; accent-color: var(--ink); }
+
+  /* The tab bar a product would ship: neutral outlines, one solid shape for where you are. */
+  .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 4px; padding: 6px; border-radius: 20px; background: var(--surface); }
+  .tabs button { display: grid; justify-items: center; gap: 2px; min-height: 64px; padding: 8px 4px 6px; border: 0; border-radius: 14px; background: none; color: var(--ink-2); font-size: 13px; cursor: pointer; }
+  .tabs [aria-current] { color: var(--ink); font-weight: 500; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .grid button { width: 100%; display: grid; justify-items: center; gap: 6px; min-height: 104px; padding: 16px 6px 10px; border: 0; border-radius: 16px; background: var(--surface); cursor: pointer; }
+  .grid button:active { background: var(--inset); }
+  .grid code { font-size: 13px; color: var(--ink-2); }
+  .grid .tab-mark { font-size: 11px; color: var(--ink-2); }
+
+  .note { position: fixed; z-index: 2; inset-inline: 0; inset-block-end: calc(20px + env(safe-area-inset-bottom)); width: fit-content; max-width: calc(100% - 32px); margin: auto; padding: 10px 16px; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: 14px; }
+  .note:empty { padding: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Accented line icons</h1>
+  <p>55 outline icons with an adjustable accent colour, 11 of them with a filled tab state. The same drawings ship for Flutter, the web, React, Vue, Svelte, Angular and React Native.</p>
+  <p dir="rtl" lang="ar">55 أيقونة خطية تتكيّف مع ألوان الواجهة، منها 11 أيقونة تبويب يتغيّر شكلها عند التحديد.</p>
+
+  <div class="controls">
+    <fieldset>
+      <legend>Theme</legend>
+      <label class="seg"><input type="radio" name="theme" value="light" checked><span>Light</span></label>
+      <label class="seg"><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+    <label class="check"><input type="checkbox" name="contrast">High contrast</label>
+    <label class="check"><input type="checkbox" name="muted">Muted, as on a disabled action</label>
+  </div>
+
+  <h2 id="tabs-title">Tab bar</h2>
+  <nav class="tabs" aria-labelledby="tabs-title" data-tabs></nav>
+  <p>Press a tab: the selected one becomes a solid shape, so where you are doesn't depend on colour.</p>
+
+  <h2 id="all-title">All 55 · press one to copy its code</h2>
+  <ul class="grid" aria-labelledby="all-title" data-all></ul>
+
+  <p style="margin-block-start:36px">How to use them in each framework: <a href="https://github.com/AHMED-HOMISHAN/ui-ux-craft/blob/main/references/accent-icons.md">references/accent-icons.md</a>.
+    The other family, pastel drawings, is in <a href="../showcase/">the showcase</a>.</p>
+</main>
+<p class="note" role="status" data-note></p>
+
+<script type="module">
+  import { accentGlyphs, accentTabs, accentIcon } from '../accent-icons.js';
+
+  const $ = (selector) => document.querySelector(selector);
+  const root = document.documentElement;
+  const asked = new URLSearchParams(location.search).get('theme');
+  const state = { dark: asked ? asked === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches, highContrast: false, muted: false, tab: 'home' };
+  document.querySelector(`[name=theme][value=${state.dark ? 'dark' : 'light'}]`).checked = true;
+  const words = (name) => name.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`).replace(/^./, (first) => first.toUpperCase());
+
+  function draw() {
+    root.dataset.theme = state.dark ? 'dark' : 'light';
+    const { dark, highContrast, muted } = state;
+    $('[data-tabs]').innerHTML = accentTabs.map((name) => {
+      const isOn = name === state.tab;
+      return `<button type="button" data-tab="${name}" ${isOn ? 'aria-current="page"' : ''}>${accentIcon(name, { size: 24, selected: isOn, dark, highContrast, muted })}${words(name)}</button>`;
+    }).join('');
+    $('[data-all]').innerHTML = accentGlyphs.map((name) => `<li><button type="button" data-copy="${name}" aria-label="Copy the code for ${words(name)}">
+      ${accentIcon(name, { size: 36, dark, highContrast, muted })}<code>${name}</code>${accentTabs.includes(name) ? '<span class="tab-mark">has a tab state</span>' : ''}</button></li>`).join('');
+  }
+
+  const note = $('[data-note]');
+  let noteTimer;
+  const say = (text) => { note.textContent = text; clearTimeout(noteTimer); noteTimer = setTimeout(() => { note.textContent = ''; }, 2200); };
+
+  addEventListener('change', (event) => {
+    const { name, value, checked } = event.target;
+    if (name === 'theme') state.dark = value === 'dark';
+    if (name === 'contrast') state.highContrast = checked;
+    if (name === 'muted') state.muted = checked;
+    draw();
+  });
+  addEventListener('click', async (event) => {
+    const tab = event.target.closest('[data-tab]');
+    if (tab) { state.tab = tab.dataset.tab; draw(); $(`[data-tab="${state.tab}"]`).focus(); }
+    const copy = event.target.closest('[data-copy]');
+    if (copy) {
+      const code = `accentIcon('${copy.dataset.copy}', { size: 36, dark })`;
+      try { await navigator.clipboard.writeText(code); say(`Copied: ${code}`); }
+      catch { say(code); } // no clipboard here: show it, so it can still be copied by hand
+    }
+  });
+  draw();
+</script>
+</body>
+</html>
